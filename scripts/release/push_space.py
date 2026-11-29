@@ -47,7 +47,7 @@ PARTS = [
     (Path("docs/dashboard/index.html"), "dashboard/index.html"),
     (Path("docs/dashboard/data"), "dashboard/data"),
 ]
-REQUIRED = ["data/index.js", "dashboard/data/trace/index.js", "dashboard/data/core.js",
+REQUIRED = ["data/index.js", "data/experiments.js", "dashboard/data/trace/index.js", "dashboard/data/core.js",
             "dashboard/data/questions.js", "dashboard/data/contexts.js", "dashboard/data/docs.js"]
 
 

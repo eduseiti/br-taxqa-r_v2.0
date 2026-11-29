@@ -177,6 +177,68 @@ details.sec.flash { animation: flash 1.4s ease; }
 .stat { background: var(--surface-2); border-radius: 8px; padding: 3px 10px; font-size: 12px; color: var(--ink-2); }
 .stat b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .legend { font-size: 12px; color: var(--ink-2); margin: 4px 0; }
+/* experiments view */
+.xgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+@media (max-width: 900px) { .xgrid { grid-template-columns: 1fr; } }
+.xtrack h3 { font-size: 15.5px; margin: 2px 0 4px; font-weight: 650; }
+.tl { list-style: none; margin: 8px 0 0; padding: 0; border-left: 2px solid var(--grid); }
+.tl li { position: relative; padding: 4px 0 10px 16px; }
+.tl li::before { content: ""; position: absolute; left: -6px; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent); }
+.tl li.method::before { box-shadow: inset 0 0 0 2px var(--axis); }
+.tl li.analysis::before { background: var(--accent); }
+.tl .tlh { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.tl .tld { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl a.tlt { font-weight: 600; text-decoration: none; color: var(--ink); }
+.tl a.tlt:hover { color: var(--accent); text-decoration: underline; }
+.tl .tlr { font-size: 12.5px; color: var(--ink-2); margin-top: 1px; max-width: 80ch; }
+.kind { font-size: 10.5px; border-radius: 4px; padding: 0 5px; border: 1px solid var(--axis); color: var(--ink-2); white-space: nowrap; }
+.verdict { display: inline-flex; gap: 4px; align-items: center; font-size: 11px; font-weight: 650; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.verdict.supported { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good-ink); }
+.verdict.partly { background: color-mix(in srgb, var(--warn) 24%, transparent); color: var(--ink); }
+.verdict.not_supported { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--axis); }
+.verdict.method { background: var(--surface-2); color: var(--muted); }
+.concl { border-top: 1px solid var(--grid); padding: 8px 0; scroll-margin-top: 64px; }
+.concl:first-of-type { border-top: 0; }
+.concl .ch { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.concl .ct { font-weight: 650; }
+.concl.flash { animation: flash 1.4s ease; border-radius: 6px; }
+.ev { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+.ev a { text-decoration: none; border: 1px solid var(--ring); border-radius: 6px; padding: 0 6px; color: var(--ink-2); background: var(--surface); }
+.ev a:hover { color: var(--ink); background: var(--surface-2); }
+.ev a .trk { font-size: 10px; color: var(--muted); margin-right: 3px; }
+.md p { margin: 6px 0; } .md ul { margin: 4px 0 6px; padding-left: 20px; } .md li { margin: 2px 0; max-width: 92ch; }
+.xq { font-size: 14.5px; border-left: 3px solid var(--ink); padding: 4px 12px; margin: 8px 0; max-width: 100ch; }
+.xconc { border-left: 3px solid var(--good); background: color-mix(in srgb, var(--good) 8%, transparent); padding: 6px 12px; border-radius: 0 8px 8px 0; margin: 10px 0; max-width: 110ch; }
+.xblock { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+.xblock > h4 { margin: 0 0 6px; }
+.xblock .bnote { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.panels { display: flex; flex-wrap: wrap; gap: 14px; }
+.panels > .panel { flex: 1 1 360px; min-width: 0; overflow-x: auto; }
+.panel .chartwrap svg { min-width: 460px; }
+.panel .pt { font-size: 12px; color: var(--ink-2); font-weight: 600; margin-bottom: 2px; }
+.chartwrap { position: relative; max-width: 640px; }
+.chartwrap svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chartwrap text { font-size: 11px; fill: var(--muted); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.chartwrap text.dl { fill: var(--ink-2); font-weight: 600; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 5px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); white-space: nowrap; z-index: 5; display: none; }
+.tip .tr { display: flex; gap: 6px; align-items: center; font-variant-numeric: tabular-nums; }
+.tip .sw, .lg .sw { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+.lg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--ink-2); margin: 2px 0 4px; }
+.lg span { display: inline-flex; gap: 5px; align-items: center; }
+td.forest { padding-top: 2px; padding-bottom: 2px; width: 240px; min-width: 160px; }
+td.forest svg { display: block; width: 100%; height: 18px; }
+tr.sig td.dv { font-weight: 650; }
+.qex { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } @media (max-width: 760px) { .qex { grid-template-columns: 1fr; } }
+.xtabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--grid); margin: 0 0 10px; }
+.xtabs a { text-decoration: none; color: var(--ink-2); padding: 5px 12px; border-radius: 6px 6px 0 0; font-size: 13px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.xtabs a.on { color: var(--ink); font-weight: 650; border-bottom-color: var(--accent); }
+.xtabs a:hover { background: var(--surface-2); }
+.xtoc { margin: 6px 0 12px; padding-left: 22px; font-size: 14px; } .xtoc li { margin: 2px 0; } .xtoc a { text-decoration: none; }
+.xhl { padding: 14px 18px; scroll-margin-top: 64px; }
+.xhl > h3 { font-size: 17px; margin: 0 0 6px; display: flex; gap: 10px; align-items: baseline; }
+.xnum { display: inline-flex; justify-content: center; align-items: center; min-width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; flex: none; }
+.xnav { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
+.xnav a { text-decoration: none; }
 @media (max-width: 640px) {
   details.sec > .sb { padding-left: 12px; padding-right: 8px; }
   details.sec.l2 > .sb, details.sec.l3 > .sb { padding-left: 8px; }
@@ -187,7 +249,7 @@ details.sec.flash { animation: flash 1.4s ease; }
 <body>
 <header class="top"><div class="top-inner">
   <h1>BR-TaxQA-R Explorer</h1>
-  <nav class="main"><a href="#/q" id="navQ">Questions</a><a href="#/d" id="navD">Corpus</a></nav>
+  <nav class="main"><a href="#/q" id="navQ">Questions</a><a href="#/d" id="navD">Corpus</a><a href="#/x" id="navX">Experiments</a></nav>
   <button class="btn" id="backBtn" title="Back (browser history)">◀ Back</button>
   <div class="trail" id="trail"></div>
   <a class="small" href="../dashboard/index.html" title="the previous results dashboard (kept for reference)">results dashboard ↗</a>
@@ -196,6 +258,7 @@ details.sec.flash { animation: flash 1.4s ease; }
 
 <script src="../dashboard/data/trace/index.js" onerror="window.TRACE_MISSING=true"></script>
 <script src="data/index.js" onerror="window.EXP_MISSING=true"></script>
+<script src="data/experiments.js" onerror="window.EXPX_MISSING=true"></script>
 <script>
 "use strict";
 // =====================================================================================================
@@ -331,6 +394,7 @@ const go = r => { location.hash = r; };
 function routeLabel(p) {
   if (p[0] === "q") return p[1] ? `Q${p[1]}` : "Questions";
   if (p[0] === "d") return p[1] ? short(p[1], 34) + (p[2] ? " · " + p[2].replace(/^c:.*#/, "chunk ") : "") : "Corpus";
+  if (p[0] === "x") return xRouteLabel(p);
   return "?";
 }
 function renderTrail() {
@@ -348,16 +412,17 @@ function route() {
   const p = r.slice(2).split("/").map(decodeURIComponent);
   curRoute = r;
   const i = TRAIL.indexOf(r); if (i >= 0) TRAIL.splice(i, 1); TRAIL.push(r); if (TRAIL.length > 30) TRAIL.shift();
-  $("#navQ").classList.toggle("on", p[0] === "q"); $("#navD").classList.toggle("on", p[0] === "d");
+  $("#navQ").classList.toggle("on", p[0] === "q"); $("#navD").classList.toggle("on", p[0] === "d"); $("#navX").classList.toggle("on", p[0] === "x");
   renderTrail();
   const m = $("#main"); m.innerHTML = "";
-  if (!TI || window.TRACE_MISSING || !EI || window.EXP_MISSING) return missing(m);
   const restore = SCROLL[r];
   const done = focusEl => {
     if (focusEl) reveal(focusEl);
     else if (restore != null) setTimeout(() => scrollTo(0, restore), 30);
     else scrollTo(0, 0);
   };
+  if (p[0] === "x") return done(pageX(m, p.slice(1)));   // the Experiments view needs only data/experiments.js
+  if (!TI || window.TRACE_MISSING || !EI || window.EXP_MISSING) return missing(m);
   if (p[0] === "d" && p[1]) return pageDoc(m, p[1], p[2] || null).then(done);
   if (p[0] === "d") { pageDocs(m); return done(); }
   if (p[0] === "q" && p[1]) return pageQ(m, p[1], p[2] || null).then(done);
@@ -1047,6 +1112,675 @@ function docFlat(b, D, model) {
   };
   chips(sBox, STRATS, dState, "strat", { onchange: () => { dState.rows = 300; draw(); }, colors: SCOLORS() });
   draw();
+}
+
+// =====================================================================================================
+// EXPERIMENTS VIEW: #/x, #/x/<experiment>, #/x/c:<conclusion>, #/x/data/retrieval, #/x/data/answers
+// data: data/experiments.js (scripts/report/build_experiments_data.py; narrative in scripts/report/experiments_catalog.yaml)
+// =====================================================================================================
+const XD = window.EXP_X || null;
+const XE = XD ? Object.fromEntries(XD.catalog.experiments.map(e => [e.id, e])) : {};
+const XC = XD ? Object.fromEntries(XD.catalog.conclusions.map(c => [c.id, c])) : {};
+const TRACK_SHORT = { retrieval: "Retrieval", answers: "Answers" };
+const KIND_LABEL = { experiment: "experiment", analysis: "analysis", method: "method change", control: "control" };
+const VERDICT = { supported: ["✓", "supported"], partly: ["◐", "partly supported"], not_supported: ["✗", "not supported"], method: ["⚙", "method check"] };
+const LEVEL_LABEL = { document: "document", article: "article", provision: "provision" };
+const METRIC_LABEL = {
+  recall: "recall", full_recall: "full-hit recall", partial_recall: "any-hit recall", hit: "hit (≥ 1 gold)", token_recall: "token recall",
+  item_coverage: "item coverage", context_precision: "context precision", token_precision: "token precision", noise_share: "noise share",
+  scaffold_share: "scaffold share", context_tokens: "context tokens", context_texts: "context texts", mrr: "MRR", "ndcg@10": "nDCG@10",
+  V_strict: "V_strict", V: "V", A_strict: "A_strict", W: "W", any_contradicts: "answers contradicting ≥ 1 fact", abstained: "abstained", answer_chars: "answer length (chars)",
+};
+const SLICE_LABEL = { all: "all questions", explicit: "explicit references", embedded: "embedded references", statutory: "statutory", non_statutory: "non-statutory",
+  annex_A: "annexes", sub_article: "sub-article citations", whole_article: "whole-article citations" };
+const SVAR = { S1: "--s1", S2: "--s2", S3: "--s3", S2c: "--s4", S4: "--s5" };
+const llmName = l => LLM_SHORT[l] || l;
+const cutLabel = c => c === "-" ? "" : (+c >= 1000 ? `${+c / 1000}k` : c);
+const xRouteLabel = p => !p[1] ? "Results summary" : p[1] === "data" ? `Data: ${p[2] || ""}` : p[1] === "all" || p[1].startsWith("c:") ? "Conclusions" : short(XE[p[1]]?.title || p[1], 30);
+
+// ---- tiny Markdown: paragraphs, "- " lists (two-space nesting), **bold**, `code`, [text](#/…)
+function mdInline(s) {
+  return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>")
+    .replace(/\[([^\]]+)\]\((#\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
+}
+function md(text, cls = "") {
+  const root = h("div", { class: "md " + cls });
+  if (!text) return root;
+  const lines = String(text).replace(/\s+$/, "").split("\n");
+  let para = [], stack = [];   // stack of [indent, ul, lastLi]
+  const flushP = () => { if (para.length) { root.append(h("p", { html: mdInline(para.join(" ")) })); para = []; } };
+  for (const raw of lines) {
+    const m = raw.match(/^(\s*)- (.*)$/);
+    if (m) {
+      flushP();
+      const ind = m[1].length;
+      while (stack.length && stack[stack.length - 1][0] > ind) stack.pop();
+      if (!stack.length || stack[stack.length - 1][0] < ind) {
+        const ul = h("ul");
+        (stack.length ? stack[stack.length - 1][2] : root).append(ul);
+        stack.push([ind, ul, null]);
+      }
+      const li = h("li", { html: mdInline(m[2]) });
+      const top = stack[stack.length - 1]; top[1].append(li); top[2] = li;
+    } else if (!raw.trim()) { flushP(); stack = []; }
+    else if (stack.length) { const li = stack[stack.length - 1][2]; li.innerHTML += " " + mdInline(raw.trim()); }
+    else para.push(raw.trim());
+  }
+  flushP();
+  return root;
+}
+const plain = s => String(s || "").replace(/\*\*|`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim();
+const firstSentence = s => { const t = plain(s); const m = t.match(/^.{40,280}?\.(\s|$)/); return m ? m[0].trim() : short(t, 260); };
+
+// ---- formatting
+const fmtSigned = (v, d = 3) => v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+const fmtP = p => p == null ? "—" : p < 0.001 ? "< 0.001" : p.toFixed(3);
+const fmtPct = v => v == null ? "—" : (100 * v).toFixed(1) + "%";
+function fmtCell(v, f) {
+  if (v == null || v === "") return "—";
+  switch (f) {
+    case "llm": return llmName(v);
+    case "ctx": return ctxLabel(v);
+    case "text": return String(v);
+    case "int": return Math.round(v).toLocaleString("en");
+    case "pct": return fmtPct(v);
+    case "diff": return fmtSigned(v, 3);
+    case "p": return fmtP(v);
+    default: return (+v).toFixed(+f || 3);
+  }
+}
+const isNum = f => !["llm", "ctx", "text"].includes(f);
+
+// ---- SVG helpers
+const SVGNS = "http://www.w3.org/2000/svg";
+const sv = (tag, attrs = {}, ...kids) => { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v); kids.flat().forEach(k => k != null && e.append(k.nodeType ? k : document.createTextNode(k))); return e; };
+function niceStep(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p; return 10 * p; }
+
+/** Line chart, categorical x. series: [{name, cssVar, values: [y|null per x]}]. */
+function lineChart(xLabels, series, { yMax = null, yFmt = v => v.toFixed(2), height = 220, xTitle = "" } = {}) {
+  const W = 520, H = height, L = 40, R = 52, T = 10, B = xTitle ? 34 : 22;
+  const all = series.flatMap(s => s.values).filter(v => v != null);
+  const top = Math.max(...all, 0) * 1.04 || 1, step = niceStep(top / 4), nT = Math.ceil(top / step);
+  const ymax = yMax ?? step * nT;
+  const x = i => L + (xLabels.length === 1 ? (W - L - R) / 2 : i * (W - L - R) / (xLabels.length - 1));
+  const y = v => T + (H - T - B) * (1 - v / ymax);
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": series.map(s => s.name).join(", ") });
+  for (let k = 0; k <= nT; k++) {
+    const v = step * k;
+    svg.append(sv("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), style: `stroke:var(${k ? "--grid" : "--axis"});stroke-width:1` }),
+      sv("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, Number.isInteger(step) ? yFmt(v) : v.toFixed(Math.min(3, (String(+step.toPrecision(3)).split(".")[1] || "").length))));
+  }
+  xLabels.forEach((l, i) => svg.append(sv("text", { x: x(i), y: H - B + 15, "text-anchor": "middle" }, l)));
+  if (xTitle) svg.append(sv("text", { x: (L + W - R) / 2, y: H - 3, "text-anchor": "middle" }, xTitle));
+  const ends = [];
+  for (const s of series) {
+    const pts = s.values.map((v, i) => v == null ? null : [x(i), y(v)]);
+    const d = pts.reduce((acc, p, i) => p ? acc + (acc && pts[i - 1] ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1) : acc, "");
+    svg.append(sv("path", { d, style: `fill:none;stroke:var(${s.cssVar});stroke-width:2;stroke-linejoin:round;stroke-linecap:round` }));
+    pts.forEach(p => p && svg.append(sv("circle", { cx: p[0], cy: p[1], r: 4, style: `fill:var(${s.cssVar});stroke:var(--surface);stroke-width:2` })));
+    const li = pts.map((p, i) => p ? i : -1).filter(i => i >= 0).pop();
+    if (li != null && li >= 0) ends.push({ name: s.name, y: pts[li][1], x: pts[li][0] });
+  }
+  if (series.length <= 5) {   // direct labels at the line ends, spread so they do not collide
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 12) ends[i].y = ends[i - 1].y + 12;
+    ends.forEach(e => svg.append(sv("text", { x: e.x + 8, y: e.y + 4, class: "dl" }, e.name)));
+  }
+  const wrap = h("div", { class: "chartwrap" }), tip = h("div", { class: "tip" });
+  const cross = sv("line", { y1: T, y2: H - B, style: "stroke:var(--axis);stroke-width:1;display:none" });
+  svg.append(cross);
+  const hit = sv("rect", { x: L - 10, y: T, width: W - L - R + 20, height: H - T - B, style: "fill:transparent" });
+  svg.append(hit);
+  hit.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+    let i = 0, best = 1e9; xLabels.forEach((_, j) => { const dd = Math.abs(x(j) - sx); if (dd < best) { best = dd; i = j; } });
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.style.display = "";
+    const rows = series.map(s => [s, s.values[i]]).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
+    tip.innerHTML = ""; tip.append(h("div", { class: "small", text: xLabels[i] + (xTitle ? " " + xTitle : "") }),
+      ...rows.map(([s, v]) => h("div", { class: "tr" }, h("span", { class: "sw", style: `background:var(${s.cssVar})` }), h("span", { text: s.name }), h("b", { style: "margin-left:auto", text: yFmt(v) }))));
+    tip.style.display = "block";
+    const px = x(i) * r.width / W;
+    tip.style.left = Math.min(px + 12, r.width - tip.offsetWidth - 4) + "px"; tip.style.top = "4px";
+  });
+  hit.addEventListener("mouseleave", () => { tip.style.display = "none"; cross.style.display = "none"; });
+  wrap.append(svg, tip);
+  return wrap;
+}
+const legend = series => h("div", { class: "lg" }, ...series.map(s => h("span", {}, h("span", { class: "sw", style: `background:var(${s.cssVar})` }), s.name)));
+
+/** Forest-plot table: rows [{label, a, b, n, diff, lo, hi, p, clo, chi}] with one shared scale. */
+function forestTable(rows, { labels = ["Comparison"], aLabel = "a", bLabel = "b", digits = 3, cluster = false } = {}) {
+  const ext = Math.max(0.01, ...rows.flatMap(r => [Math.abs(r.lo ?? r.diff ?? 0), Math.abs(r.hi ?? r.diff ?? 0)])) * 1.1;
+  const sx = v => 6 + (v + ext) / (2 * ext) * 228;
+  const t = h("table", { class: "t" });
+  t.append(h("tr", {}, ...labels.map(l => h("th", { text: l })), h("th", { class: "n", text: "n" }), h("th", { class: "n", text: aLabel }), h("th", { class: "n", text: bLabel }),
+    h("th", { class: "n", text: "b − a" }), h("th", { class: "n", text: "95% CI" }), h("th", { class: "n", text: "p" }), cluster ? h("th", { class: "n", text: "cluster CI", title: "chapter-cluster bootstrap" }) : null,
+    h("th", { class: "c", html: `<span title="0 at the centre line; the scale is shared by the rows">−${ext.toFixed(2)} · 0 · +${ext.toFixed(2)}</span>` })));
+  for (const r of rows) {
+    const sig = r.lo != null && r.hi != null && (r.lo > 0 || r.hi < 0);
+    const svg = sv("svg", { viewBox: "0 0 240 18", preserveAspectRatio: "none" },
+      sv("line", { x1: sx(0), x2: sx(0), y1: 0, y2: 18, style: "stroke:var(--axis);stroke-width:1" }));
+    if (r.lo != null && r.hi != null) svg.append(sv("line", { x1: sx(r.lo), x2: sx(r.hi), y1: 9, y2: 9, style: "stroke:var(--ink-2);stroke-width:2;stroke-linecap:round" }));
+    if (r.diff != null) svg.append(sv("circle", { cx: sx(r.diff), cy: 9, r: 4.5, style: sig ? "fill:var(--accent);stroke:var(--surface);stroke-width:1.5" : "fill:var(--surface);stroke:var(--accent);stroke-width:2" }));
+    t.append(h("tr", { class: sig ? "sig" : "", title: sig ? "the 95% CI excludes 0" : "the 95% CI includes 0" },
+      ...r.label.map(c => h("td", {}, c)), h("td", { class: "n", text: r.n ?? "—" }), h("td", { class: "n", text: fmt(r.mean_a, digits) }), h("td", { class: "n", text: fmt(r.mean_b, digits) }),
+      h("td", { class: "n dv", text: fmtSigned(r.diff, digits) }), h("td", { class: "n small", text: r.lo == null ? "—" : `${fmtSigned(r.lo, digits)} … ${fmtSigned(r.hi, digits)}` }),
+      h("td", { class: "n", text: fmtP(r.p) }), cluster ? h("td", { class: "n small", text: r.clo == null ? "—" : `${fmtSigned(r.clo, digits)} … ${fmtSigned(r.chi, digits)}` }) : null,
+      h("td", { class: "forest" }, svg)));
+  }
+  return h("div", { class: "tablewrap free" }, t);
+}
+
+// ---- data access
+const RET = () => XD.retrieval;
+function retSeries(emb, level, view, slice, metric, strategies) {
+  const byS = RET()[emb]?.[level]?.[view]?.[slice]?.[metric] || {};
+  const cuts = [...new Set(Object.values(byS).flatMap(o => Object.keys(o)))].filter(c => c !== "-").sort((a, b) => +a - +b);
+  return { cuts, series: strategies.filter(s => byS[s]).map(s => ({ name: s, cssVar: SVAR[s] || "--muted", values: cuts.map(c => byS[s][c] ?? null) })) };
+}
+let RCI = null;
+function rcomp(emb, a, b, level, view, cutoff, metric) {
+  if (!RCI) { RCI = new Map(); for (const r of XD.rcomps.rows) RCI.set(r.slice(0, 7).join("|"), r); }
+  const r = RCI.get([emb, a, b, level, view, cutoff, metric].join("|"));
+  return r ? { mean_a: r[7], mean_b: r[8], diff: r[9], lo: r[10], hi: r[11], p: r[12], n: r[13] } : null;
+}
+let RUNI = null;
+const runRow = (llm, ctx) => {
+  if (!RUNI) { RUNI = new Map(); const c = XD.answers.runs.cols; for (const r of XD.answers.runs.rows) RUNI.set(r[0] + "|" + r[1], Object.fromEntries(c.map((k, i) => [k, r[i]]))); }
+  return RUNI.get(llm + "|" + ctx);
+};
+let ACI = null;
+function acomp(llm, a, b, metric) {
+  if (!ACI) { ACI = new Map(); const c = XD.answers.comps.cols; for (const r of XD.answers.comps.rows) { const o = Object.fromEntries(c.map((k, i) => [k, r[i]])); ACI.set([o.llm, o.a, o.b, o.metric].join("|"), o); } }
+  return ACI.get([llm, a, b, metric].join("|"));
+}
+const embOf = e => e === "cross" ? "Gemini − jua" : EMB_SHORT[e] || e;
+
+// ---- blocks
+function blockStrategies() {
+  const t = h("table", { class: "t" });
+  t.append(h("tr", {}, ...["Strategy", "Indexes", "Chunks", "Median tokens", "Mean tokens"].map((l, i) => h("th", { class: i > 1 ? "n" : "", text: l }))));
+  for (const s of XD.strategies) t.append(h("tr", {}, h("td", {}, h("span", { class: "chip", style: "cursor:default" }, h("span", { class: "sw", style: `background:var(${SVAR[s.strategy]})` }), s.strategy)),
+    h("td", { class: "small", text: s.description }), h("td", { class: "n", text: s.chunks.toLocaleString("en") }), h("td", { class: "n", text: fmt(s.tokens_median, 0) }), h("td", { class: "n", text: fmt(s.tokens_mean, 0) })));
+  return h("div", { class: "tablewrap free" }, t);
+}
+function blockNuggetset() {
+  const n = XD.nugget_set;
+  const cats = Object.entries(n.categories).map(([k, v]) => `${k} ${v}`).join(" · ");
+  return h("div", {}, h("div", { class: "stats" },
+    h("span", { class: "stat" }, h("b", { text: n.n_nuggets.toLocaleString("en") }), " nuggets"),
+    h("span", { class: "stat" }, h("b", { text: n.n_vital.toLocaleString("en") }), ` vital (${fmtPct(n.n_vital / n.n_nuggets)})`),
+    h("span", { class: "stat" }, h("b", { text: n.n_questions }), " questions"),
+    h("span", { class: "stat" }, "per question: median ", h("b", { text: n.per_q_median }), `, ${n.per_q_min}–${n.per_q_max}`)),
+    h("p", { class: "small", text: "Categories: " + cats }));
+}
+function blockRetrievalCurve(b) {
+  const panels = h("div", { class: "panels" });
+  let leg = null;
+  for (const emb of b.embeddings) {
+    const { cuts, series } = retSeries(emb, b.level, b.view, b.slice || "all", b.metric, b.strategies);
+    leg = leg || series;
+    const pct = !["context_tokens", "context_texts"].includes(b.metric);
+    panels.append(h("div", { class: "panel" },
+      b.embeddings.length > 1 ? h("div", { class: "pt", text: EMB_SHORT[emb] || emb }) : null,
+      lineChart(cuts.map(cutLabel), series, { yFmt: v => pct ? v.toFixed(2) : v.toFixed(0), xTitle: b.view === "budget" ? "token budget" : "k" })));
+  }
+  const vt = sec(null, "values", bb => {
+    const t = h("table", { class: "t" });
+    const rows = b.embeddings.flatMap(emb => { const r = retSeries(emb, b.level, b.view, b.slice || "all", b.metric, b.strategies); return r.series.map(s => [emb, s, r.cuts]); });
+    const cuts = rows[0]?.[2] || [];
+    t.append(h("tr", {}, h("th", { text: "Embedding" }), h("th", { text: "Strategy" }), ...cuts.map(c => h("th", { class: "n", text: cutLabel(c) }))));
+    for (const [emb, s] of rows) t.append(h("tr", {}, h("td", { text: EMB_SHORT[emb] }), h("td", { text: s.name }), ...s.values.map(v => h("td", { class: "n", text: fmt(v, 3) }))));
+    bb.append(h("div", { class: "tablewrap free" }, t));
+  }, { level: 3 });
+  return h("div", {}, h("div", { class: "small muted", text: `${METRIC_LABEL[b.metric] || b.metric} · ${LEVEL_LABEL[b.level]} level · ${b.view} view · ${SLICE_LABEL[b.slice || "all"] || b.slice}` }),
+    legend(leg || []), panels, vt);
+}
+function blockRetrievalPairs(b) {
+  const rows = [];
+  for (const emb of b.embeddings) for (const [a, bb] of b.pairs) for (const c of b.cutoffs) {
+    const r = rcomp(emb, a, bb, b.level, b.view, c, b.metric);
+    if (!r) continue;
+    const lab = emb === "cross" ? `${a}: jua → Gemini` : `${a} → ${bb}`;
+    rows.push({ label: [lab, c === "-" ? "" : cutLabel(c)], ...r });
+  }
+  if (!rows.length) return h("p", { class: "warnbox", text: "No comparison rows match." });
+  return h("div", {}, h("div", { class: "small muted", text: `${METRIC_LABEL[b.metric] || b.metric} · ${LEVEL_LABEL[b.level]} level · ${b.view} view · ${b.embeddings.map(embOf).join(", ")} · paired bootstrap CI, permutation p` }),
+    forestTable(rows, { labels: ["Comparison", b.view === "budget" ? "Budget" : ""] }));
+}
+function blockAnswerPairs(b) {
+  const rows = b.data.map(r => ({ ...r, label: [llmName(r.llm), `${ctxLabel(r.a)} → ${ctxLabel(r.b)}`, r.tag || ""] }));
+  const tagged = rows.some(r => r.tag);
+  rows.forEach(r => { if (!tagged) r.label.pop(); });
+  return h("div", {}, h("div", { class: "small muted", text: `${METRIC_LABEL[b.metric] || b.metric}, paired by question · ${{ primary: "primary nugget set", slices: "nugget subsets", crossset: "other nugget sets", judge: "second judge" }[b.source || "primary"]}` }),
+    forestTable(rows, { labels: ["Generator", "Comparison", tagged ? (b.source === "slices" ? "Subset" : "Nugget set") : null].filter(Boolean), cluster: true }));
+}
+function blockRunsGrid(b) {
+  const want = b.only_n == null ? null : [].concat(b.only_n);
+  const box = h("div");
+  for (const metric of b.metrics) {
+    const ctxs = b.contexts.filter(c => b.llms.some(l => { const r = runRow(l, c); return r && (!want || want.includes(r.n)); }));
+    const t = h("table", { class: "t" });
+    t.append(h("tr", {}, h("th", { text: "Generator" }), ...ctxs.map(c => h("th", { class: "n", text: ctxLabel(c) }))));
+    for (const l of b.llms) {
+      const cells = ctxs.map(c => { const r = runRow(l, c); return r && (!want || want.includes(r.n)) ? r : null; });
+      if (!cells.some(Boolean)) continue;
+      t.append(h("tr", {}, h("td", { text: llmName(l) }), ...cells.map(r => !r ? h("td", { class: "n muted", text: "—" }) :
+        metric === "V_strict" || metric === "V" || metric === "W" || metric === "A_strict" ? heatTd(r[metric], 3, `${r.n} questions`) :
+          h("td", { class: "n", text: metric === "answer_chars" ? fmt(r[metric], 0) : fmtPct(r[metric]), title: `${r.n} questions` }))));
+    }
+    box.append(h("div", { class: "small muted", style: "margin-top:4px", text: METRIC_LABEL[metric] || metric }), h("div", { class: "tablewrap free" }, t));
+  }
+  return box;
+}
+function blockTable(b) {
+  const d = b.data, t = h("table", { class: "t" });
+  t.append(h("tr", {}, ...d.labels.map((l, i) => h("th", { class: isNum(d.formats[i]) ? "n" : "", text: l }))));
+  for (const r of d.rows) t.append(h("tr", {}, ...r.map((v, i) => h("td", { class: isNum(d.formats[i]) ? "n" : "", text: fmtCell(v, d.formats[i]) }))));
+  return h("div", { class: "tablewrap free" }, t);
+}
+function blockInline(b) {
+  const t = h("table", { class: "t" });
+  const numeric = b.cols.map((_, i) => b.rows.every(r => typeof r[i] === "number" || /^[+−-]?\d/.test(String(r[i]))));
+  t.append(h("tr", {}, ...b.cols.map((c, i) => h("th", { class: numeric[i] ? "n" : "", text: c }))));
+  for (const r of b.rows) t.append(h("tr", {}, ...r.map((v, i) => h("td", { class: numeric[i] ? "n" : "", text: typeof v === "number" ? v.toFixed(3) : v }))));
+  return h("div", { class: "tablewrap free" }, t);
+}
+function questionLink(q) {
+  return h("a", { href: "#/q/" + q, class: "mono", title: "open the question in the Questions view" }, "Q" + q);
+}
+function examplesTables(llm, a, b, k = 8) {
+  const A = XD.answers.pq[llm + "|" + a], B = XD.answers.pq[llm + "|" + b];
+  if (!A || !B) return h("p", { class: "warnbox", text: "No per-question scores for this pair." });
+  const d = XD.answers.qids.map((q, i) => [q, i, A[i], B[i]]).filter(r => r[2] != null && r[3] != null).map(r => [...r, r[3] - r[2]]);
+  const up = d.filter(r => r[4] > 0).sort((x, y) => y[4] - x[4]), down = d.filter(r => r[4] < 0).sort((x, y) => x[4] - y[4]);
+  const tbl = (rows, title) => {
+    const t = h("table", { class: "t" });
+    t.append(h("tr", {}, h("th", { text: "Q" }), h("th", { text: "summary" }), h("th", { class: "n", text: ctxLabel(a) }), h("th", { class: "n", text: ctxLabel(b) }), h("th", { class: "n", text: "Δ" })));
+    for (const [q, i, x, y, dd] of rows.slice(0, k)) t.append(h("tr", {}, h("td", {}, questionLink(q)), h("td", { class: "small", text: short(XD.answers.qsum[i], 48) }), h("td", { class: "n", text: fmt(x, 2) }), h("td", { class: "n", text: fmt(y, 2) }), h("td", { class: "n", text: fmtSigned(dd, 2) })));
+    return h("div", {}, h("div", { class: "small", style: "font-weight:600", text: `${title} (${rows.length} questions)` }), h("div", { class: "tablewrap free" }, t));
+  };
+  const same = d.length - up.length - down.length;
+  return h("div", {},
+    h("p", { class: "small", text: `${llmName(llm)}, V_strict per question, ${d.length} questions with both scores: ${up.length} better, ${down.length} worse, ${same} unchanged. Mean Δ ${fmtSigned(d.reduce((s, r) => s + r[4], 0) / (d.length || 1))}. A question link opens its full trace (nuggets, retrieval, both answers).` }),
+    h("div", { class: "qex" }, tbl(up, `Largest gains with ${ctxLabel(b)}`), tbl(down, `Largest losses with ${ctxLabel(b)}`)));
+}
+function renderBlock(b) {
+  const body = { md: () => md(b.text), strategies: blockStrategies, nuggetset: blockNuggetset, retrieval_curve: () => blockRetrievalCurve(b), retrieval_pairs: () => blockRetrievalPairs(b),
+    answer_pairs: () => blockAnswerPairs(b), runs_grid: () => blockRunsGrid(b), table: () => blockTable(b), inline: () => blockInline(b), examples: () => examplesTables(b.llm, b.a, b.b),
+    strategy_summary: () => blockStrategySummary(b), embedding_summary: blockEmbeddingSummary, stackbar: () => blockStackbar(b), dotplot_4k: () => blockDotplot(b), levels_table: () => blockLevelsTable(b) }[b.type];
+  let el;
+  try { el = body ? body() : h("p", { class: "warnbox", text: "Unknown block " + b.type }); } catch (err) { console.error(err); el = h("p", { class: "warnbox", text: "Error: " + err.message }); }
+  return h("div", { class: "xblock" }, b.title ? h("h4", { text: b.title }) : null, el, b.note ? h("div", { class: "bnote", text: b.note }) : null);
+}
+
+// ---- summary blocks
+const best = (vals, hi = true) => { const v = vals.filter(x => x != null); return v.length ? (hi ? Math.max(...v) : Math.min(...v)) : null; };
+function blockStrategySummary(b) {
+  const R = RET()["jua-4b-mixed"], g = (lv, m) => s => R?.[lv]?.budget?.all?.[m]?.[s]?.["4000"] ?? null;
+  const cols = [
+    ["Article recall", g("article", "recall"), true, "share of the cited articles in the context (any chunk of the article counts)"],
+    ["Provision recall (full hit)", g("provision", "full_recall"), true, "share of the cited provisions held in full by a context chunk"],
+    ["Provision token recall", g("provision", "token_recall"), true, "share of the cited provisions' tokens in the context"],
+    ["Noise share", g("provision", "noise_share"), false, "share of the context tokens that are off-gold content (lower is better)"],
+    ["Answer V_strict", s => { const v = b.llms.map(l => runRow(l, `${s}_budget4000`)?.V_strict).filter(x => x != null); return v.length === b.llms.length ? v.reduce((a, c) => a + c, 0) / v.length : null; }, true,
+      "mean V_strict over " + b.llms.map(llmName).join(", ")],
+  ];
+  const t = h("table", { class: "t" });
+  t.append(h("tr", {}, h("th", { text: "Strategy" }), ...cols.map(([l, , hi, tip]) => h("th", { class: "n", title: tip, text: l + (hi ? "" : " ↓") }))));
+  const vals = cols.map(([, f]) => STRATS.map(f));
+  const bests = cols.map(([, , hi], i) => best(vals[i], hi));
+  STRATS.forEach((s, si) => t.append(h("tr", {}, h("td", {}, h("span", { class: "chip", style: "cursor:default" }, h("span", { class: "sw", style: `background:var(${SVAR[s]})` }), s),
+    " ", h("span", { class: "small muted", text: { S1: "articles", S2: "+ sub-units", S3: "S2 + groupings", S2c: "S2 + caput sentence", S4: "S3 + caput sentence" }[s] })),
+    ...cols.map((_, ci) => { const v = vals[ci][si]; return h("td", { class: "n", html: v == null ? "—" : (Math.abs(v - bests[ci]) < 5e-4 ? `<b>${v.toFixed(3)}</b>` : v.toFixed(3)) }); }))));
+  return h("div", {}, h("div", { class: "tablewrap free" }, t), h("div", { class: "small muted", text: "Bold: the best value in the column (↓: lower is better)." }));
+}
+function blockEmbeddingSummary() {
+  const rows = [
+    ["MRR (first cited article)", s => ["unit", "article", "-", "mrr"]],
+    ["Recall in the top 10 distinct articles", s => ["unit", "article", "10", "recall"]],
+    ["Article recall within 4k tokens", s => ["budget", "article", "4000", "recall"]],
+    ["Provision token recall within 4k", s => ["budget", "provision", "4000", "token_recall"]],
+  ];
+  const ctxs = Object.fromEntries(XD.ctxsupport.rows.map(r => [r[0], Object.fromEntries(XD.ctxsupport.cols.map((c, i) => [c, r[i]]))]));
+  const t = h("table", { class: "t" });
+  t.append(h("tr", {}, h("th", { text: "Measure" }), ...["S1", "S2"].flatMap(s => [h("th", { class: "n", text: `${s} jua` }), h("th", { class: "n", text: `${s} Gemini` }), h("th", { class: "n", text: "Δ" })])));
+  const dcell = (d, p) => h("td", { class: "n", title: p == null ? "" : "paired permutation p = " + fmtP(p), html: d == null ? "—" : (p != null && p < 0.05 ? `<b>${fmtSigned(d)}</b>` : fmtSigned(d)) + (p == null ? "" : p < 0.05 ? "" : ' <span class="muted">n.s.</span>') });
+  const sep = l => t.append(h("tr", { class: "sep" }, h("td", { colspan: 7, text: l })));
+  sep("Retrieval (no LLM)");
+  for (const [lab, f] of rows) {
+    const cells = ["S1", "S2"].flatMap(s => {
+      const [view, lv, cut, m] = f(s);
+      const a = RET()["jua-4b-mixed"][lv][view].all[m][s][cut], b = RET()["gemini-emb-2"][lv][view].all[m][s][cut];
+      const c = rcomp("cross", s, s, lv, view, cut, m);
+      return [h("td", { class: "n", text: fmt(a, 3) }), h("td", { class: "n", text: fmt(b, 3) }), dcell(c ? c.diff : b - a, c?.p)];
+    });
+    t.append(h("tr", {}, h("td", { text: lab }), ...cells));
+  }
+  sep("What the context states (judge on the context)");
+  t.append(h("tr", {}, h("td", { title: "share of the vital nuggets the 4k context fully states", text: "Context support (V_strict of the context)" }),
+    ...["S1", "S2"].flatMap(s => { const a = ctxs[`${s}_budget4000`]?.V_strict, b = ctxs[`${s}_budget4000@gemini-emb-2`]?.V_strict; return [h("td", { class: "n", text: fmt(a, 3) }), h("td", { class: "n", text: fmt(b, 3) }), h("td", { class: "n", title: "p < .001 (Gemini note §6.1)", html: `<b>${fmtSigned(b - a)}</b>` })]; })));
+  sep("Answers (V_strict)");
+  for (const l of ["gpt-5.6-luna", "sabia-4"]) t.append(h("tr", {}, h("td", { text: llmName(l) }), ...["S1", "S2"].flatMap(s => {
+    const c = acomp(l, `${s}_budget4000`, `${s}_budget4000@gemini-emb-2`, "V_strict");
+    return [h("td", { class: "n", text: fmt(c?.mean_a, 3) }), h("td", { class: "n", text: fmt(c?.mean_b, 3) }), dcell(c?.diff, c?.p_perm)];
+  })));
+  return h("div", {}, h("div", { class: "tablewrap free" }, t),
+    h("div", { class: "small muted", text: "Δ = Gemini − jua, paired by question; bold: p < 0.05 (permutation test). Retrieval: the questions citing an article (553); answers: 714 questions. Gemini answers exist only for Luna and Sabiá-4." }));
+}
+const STACK_COL = { good: "--lab-S", partial: "--lab-P", neutral: "--axis", other: "--s7", gap: "--s8", gap2: "--s2", gap3: "--s5" };
+function blockStackbar(b) {
+  const W = 1000, H = 34, tot = b.total;
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", style: "display:block;width:100%;height:34px", role: "img", "aria-label": b.title || "" });
+  const wrap = h("div", { class: "chartwrap", style: "max-width:none" }), tip = h("div", { class: "tip" });
+  let x = 0;
+  for (const [lab, n, k] of b.segments) {
+    const w = W * n / tot;
+    const r = sv("rect", { x: x + 1, y: 0, width: Math.max(0, w - 2), height: H, rx: 3, style: `fill:var(${STACK_COL[k] || "--muted"})` });
+    r.addEventListener("mousemove", ev => { const bb = wrap.getBoundingClientRect(); tip.innerHTML = `<b>${esc(lab)}</b><br>${n} nuggets · ${fmtPct(n / tot)}`; tip.style.display = "block"; tip.style.left = Math.min(ev.clientX - bb.left + 10, bb.width - tip.offsetWidth - 4) + "px"; tip.style.top = "38px"; });
+    r.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+    svg.append(r);
+    x += w;
+  }
+  // direct % labels on the wide segments, as HTML over the bar (an SVG stretched with preserveAspectRatio=none would distort text)
+  const labels = h("div", { style: "position:absolute;inset:0;pointer-events:none" });
+  x = 0;
+  for (const [, n, k] of b.segments) {
+    const w = 100 * n / tot;
+    if (w >= 6) labels.append(h("span", { style: `position:absolute;left:${x}%;width:${w}%;top:8px;text-align:center;font-size:12px;font-weight:650;color:${k === "partial" || k === "neutral" ? "#0b0b0b" : "#fff"}`, text: Math.round(w) + "%" }));
+    x += w;
+  }
+  wrap.append(svg, labels, tip);
+  const lg = h("div", { class: "lg", style: "margin-top:6px" }, ...b.segments.map(([lab, n, k]) => h("span", {}, h("span", { class: "sw", style: `background:var(${STACK_COL[k] || "--muted"});height:10px` }), `${lab} — ${n} (${fmtPct(n / tot)})`)));
+  return h("div", {}, wrap, lg);
+}
+const DOT_CONDS = [
+  ["closed_book", "closed book (no context)", "--muted", "circle", true],
+  ["S1_budget4000", "S1, jua", "--s1", "circle", false],
+  ["S2_budget4000", "S2, jua", "--s2", "circle", false],
+  ["S1_budget4000@gemini-emb-2", "S1, Gemini", "--s1", "square", true],
+  ["S2_budget4000@gemini-emb-2", "S2, Gemini", "--s2", "square", true],
+  ["oracle_budget4000", "oracle (cited articles; 596 q.)", "--s6", "diamond", true],
+];
+function marker(shape, cx, cy, cssVar, filled) {
+  const st = `fill:var(${filled ? cssVar : "--surface"});stroke:var(${cssVar});stroke-width:2.2`;
+  if (shape === "square") return sv("rect", { x: cx - 5, y: cy - 5, width: 10, height: 10, rx: 1.5, style: st });
+  if (shape === "diamond") return sv("path", { d: `M${cx},${cy - 7}L${cx + 7},${cy}L${cx},${cy + 7}L${cx - 7},${cy}Z`, style: st });
+  return sv("circle", { cx, cy, r: 5.5, style: st });
+}
+function dotPanel(llms, metric, title, xlab, fmtX) {
+  const L = 108, R = 16, T = 8, rowH = 34, B = 34, W = 560, H = T + rowH * llms.length + B;
+  const all = llms.flatMap(l => DOT_CONDS.map(([c]) => runRow(l, c)?.[metric])).filter(v => v != null);
+  const lo0 = Math.min(...all), hi0 = Math.max(...all), step = niceStep((hi0 - lo0) / 5 || 0.05);
+  const lo = Math.floor(lo0 / step) * step, hi = Math.ceil(hi0 / step) * step;
+  const x = v => L + (v - lo) / (hi - lo) * (W - L - R), y = i => T + rowH * i + rowH / 2;
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": title });
+  for (let v = lo; v <= hi + 1e-9; v += step) svg.append(sv("line", { x1: x(v), x2: x(v), y1: T, y2: H - B, style: "stroke:var(--grid);stroke-width:1" }),
+    sv("text", { x: x(v), y: H - B + 15, "text-anchor": "middle" }, fmtX(v, step)));
+  svg.append(sv("text", { x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle" }, xlab));
+  const wrap = h("div", { class: "chartwrap", style: "max-width:none" }), tip = h("div", { class: "tip" });
+  llms.forEach((l, i) => {
+    svg.append(sv("text", { x: L - 10, y: y(i) + 4, "text-anchor": "end", class: "dl" }, llmName(l)));
+    // the oracle diamond is drawn first: it is larger, so a mark on the same value stays visible on top of it
+    const pts = DOT_CONDS.map(c => [c, runRow(l, c[0])]).filter(([, r]) => r && r[metric] != null).sort((u, v) => (v[0][3] === "diamond") - (u[0][3] === "diamond"));
+    const vs = pts.map(([, r]) => r[metric]);
+    svg.append(sv("line", { x1: x(Math.min(...vs)), x2: x(Math.max(...vs)), y1: y(i), y2: y(i), style: "stroke:var(--grid);stroke-width:3;stroke-linecap:round" }));
+    for (const [[c, lab, col, shape, filled], r] of pts) {
+      const mk = marker(shape, x(r[metric]), y(i), col, filled);
+      mk.style.cursor = "default";
+      mk.addEventListener("mousemove", ev => {
+        const bb = wrap.getBoundingClientRect();
+        tip.innerHTML = `<b>${esc(llmName(l))}</b> · ${esc(lab)}<br>${esc(title)}: <b>${metric === "V_strict" ? r[metric].toFixed(3) : fmtPct(r[metric])}</b><br><span class="muted">${r.n} questions</span>`;
+        tip.style.display = "block"; tip.style.left = Math.min(ev.clientX - bb.left + 12, bb.width - tip.offsetWidth - 4) + "px"; tip.style.top = (ev.clientY - bb.top + 12) + "px";
+      });
+      mk.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+      svg.append(mk);
+    }
+  });
+  wrap.append(svg, tip);
+  return h("div", { class: "panel" }, h("div", { class: "pt", text: title }), wrap);
+}
+function blockDotplot(b) {
+  const llms = b.llms.filter(l => runRow(l, "closed_book"));
+  const lgd = h("div", { class: "lg" }, ...DOT_CONDS.map(([, lab, col, shape, filled]) => {
+    const s = sv("svg", { viewBox: "0 0 16 16", width: 14, height: 14 }); s.append(marker(shape, 8, 8, col, filled));
+    return h("span", {}, s, lab);
+  }));
+  const vt = sec(null, "values", bb => {
+    const t = h("table", { class: "t" });
+    t.append(h("tr", {}, h("th", { text: "Generator" }), ...DOT_CONDS.map(([, lab]) => h("th", { class: "n", text: lab.replace(/ \(.*/, "") }))));
+    for (const l of llms) {
+      t.append(h("tr", {}, h("td", { text: llmName(l) + " — V_strict" }), ...DOT_CONDS.map(([c]) => h("td", { class: "n", text: fmt(runRow(l, c)?.V_strict, 3) }))));
+      t.append(h("tr", {}, h("td", { class: "small", text: "contradicting ≥ 1 fact" }), ...DOT_CONDS.map(([c]) => { const r = runRow(l, c); return h("td", { class: "n small", text: r ? fmtPct(r.any_contradicts) : "—" }); })));
+    }
+    bb.append(h("div", { class: "tablewrap free" }, t));
+  }, { level: 3 });
+  return h("div", {}, lgd,
+    h("div", { class: "panels" },
+      dotPanel(llms, "V_strict", "(a) Answer quality: V_strict", "share of the gold answer's vital facts the answer fully states", (v, st) => v.toFixed(st < 0.05 ? 3 : 2)),
+      dotPanel(llms, "any_contradicts", "(b) Contradictions", "share of answers contradicting ≥ 1 gold fact", v => Math.round(v * 100) + "%")),
+    h("div", { class: "small muted", text: "715 questions (oracle: the 596 with gold in the corpus). Gemini-embedding runs exist for Sabiá-4 and Luna only. Hover a mark for its value." }), vt);
+}
+const lvState = {};
+function blockLevelsTable(b) {
+  const key = b.title || "lv";
+  const on = lvState[key] || (lvState[key] = new Set(b.data.filter(g => g.default).map(g => g.label)));
+  const box = h("div"), opts = h("div", { class: "opts" });
+  const draw = () => {
+    opts.innerHTML = ""; box.innerHTML = "";
+    b.data.forEach(g => { const bt = h("button", { class: "chip", "aria-pressed": String(on.has(g.label)), type: "button", text: g.label }); bt.onclick = () => { on.has(g.label) ? on.delete(g.label) : on.add(g.label); draw(); }; opts.append(bt); });
+    const t = h("table", { class: "t" });
+    t.append(h("tr", {}, h("th", { text: "Source" }), ...LEVELS.map(l => h("th", { class: "n", text: l[0].toUpperCase() + l.slice(1) }))));
+    for (const g of b.data.filter(g => on.has(g.label))) {
+      t.append(h("tr", { class: "sep" }, h("td", { colspan: 4, text: g.label })));
+      for (const [lab, cells] of g.rows) t.append(h("tr", {}, h("td", { text: lab }), ...LEVELS.map(l => {
+        const [r, hit] = cells[l];
+        return h("td", { class: "n", style: heatBg(r, 0.75), title: `recall ${r.toFixed(3)}; at least one gold item: ${fmtPct(hit)} of the questions`, html: `<b>${r.toFixed(3)}</b> <span class="small">(${hit.toFixed(3)})</span>` });
+      })));
+    }
+    box.append(h("div", { class: "tablewrap free" }, t));
+  };
+  draw();
+  return h("div", {}, ctl("Show", opts), box);
+}
+
+// ---- summary page and tabs
+function xTabs(cur) {
+  return h("nav", { class: "xtabs" }, ...[["#/x", "Summary"], ["#/x/all", "Conclusions & timelines"], ["#/x/data/retrieval", "Retrieval data"], ["#/x/data/answers", "Answer data"]]
+    .map(([r, l]) => h("a", { href: r, class: r === cur ? "on" : "", text: l })));
+}
+function pageXSummary(m) {
+  const S = XD.catalog.summary;
+  m.append(xTabs("#/x"), h("h2", { text: "Experiments: the main results" }), md(S.intro));
+  const toc = h("ol", { class: "xtoc" });
+  m.append(toc);
+  S.headlines.forEach((hl, i) => {
+    const card = h("section", { class: "card xhl", id: "hl-" + hl.id },
+      h("h3", {}, h("span", { class: "xnum", text: i + 1 }), hl.title), md(hl.text));
+    for (const b of hl.blocks || []) card.append(renderBlock(b));
+    if (hl.details?.length) card.append(h("div", { class: "ev" }, "Details:", ...hl.details.map(evLink)));
+    m.append(card);
+    toc.append(h("li", {}, h("a", { href: "#/x", text: hl.title, onclick: ev => { ev.preventDefault(); card.scrollIntoView({ block: "start", behavior: "smooth" }); } })));
+  });
+  m.append(h("p", { class: "small muted", text: `Data built ${XD.generated} by scripts/report/build_experiments_data.py; text in scripts/report/experiments_catalog.yaml. The numbers in the text are copied from the dated notes; those in the tables and charts are read from the result tables.` }));
+  return null;
+}
+
+// ---- pages
+const kindPill = k => h("span", { class: "kind", text: KIND_LABEL[k] || k });
+const verdictPill = v => h("span", { class: "verdict " + v, title: VERDICT[v][1] }, VERDICT[v][0], " ", VERDICT[v][1]);
+const evLink = id => { const e = XE[id]; return h("a", { href: "#/x/" + id, title: e.title }, h("span", { class: "trk", text: TRACK_SHORT[e.track] }), short(e.title, 46)); };
+const noteLink = n => location.protocol === "file:" ? h("a", { href: "../" + n, class: "mono small", target: "_blank", text: "docs/" + n }) : h("code", { text: "docs/" + n });
+function pageX(m, p) {
+  if (!XD || window.EXPX_MISSING) {
+    m.append(h("p", { class: "warnbox", html: "Experiments data not found (<code>docs/explorer/data/experiments.js</code>). From the repo root: <code>.venv/bin/python scripts/report/build_experiments_data.py</code> (≈ 1 min, no API calls). It reads the result tables in git plus the retrieval evaluation&#39;s <code>per_question.csv.gz</code> (gitignored: <code>rag.py evaluate</code>, or the HF evaluation repo)." }));
+    return null;
+  }
+  if (p[0] === "data") return p[1] === "answers" ? pageXAnswers(m) : pageXRetrieval(m);
+  if (!p[0]) return pageXSummary(m);
+  if (p[0] === "all") return pageXOverview(m, null);
+  if (p[0].startsWith("c:")) return pageXOverview(m, p[0].slice(2));
+  return pageXE(m, p[0]);
+}
+function pageXOverview(m, focus) {
+  const cat = XD.catalog, ex = cat.experiments;
+  m.append(xTabs("#/x/all"), h("h2", { text: "Conclusions and experiment timelines" }));
+  m.append(md(cat.intro));
+  const nRuns = XD.answers.runs.rows.length, nFull = XD.answers.runs.rows.filter(r => r[2] >= 596).length;
+  m.append(h("div", { class: "stats" },
+    h("span", { class: "stat" }, h("b", { text: XD.answers.qids.length }), " questions"),
+    h("span", { class: "stat" }, h("b", { text: XD.strategies.length }), " segmentation strategies"),
+    h("span", { class: "stat" }, h("b", { text: "2" }), " embeddings"),
+    h("span", { class: "stat" }, h("b", { text: new Set(XD.answers.runs.rows.map(r => r[0])).size }), " generators"),
+    h("span", { class: "stat" }, h("b", { text: nRuns }), ` scored answer runs (${nFull} on the full set)`),
+    h("span", { class: "stat" }, h("b", { text: ex.filter(e => e.track === "retrieval").length }), " retrieval entries · ", h("b", { text: ex.filter(e => e.track === "answers").length }), " answer entries")));
+
+  const cbox = h("div", { class: "card" }, h("h4", { style: "margin-top:2px", text: "What we concluded" }),
+    h("p", { class: "small", text: "Each conclusion links to the experiments that establish it. ✓ supported · ◐ partly supported or generator-dependent · ✗ hypothesis not supported · ⚙ method check." }));
+  let focusEl = null;
+  for (const c of cat.conclusions) {
+    const el = h("div", { class: "concl", id: "concl-" + c.id },
+      h("div", { class: "ch" }, verdictPill(c.verdict), h("span", { class: "ct", text: c.title })),
+      md(c.text, "small"),
+      h("div", { class: "ev" }, "Evidence:", ...c.evidence.map(evLink)));
+    if (c.id === focus) focusEl = el;
+    cbox.append(el);
+  }
+  m.append(cbox);
+
+  const grid = h("div", { class: "xgrid" });
+  for (const [tk, tr] of Object.entries(cat.tracks)) {
+    const ul = h("ul", { class: "tl" });
+    for (const e of ex.filter(e => e.track === tk))
+      ul.append(h("li", { class: e.kind },
+        h("div", { class: "tlh" }, h("span", { class: "tld", text: e.date }), h("a", { class: "tlt", href: "#/x/" + e.id, text: e.title }), kindPill(e.kind)),
+        h("div", { class: "tlr", text: firstSentence(e.conclusion) })));
+    grid.append(h("div", { class: "card xtrack" }, h("h3", { text: tr.title }), md(tr.intro, "small"), ul,
+      h("a", { class: "small", href: "#/x/data/" + tk, text: tk === "retrieval" ? "Browse every retrieval metric ▸" : "Browse every answer run and comparison ▸" })));
+  }
+  m.append(grid);
+  m.append(h("div", { class: "card" }, h("h4", { style: "margin-top:2px", text: "Open items" }), md(cat.open_items, "small")));
+  m.append(h("p", { class: "small muted", text: `Data built ${XD.generated} by scripts/report/build_experiments_data.py from the result tables (retrieval evaluation ${XD.eval_id}; nugget set gold-v0-auto, judge Gemini 3.8 Flash). Narrative: scripts/report/experiments_catalog.yaml.` }));
+  if (focusEl) setTimeout(() => { focusEl.scrollIntoView({ block: "start" }); focusEl.classList.add("flash"); setTimeout(() => focusEl.classList.remove("flash"), 1500); }, 40);
+  return null;
+}
+function pageXE(m, id) {
+  const e = XE[id];
+  if (!e) { m.append(h("p", { class: "warnbox", text: `Experiment ${id} not found.` })); return null; }
+  const list = XD.catalog.experiments.filter(x => x.track === e.track), i = list.indexOf(e);
+  m.append(h("div", { class: "xnav" }, h("a", { href: "#/x", text: "Summary" }), "›", h("a", { href: "#/x/all", text: "Timelines" }), "›", h("span", { text: XD.catalog.tracks[e.track].title }), h("span", { class: "grow", style: "flex:1" }),
+    h("button", { class: "btn", text: "◀ previous", disabled: i ? null : "disabled", title: list[i - 1]?.title, onclick: () => go("#/x/" + list[i - 1].id) }),
+    h("span", { class: "small", text: `${i + 1} / ${list.length}` }),
+    h("button", { class: "btn", text: "next ▶", disabled: i < list.length - 1 ? null : "disabled", title: list[i + 1]?.title, onclick: () => go("#/x/" + list[i + 1].id) })));
+  m.append(h("h2", { text: e.title }), h("div", { class: "opts small" }, h("span", { class: "tld", text: e.date }), kindPill(e.kind), h("span", { class: "muted", text: XD.catalog.tracks[e.track].title })));
+  m.append(h("div", { class: "xq" }, h("b", { text: "Question. " }), plain(e.question)));
+  if (e.design) m.append(h("h4", { text: "Setup" }), md(e.design));
+  for (const b of e.blocks || []) m.append(renderBlock(b));
+  if (e.reading) m.append(h("h4", { text: "Reading" }), md(e.reading));
+  m.append(h("div", { class: "xconc" }, h("b", { text: "Conclusion" }), md(e.conclusion)));
+  if (e.concludes?.length) m.append(h("div", { class: "ev" }, "Supports:", ...e.concludes.map(c => h("a", { href: "#/x/c:" + c, title: XC[c].text }, VERDICT[XC[c].verdict][0] + " " + XC[c].title))));
+  const prev = XD.catalog.experiments.filter(x => (x.next || []).includes(id));
+  if (prev.length) m.append(h("div", { class: "ev" }, "Follows from:", ...prev.map(x => evLink(x.id))));
+  if (e.next?.length) m.append(h("div", { class: "ev" }, "Led to:", ...e.next.map(evLink)));
+  if (e.sources?.length) m.append(h("h4", { text: "Sources" }), h("ul", { class: "small" }, ...e.sources.map(s => h("li", {}, noteLink(s)))));
+  return null;
+}
+
+// ---- data pages
+const xrState = { emb: "jua-4b-mixed", level: "article", view: "budget", slice: "all", metric: "recall", cutoff: "4000" };
+function pageXRetrieval(m) {
+  m.append(xTabs("#/x/data/retrieval"),
+    h("h2", { text: "Retrieval data" }),
+    h("p", { class: "small", text: `Every metric of the legal-provision test (evaluation ${XD.eval_id}, gold = all resolved references), for both embeddings, all strategies and the question slices. Budget view: what fits in the token budget; unit view: the first k distinct units.` }));
+  const ctr = h("div", { class: "controls" }), out = h("div");
+  m.append(ctr, out);
+  const S = xrState;
+  const draw = () => {
+    ctr.innerHTML = ""; out.innerHTML = "";
+    const node = RET()[S.emb]?.[S.level]?.[S.view] || {};
+    if (!node[S.slice]) S.slice = "all";
+    const metrics = Object.keys(node[S.slice] || {});
+    if (!metrics.includes(S.metric)) S.metric = metrics.includes("recall") ? "recall" : metrics[0];
+    const mk = (label, key, opts) => ctl(label, chips(h("div", { class: "opts" }), opts, S, key, { onchange: draw }));
+    const sel = (label, key, opts) => { const s = h("select", {}, ...opts.map(o => h("option", { value: o.value, text: o.label, selected: S[key] === o.value ? "selected" : null }))); s.onchange = () => { S[key] = s.value; draw(); }; return ctl(label, s); };
+    ctr.append(mk("Embedding", "emb", EMBS.map(e => ({ value: e, label: EMB_SHORT[e] }))), mk("Gold level", "level", LEVELS), mk("View", "view", ["budget", "unit"]),
+      sel("Questions", "slice", Object.keys(node).map(s => ({ value: s, label: SLICE_LABEL[s] || s }))),
+      sel("Metric", "metric", metrics.map(x => ({ value: x, label: METRIC_LABEL[x] || x }))));
+    const { cuts, series } = retSeries(S.emb, S.level, S.view, S.slice, S.metric, STRATS);
+    if (cuts.length > 1) {
+      const pct = !["context_tokens", "context_texts"].includes(S.metric);
+      out.append(h("div", { class: "xblock" }, legend(series), lineChart(cuts.map(cutLabel), series, { yFmt: v => pct ? v.toFixed(2) : v.toFixed(0), xTitle: S.view === "budget" ? "token budget" : "k" })));
+    }
+    const t = h("table", { class: "t" }), allc = cuts.length ? cuts : ["-"];
+    t.append(h("tr", {}, h("th", { text: "Strategy" }), ...allc.map(c => h("th", { class: "n", text: cutLabel(c) || "value" }))));
+    const byS = RET()[S.emb][S.level][S.view][S.slice][S.metric];
+    for (const s of STRATS) if (byS[s]) t.append(h("tr", {}, h("td", { text: s }), ...allc.map(c => heatTd(byS[s][c], 3))));
+    out.append(h("div", { class: "xblock" }, h("h4", { text: `${METRIC_LABEL[S.metric] || S.metric} · ${S.level} · ${S.view} · ${SLICE_LABEL[S.slice] || S.slice}` }), h("div", { class: "tablewrap free" }, t)));
+    if (S.slice === "all") {
+      const cs = allc.includes(S.cutoff) ? S.cutoff : allc[Math.floor(allc.length / 2)];
+      S.cutoff = cs;
+      const pairRows = [];
+      for (const [a, b] of [["S1", "S2"], ["S2", "S3"], ["S2", "S2c"], ["S3", "S4"], ["S1", "S2c"]]) { const r = rcomp(S.emb, a, b, S.level, S.view, cs, S.metric); if (r) pairRows.push({ label: [`${a} → ${b}`], ...r }); }
+      for (const s of STRATS) { const r = rcomp("cross", s, s, S.level, S.view, cs, S.metric); if (r) pairRows.push({ label: [`${s}: jua → Gemini`], ...r }); }
+      const cutSel = allc.length > 1 ? ctl("Cutoff", chips(h("div", { class: "opts" }), allc.map(c => ({ value: c, label: cutLabel(c) })), S, "cutoff", { onchange: draw })) : null;
+      out.append(h("div", { class: "xblock" }, h("h4", { text: "Paired comparisons" }), cutSel,
+        pairRows.length ? forestTable(pairRows, { labels: ["Comparison"] }) : h("p", { class: "small muted", text: "No paired comparison stored for this metric and view." })));
+    } else out.append(h("p", { class: "small muted", text: "Paired comparisons are stored for all questions only." }));
+  };
+  draw();
+  return null;
+}
+const CTX_ORDER = ["closed_book", "S1_budget2000", "S2_budget2000", "S1_budget4000", "S2_budget4000", "S3_budget4000", "S2c_budget4000", "S4_budget4000",
+  "S1_budget4000@gemini-emb-2", "S2_budget4000@gemini-emb-2", "S1_budget8000", "S2_budget8000", "S2_budget4000_context_v1", "oracle_budget4000", "oracle_budget16000", "wrong-S2_budget4000"];
+const xaState = { metric: "V_strict", sample: "full", llm: "gpt-5.6-luna", a: "S1_budget4000", b: "S2_budget4000" };
+function pageXAnswers(m) {
+  m.append(xTabs("#/x/data/answers"),
+    h("h2", { text: "Answer data" }),
+    h("p", { class: "small", text: "Every scored answer run (primary nugget set gold-v0-auto, judge Gemini 3.8 Flash), and any paired comparison between two runs of a generator. Full set: 715 questions (oracle: 596 with gold in the corpus). Pilot: the stratified_30 sample (oracle 25)." }));
+  const S = xaState, ctr = h("div", { class: "controls" }), grid = h("div"), cmp = h("div");
+  m.append(ctr, grid, h("h4", { text: "Compare two runs of one generator" }), cmp);
+  const runs = XD.answers.runs.rows;
+  const llms = LLMS.filter(l => runs.some(r => r[0] === l));
+  const drawGrid = () => {
+    grid.innerHTML = "";
+    const inS = r => S.sample === "full" ? r[2] >= 596 : r[2] < 596;
+    const ctxs = CTX_ORDER.filter(c => runs.some(r => r[1] === c && inS(r))).concat([...new Set(runs.filter(inS).map(r => r[1]))].filter(c => !CTX_ORDER.includes(c)));
+    const t = h("table", { class: "t" });
+    t.append(h("tr", {}, h("th", { text: "Generator" }), ...ctxs.map(c => h("th", { class: "n", text: ctxLabel(c) }))));
+    const share = !["V_strict", "V", "W", "A_strict", "answer_chars"].includes(S.metric);
+    for (const l of llms) {
+      t.append(h("tr", {}, h("td", { text: llmName(l) }), ...ctxs.map(c => {
+        const r = runRow(l, c);
+        if (!r || !inS([l, c, r.n])) return h("td", { class: "n muted", text: "—" });
+        const v = r[S.metric];
+        return share ? h("td", { class: "n", text: fmtPct(v), title: `${r.n} questions` }) : S.metric === "answer_chars" ? h("td", { class: "n", text: fmt(v, 0) }) : heatTd(v, 3, `${r.n} questions`);
+      })));
+    }
+    grid.append(h("div", { class: "tablewrap free" }, t));
+  };
+  const drawCtr = () => {
+    ctr.innerHTML = "";
+    ctr.append(ctl("Metric", chips(h("div", { class: "opts" }), ["V_strict", "V", "W", "A_strict", "any_contradicts", "abstained", "answer_chars"].map(x => ({ value: x, label: x === "any_contradicts" ? "contradicts ≥ 1" : x === "answer_chars" ? "length" : x })), S, "metric", { onchange: drawGrid })),
+      ctl("Questions", chips(h("div", { class: "opts" }), [{ value: "full", label: "full set" }, { value: "pilot", label: "pilot (30)" }], S, "sample", { onchange: drawGrid })));
+  };
+  const drawCmp = () => {
+    cmp.innerHTML = "";
+    const ctxs = CTX_ORDER.filter(c => XD.answers.pq[S.llm + "|" + c]).concat(Object.keys(XD.answers.pq).filter(k => k.startsWith(S.llm + "|")).map(k => k.split("|")[1]).filter(c => !CTX_ORDER.includes(c)));
+    if (!ctxs.includes(S.a)) S.a = ctxs.includes("closed_book") ? "closed_book" : ctxs[0];
+    if (!ctxs.includes(S.b)) S.b = ctxs.find(c => c !== S.a);
+    const sel = (key, opts, lab) => { const s = h("select", {}, ...opts.map(o => h("option", { value: o, text: lab(o), selected: S[key] === o ? "selected" : null }))); s.onchange = () => { S[key] = s.value; drawCmp(); }; return s; };
+    cmp.append(h("div", { class: "controls" }, ctl("Generator", sel("llm", llms, llmName)), ctl("a", sel("a", ctxs, ctxLabel)), ctl("b", sel("b", ctxs, ctxLabel))));
+    const rows = [];
+    for (const metric of ["V_strict", "V", "W", "A_strict", "any_contradicts"]) {
+      const c = acomp(S.llm, S.a, S.b, metric), r = c || ((x) => x && { ...x, diff: -x.diff, mean_a: x.mean_b, mean_b: x.mean_a, ci_lo: -x.ci_hi, ci_hi: -x.ci_lo, cluster_ci_lo: x.cluster_ci_hi == null ? null : -x.cluster_ci_hi, cluster_ci_hi: x.cluster_ci_lo == null ? null : -x.cluster_ci_lo })(acomp(S.llm, S.b, S.a, metric));
+      if (r) rows.push({ label: [METRIC_LABEL[metric] || metric], n: r.n, mean_a: r.mean_a, mean_b: r.mean_b, diff: r.diff, lo: r.ci_lo, hi: r.ci_hi, p: r.p_perm, clo: r.cluster_ci_lo, chi: r.cluster_ci_hi });
+    }
+    cmp.append(rows.length ? h("div", { class: "xblock" }, h("h4", { text: "Paired statistics (from comparisons.csv)" }), forestTable(rows, { labels: ["Metric"], aLabel: ctxLabel(S.a), bLabel: ctxLabel(S.b), cluster: true }))
+      : h("p", { class: "small muted", text: "This pair has no precomputed paired statistics (comparisons.csv holds the planned pairs only); the per-question view below is descriptive." }));
+    if (S.a !== S.b) cmp.append(h("div", { class: "xblock" }, h("h4", { text: "Per question (V_strict)" }), examplesTables(S.llm, S.a, S.b, 10)));
+  };
+  drawCtr(); drawGrid(); drawCmp();
+  return null;
 }
 
 // =====================================================================================================

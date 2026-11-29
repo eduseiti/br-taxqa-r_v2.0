@@ -1,0 +1,1174 @@
+# The executed experiments, for the "Experiments" view of the explorer (docs/explorer/index.html, #/x).
+#
+# This file holds the narrative: what each experiment asked, how it was set up, what it found, and which
+# conclusion it supports. The numbers in the charts and tables are NOT written here: each `blocks` entry names
+# a result table on disk, and scripts/report/build_experiments_data.py reads it into
+# docs/explorer/data/experiments.js. Numbers inside the text (`question`, `design`, `reading`, `conclusion`) are
+# copied from the dated notes in docs/ named in `sources`; keep them in step with those notes.
+#
+# Text fields use a small Markdown subset: paragraphs, "- " lists (two-space indent for a second level),
+# **bold**, `code`, and links [text](#/x/<id>) or [text](#/q/<n>).
+#
+# Block types (rendered by the page):
+#   md               {text}
+#   retrieval_curve  {embeddings, level, view: budget|unit, metric, slice, strategies}  one panel per embedding
+#   retrieval_pairs  {embeddings, pairs: [[a, b]], level, view, cutoffs, metric}      paired diffs (forest)
+#                    a/b "S1@jua-4b-mixed" with embedding "cross" = Gemini − jua
+#   runs_grid        {llms, contexts, metrics}                                         run means, heat table
+#   answer_pairs     {source: primary|slices|crossset|judge, rows: [{llm, a, b, ...}], metric}  forest
+#   table            {source: <csv>, columns: [[column, label, format]], filter: {column: value | [values]}}
+#   inline           {cols: [...], rows: [[...]]}
+#   examples         {llm, a, b}    the questions that gain or lose most, linked to the question pages
+# Every block takes an optional `title` and `note`.
+
+intro: |
+  BR-TaxQA-R v2.0 asks whether **hierarchical segmentation** of the legislation cited by the Receita Federal's
+  *Perguntas e Respostas IRPF 2024* gives better chunks for a RAG system that answers its 715 prose questions.
+  The experiments fall in two groups. **Retrieval quality** tests whether the cited provisions reach the
+  generator's context; it needs no LLM. **Answer quality** scores the generated answers against nuggets drawn
+  from the official answers, with an LLM judge.
+
+  Each experiment below lists its question, its setup, the result (from the result tables on disk) and what it
+  led to. The conclusions at the top link to the experiments that support them.
+
+# The summary page (#/x): the main results, one visual each. `details` links to the experiment pages.
+summary:
+  intro: |
+    Five main results of the experiments so far: all on the 715 questions, a 4k-token context, the primary nugget
+    set and the corpus after fix B. Each result shows one table or chart and links to the experiments behind it.
+    The **Conclusions & timelines** tab lists everything that was run, in order.
+  headlines:
+    - id: h-segmentation
+      title: S2 is the best segmentation
+      text: |
+        S2 is the clear step up from S1, and the simplest strategy at the top: the richer variants built on it are
+        no better, to within noise.
+
+        - **Retrieval:** indexing articles *and* their sub-units (S2) puts +0.10 more of the cited articles into a
+          4k context than whole articles (S1), and +0.06 more of the cited provision text (token recall).
+        - **Answers:** S2 beats S1 for every generator but Sol, by +0.02 to +0.03 V_strict. The gain is
+          significant for Luna and Sabiá-4 (and for Terra on two other nugget sets). It is small, and it depends on
+          the generator.
+        - **The richer variants add nothing measurable:** S3 (+ chapter and section chunks), S2c and S4 (+ the caput
+          sentence) differ from S2 by at most 0.014 V_strict, none significant. Their small edges in the table
+          below (S3's article recall, S2c's and S4's mean V_strict) are within that noise. And the caput sentence
+          costs retrieval: S2c holds significantly *fewer* cited articles than S2, and S4 than S3 (−0.02 at 4k).
+      blocks:
+        - type: strategy_summary
+          title: The five strategies at 4k (jua)
+          llms: [gpt-5.6-luna, sabia-4, sabiazinho-4]
+          note: >-
+            Retrieval: 553 questions citing an article, 4k budget. V_strict: mean over Luna, Sabiá-4 and Sabiazinho-4,
+            the three generators run on every strategy. The S2 − S1 answer gain per generator follows below.
+        - type: answer_pairs
+          title: S2 − S1 answers, V_strict, paired by question (jua, 4k)
+          source: primary
+          metric: V_strict
+          rows:
+            - {llm: gpt-6.2-sol, a: S1_budget4000, b: S2_budget4000}
+            - {llm: gpt-5.6-terra, a: S1_budget4000, b: S2_budget4000}
+            - {llm: gpt-5.6-luna, a: S1_budget4000, b: S2_budget4000}
+            - {llm: sabia-4, a: S1_budget4000, b: S2_budget4000}
+            - {llm: sabiazinho-4, a: S1_budget4000, b: S2_budget4000}
+      details: [r-s1s2, r-token, a-full, a-variants, a-robust, a-granularity]
+    - id: h-embedding
+      title: gemini-embedding-2 is better than jua-4b-mixed for retrieval
+      text: |
+        - **Ranking:** Gemini puts the first cited article much higher (MRR +0.08–0.09, p < .001), and the top 10
+          distinct articles hold more of the cited ones.
+        - **Inside 4k tokens the gain mostly vanishes** (+0.01–0.015 article recall, n.s.). Gemini prefers longer
+          passages, so fewer fit.
+        - **But its contexts state more of the answers' facts** (context support +0.04–0.05, p < .001): they are
+          mostly different passages, 25–29% overlap with jua's. Answers gain +0.025–0.029 V_strict in 3 of the 4
+          comparisons (Luna and Sabiá-4).
+      blocks:
+        - type: embedding_summary
+          title: jua → Gemini, S1 and S2
+      details: [r-gemini, a-gemini]
+    - id: h-ceiling
+      title: The referred documents do not hold all of the answers' gold nuggets
+      text: |
+        - Even given the cited provisions themselves (oracle context, 16k tokens), only about **half** of the
+          official answers' vital facts are fully stated in them, and one fifth in part.
+        - About **one vital fact in six** is stated in no legal text of the corpus: the Receita's own application of
+          the provisions, filing-program instructions, administrative positions. Another 7% is in legislation the
+          answer does not cite.
+        - This caps every RAG system, whatever the segmentation: the oracle 4k context scores only 0.29–0.45
+          V_strict. Generators then state only 48–65% of what their context supports.
+      blocks:
+        - type: stackbar
+          title: Where the vital nuggets of the official answers are stated (audit of 212 vital nuggets, 57 questions)
+          total: 212
+          segments:
+            - ["Fully stated by the cited provisions", 107, good]
+            - [Partly stated, 44, partial]
+            - ["Cited, in the corpus, cut from our oracle context", 12, neutral]
+            - ["In another, uncited text of the corpus", 15, other]
+            - ["The Receita's interpretation of the provisions", 20, gap]
+            - [Filing-program instructions, 8, gap2]
+            - [No basis in any corpus text, 5, gap3]
+            - [Contradicted (not audited), 1, neutral]
+          note: >-
+            Oracle 16k context, judge Gemini 3.8 Flash (Gemini 3.1 Pro agrees: 49.5% fully). The causes of the 60
+            unsupported nuggets were classified by Gemini 3.1 Pro and reviewed by reading. 95% CI for "fully stated":
+            39–62%; the sample is small.
+      details: [a-ceiling]
+    - id: h-closed-book
+      title: The frontier GPT models answer better from memory than with a 4k retrieval context
+      text: |
+        - **The value of retrieval falls as the generator's own knowledge rises.** Closed book → S2 jua:
+          +0.096 (Sabiazinho-4), +0.078 (Sabiá-4), +0.041 (Luna), −0.009 (Terra, n.s.), −0.023 (Sol, n.s.). For
+          Sol, S1 is significantly *below* closed book (−0.036, p 0.03), and even the oracle only matches it.
+        - **What retrieval still buys:** far fewer contradictions. 27–38% of the older generators' closed-book
+          answers contradict a gold fact, against 8–12% with retrieval. Sol contradicts little to begin with
+          (11%).
+      blocks:
+        - type: dotplot_4k
+          title: Answer quality and contradictions at a 4k-token context
+          llms: [gpt-6.2-sol, gpt-5.6-terra, sabia-4, gpt-5.6-luna, sabiazinho-4]
+      details: [a-closed, a-sol]
+    - id: h-citations
+      title: … but from memory they cannot cite back the referred documents
+      text: |
+        - Closed book, the best model (GPT-6.2 Sol) names a cited document in 56% of the questions and cites 24% of
+          the gold articles. The S2 retrieval context holds **50%** of them, and the right document for 94% of the
+          questions.
+        - The older generators cite 3–14% of the gold articles from memory; the Maritaca models invent 5–7× as many
+          non-existent articles and units.
+        - With a context, the GPT models cite most of what they are given (Sol 41% of the gold articles in its
+          S2 answers).
+      blocks:
+        - type: levels_table
+          title: "Recall of the cited law at three levels: the retrieval context vs the citations written in the answers"
+          source: nuggets/scoring/analysis/gold-v0-auto/gemini-3.8-flash/all/sol_report/t6_citations_vs_retrieval.csv
+          groups:
+            - label: Retrieval context, 4k
+              default: true
+              rows:
+                - ["retrieval context S2 4k (jua)", "S2 4k context (jua)"]
+                - ["retrieval context S1 4k (jua)", "S1 4k context (jua)"]
+            - label: Closed-book answers, in-text citations
+              default: true
+              rows:
+                - ["GPT-6.2 Sol: closed book, in-text", "GPT-6.2 Sol, closed book"]
+                - ["GPT-5.6 Terra: closed book, in-text", "GPT-5.6 Terra, closed book"]
+                - ["GPT-5.6 Luna: closed book, in-text", "GPT-5.6 Luna, closed book"]
+                - ["Sabiá-4: closed book, in-text", "Sabiá-4, closed book"]
+                - ["Sabiazinho-4: closed book, in-text", "Sabiazinho-4, closed book"]
+            - label: Retrieval context, Gemini
+              rows:
+                - ["retrieval context S2 4k (gemini)", "S2 4k context (Gemini)"]
+                - ["retrieval context S1 4k (gemini)", "S1 4k context (Gemini)"]
+            - label: RAG answers (S2 4k jua), in-text citations
+              rows:
+                - ["GPT-6.2 Sol: S2 4k jua, in-text", "GPT-6.2 Sol, S2 4k"]
+                - ["GPT-5.6 Terra: S2 4k jua, in-text", "GPT-5.6 Terra, S2 4k"]
+                - ["GPT-5.6 Luna: S2 4k jua, in-text", "GPT-5.6 Luna, S2 4k"]
+                - ["Sabiá-4: S2 4k jua, in-text", "Sabiá-4, S2 4k"]
+                - ["Sabiazinho-4: S2 4k jua, in-text", "Sabiazinho-4, S2 4k"]
+            - label: Oracle answers (cited articles as context), in-text citations
+              rows:
+                - ["GPT-6.2 Sol: oracle 4k, in-text", "GPT-6.2 Sol, oracle 4k"]
+                - ["GPT-5.6 Terra: oracle 4k, in-text", "GPT-5.6 Terra, oracle 4k"]
+                - ["GPT-5.6 Luna: oracle 4k, in-text", "GPT-5.6 Luna, oracle 4k"]
+                - ["Sabiá-4: oracle 4k, in-text", "Sabiá-4, oracle 4k"]
+                - ["Sabiazinho-4: oracle 4k, in-text", "Sabiazinho-4, oracle 4k"]
+          note: >-
+            Recall: the share of the question's gold items that the context holds, or that the answer cites, averaged
+            over the questions with gold at that level (article level: the 553 questions citing an article). In parentheses:
+            the share of questions with at least one gold item held or cited. The same gold items and denominators
+            are used for contexts and answers.
+      details: [a-citations, a-sol]
+
+conclusions:
+  - id: c-s2-retrieval
+    verdict: supported
+    title: S2 retrieves the cited law much better than S1
+    text: |
+      Indexing articles **and** their paragraphs, incisos and alíneas (S2) puts more of the cited provisions in a
+      4k-token context than indexing whole articles (S1): article recall 0.40 → 0.50 with jua. It holds at
+      every budget and with both embeddings. Weighted by tokens, the gain is real at the provision level (+0.06
+      token recall) but mostly fragments at the article level (+0.01).
+    evidence: [r-s1s2, r-granularity, r-token]
+  - id: c-s2-answers
+    verdict: partly
+    title: S2 also gives better answers, but by little, and not for every generator
+    text: |
+      S2 − S1 V_strict is +0.02 to +0.03 at 4k, significant for Luna and Sabiá-4 (and for Terra on two other
+      nugget sets), robust to chapter clustering, nugget damage and a second judge. Sabiazinho-4 gains nothing;
+      with the Gemini embedding Sabiá-4 gains nothing; GPT-6.2 Sol gains +0.013 (p 0.10).
+    evidence: [a-full, a-robust, a-gemini, a-sol]
+  - id: c-mechanism
+    verdict: partly
+    title: The S2 gain comes from fine-grained citations, and from better use of the context
+    text: |
+      On questions that cite sub-article units, S2 retrieves +0.17 more of them and answers tend to improve; on
+      questions that cite whole articles, S2 costs nothing. Most of the answer gain occurs where the context's
+      nugget support is unchanged: S2 helps generators use what they get. Sol is the exception (its small gain
+      is on whole-article questions).
+    evidence: [r-granularity, a-granularity, a-ceiling]
+  - id: c-variants
+    verdict: not_supported
+    title: Groupings (S3) and the caput sentence (S2c, S4) add nothing over S2
+    text: |
+      At 4k, S3, S2c and S4 answers differ from S2 by at most 0.014 V_strict, none significant. S3 gives no
+      document-level retrieval gain; its whole-article gain appears only at larger budgets (+0.06 at 16k), where
+      no answers were generated on the full set. Its context-precision lead was an artefact of the hit rule.
+    evidence: [r-s3, a-variants, r-token]
+  - id: c-embedding
+    verdict: supported
+    title: A better embedding ranks better and gives better answers, though 4k recall barely moves
+    text: |
+      gemini-embedding-2 raises MRR by 0.08–0.09, but within 4k tokens article recall gains only +0.01 (n.s.).
+      Its contexts are mostly different passages, which state more of the answers' facts (+0.04–0.05 context
+      support), and answers gain +0.025–0.029 V_strict in 3 of 4 comparisons.
+    evidence: [r-gemini, a-gemini]
+  - id: c-ceiling
+    verdict: supported
+    title: Answers are capped by what the cited law says and by how much of the context generators use
+    text: |
+      Even the cited provisions (oracle 4k) fully support only ≈ 47% of the vital nuggets: about one vital fact in
+      six is the Receita's own application, a program instruction or an administrative position, stated in no
+      legal text of the corpus. Generators then state only 48–65% of what their context supports.
+    evidence: [a-ceiling]
+  - id: c-generator
+    verdict: supported
+    title: The value of retrieval falls as the generator's own knowledge rises
+    text: |
+      Closed book → S2 jua: +0.096 (Sabiazinho-4), +0.078 (Sabiá-4), +0.041 (Luna), −0.009 (Terra), −0.023 (Sol).
+      For Sol, S1 at 4k is significantly worse than closed book. Retrieval still cuts contradictions for every
+      generator (27–38% → 8–12% of answers for the older ones). Closed book, Sol cites 24% of the gold articles
+      from memory; the S2 context holds 50%.
+    evidence: [a-closed, a-citations, a-sol]
+  - id: c-metric
+    verdict: partly
+    title: Binary recall is as good a predictor of answer quality as the token-weighted metrics
+    text: |
+      Per question, the recall-type metrics track V_strict about equally (ρ ≤ 0.29); precision and noise share
+      track it worse. Only for Sol does the token-weighted retrieval gain predict the answer gain better than the
+      binary full hit.
+    evidence: [a-metric, r-token]
+  - id: c-method
+    verdict: method
+    title: The corpus and matcher fixes did not change any conclusion
+    text: |
+      Leaving the revoked RIR/1999 out of the corpus, the gold-matcher fix (A) and the corpus revision (B) moved
+      retrieval and answer means by at most a few thousandths, and the headline comparisons kept their
+      significance.
+    evidence: [r-rir1999, r-fixa, r-fixb]
+
+open_items: |
+  - **Budget sweep of answers** (2k / 8k / 16k) on the full question set, at least for Sol and Terra: the
+    retrieval side shows S3's whole-article gain and the whole-article recall growing with the budget, but full
+    answer sets exist only at 4k.
+  - `gpt-6.1-terra` closed book + S2, to separate model generation from tier (≈ $6).
+  - Bind unattributed in-text citation chains ("conforme o art. 63") to the claim's source (mainly the Maritaca
+    models).
+  - A human calibration sample of the judge (the 72 Flash–Pro disagreements are the natural candidates), and a
+    tax-law review of the 60 unsupported oracle nuggets (`review.csv`).
+  - Context support with the 16k oracle on all 596 questions; the other two nugget sets and the perturbation test
+    for the Gemini comparison.
+
+tracks:
+  retrieval:
+    title: Retrieval quality
+    intro: |
+      The legal-provision test: for each question, do the provisions the official answer cites reach the context
+      the generator sees? Gold at three levels (document, article, provision); recall within a token budget
+      (1k–16k) is the main view, ranking metrics (MRR, recall@k over distinct units) the second. No LLM; a full
+      rerun takes ≈ 30 s (`rag.py retrieve` + `evaluate`).
+  answers:
+    title: Answer quality
+    intro: |
+      Each official answer is split into nuggets (atomic facts, vital or okay); an LLM judge (Gemini 3.8 Flash)
+      labels each nugget against a system answer as support / partial / not support / contradicts. The headline is
+      **V_strict**: the share of vital nuggets fully supported. Comparisons are paired by question (bootstrap CI,
+      permutation p, chapter-cluster CI).
+
+experiments:
+  # ------------------------------------------------------------------------------------------------------------
+  # Retrieval quality
+  # ------------------------------------------------------------------------------------------------------------
+  - id: r-corpus
+    track: retrieval
+    kind: method
+    date: 2026-10-08
+    title: The corpus and the five segmentation strategies
+    question: Which chunks does each strategy index, from the same LexML corpus?
+    design: |
+      The 453 documents cited by the P&R (laws, decrees, INs, rulings, court decisions) were fetched and parsed to
+      LexML XML. One segmentation pass writes every unit once (`segmented/chunks_all.csv.gz`); a strategy is the
+      set of unit types it indexes (`scripts/rag/strategies.yaml`):
+      - **S1**: the article (or top-level dispositivo), plus non-statutory text and tables;
+      - **S2**: S1 + every sub-article unit (caput, paragraph, inciso, alínea, item), each prefixed with its
+        ancestor path;
+      - **S3**: S2 + one chunk per grouping (parte, livro, título, capítulo, seção…), up to 8,192 tokens;
+      - **S2c / S4**: S2 / S3 with the caput's opening sentence in paragraph-family chunks.
+
+      Embeddings: `jua-4b-mixed` (open, own endpoint) and later `gemini-embedding-2`. Retrieval fills the context
+      with the best-ranked chunks, skipping text already included, up to the budget.
+    blocks:
+      - type: strategies
+        title: Chunks indexed per strategy (corpus after fix B, RIR/1999 excluded)
+    conclusion: |
+      S2 has 3.4× as many chunks as S1, most of them short. S2c and S4 index the same units as S2 and S3, with a
+      different text.
+    sources:
+      - 20260923_193852_segmentation_strategies_for_rag_experiments.md
+      - 20261005_184116_segmentation_s3_vs_lima_ementa_and_caput_strategy_plan.md
+      - 20261007_180833_corpus_fixes_and_full_rebuild_plan.md
+    next: [r-metrics]
+
+  - id: r-metrics
+    track: retrieval
+    kind: method
+    date: 2026-10-13
+    title: Designing the legal-provision test
+    question: How should a chunk that is coarser or finer than the cited unit be credited?
+    design: |
+      - **Gold:** the references of each question resolved to the corpus: documents, articles and provisions
+        (596 questions cite at least one).
+      - **Hit rule:** a chunk is a **full** hit for a gold item when it contains it (the unit, an ancestor, a
+        grouping that holds it, or all parts of a split article); a descendant chunk is a **partial** ("any") hit.
+        At the article level any chunk of the article is a full hit.
+      - **Views:** *budget* (what fits in 1k–16k tokens: membership, not position), *unit* (the first k distinct
+        articles or provisions: recall@k, MRR, nDCG@10), *raw* (chunk ranks).
+      - **Slices:** explicit vs embedded references, statutory vs non-statutory, annexes, whole-article vs
+        sub-article citations.
+    conclusion: |
+      Recall **within the token budget** is the main criterion, because it is what the generator gets; the
+      ranking metrics explain it.
+    sources:
+      - 20261013_111626_retrieval_metrics_views_and_position_metrics.md
+    next: [r-rir1999, r-s1s2]
+
+  - id: r-rir1999
+    track: retrieval
+    kind: method
+    date: 2026-10-22
+    title: Leaving the revoked RIR/1999 out of the corpus
+    question: Does a revoked regulation, cited only inside one embedded quote, distort retrieval?
+    design: |
+      The RIR/1999 (Decreto 3.000/1999) was revoked by the RIR/2018 but entered the corpus through one embedded
+      reference (Q282). Its articles near-duplicate the RIR/2018's and took context space. It was excluded
+      through `scripts/rag/corpus_exclusions.yaml` (main run `irpf`); `irpf_with_rir1999` keeps it as the ablation.
+    blocks:
+      - type: inline
+        title: Article recall at 4k, with → without the RIR/1999 (jua)
+        cols: [Strategy, With, Without, Change]
+        rows:
+          - [S1, 0.383, 0.398, "+0.015"]
+          - [S2, 0.495, 0.503, "+0.009"]
+          - [S3, 0.494, 0.507, "+0.013"]
+          - [S2c, 0.468, 0.480, "+0.012"]
+          - [S4, 0.468, 0.487, "+0.020"]
+    conclusion: |
+      Every strategy and budget improves; S1 → S2 at 4k stays +0.105 (p < 0.001). The audit found no other
+      document revoked as a whole before the P&R date that the rule applies to.
+    sources:
+      - 20261022_203625_corpus_exclusion_revoked_rir1999.md
+    next: [r-s1s2]
+
+  - id: r-s1s2
+    track: retrieval
+    kind: experiment
+    date: 2026-10-23
+    title: S1 vs S2 (and S3, S2c, S4) at five budgets
+    question: Does indexing sub-article units put more of the cited law into the context?
+    design: |
+      Same embedding (jua), same queries, same context filling; only the indexed chunks change. 596 questions with
+      resolved gold; budgets 1k, 2k, 4k, 8k, 16k. Current numbers are from evaluation
+      `v3_either_containment_merge_skip` (after fix B).
+    blocks:
+      - type: retrieval_curve
+        title: Article recall within the budget
+        embeddings: [jua-4b-mixed]
+        level: article
+        view: budget
+        metric: recall
+        slice: all
+        strategies: [S1, S2, S3, S2c, S4]
+      - type: retrieval_pairs
+        title: Paired differences, article recall (jua)
+        embeddings: [jua-4b-mixed]
+        pairs: [[S1, S2], [S2, S3], [S2, S2c], [S3, S4]]
+        level: article
+        view: budget
+        cutoffs: ["4000"]
+        metric: recall
+      - type: retrieval_curve
+        title: Provision recall (full hit) within the budget
+        embeddings: [jua-4b-mixed]
+        level: provision
+        view: budget
+        metric: full_recall
+        slice: all
+        strategies: [S1, S2, S3]
+    reading: |
+      - An S2 hit can be a short inciso instead of a whole long article, so more distinct relevant provisions fit
+        in the same budget.
+      - The caput variants (S2c, S4) retrieve slightly **worse** than S2 / S3 (−0.02 article recall at 4k,
+        p < 0.02): the longer paragraph chunks fit less.
+      - S3 ≈ S2 at 4k.
+    conclusion: |
+      **S2 > S1 by +0.10 article recall at 4k (0.40 → 0.50), at every budget.** This premise justified the
+      trimmed answer grid: S1 vs S2 at 4k as the main comparison, S3 / S2c / S4 as secondary.
+    sources:
+      - 20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md
+    next: [a-full, r-gemini, r-granularity]
+
+  - id: r-gemini
+    track: retrieval
+    kind: experiment
+    date: 2026-11-08
+    title: A second embedding, gemini-embedding-2 (retrieval gate)
+    question: Does a stronger commercial embedding change what reaches the context, and does S2 > S1 survive it?
+    design: |
+      The whole corpus and the queries were embedded again with `gemini-embedding-2` (OpenRouter, $5.08). Same
+      strategies, budgets and gold. The gate before spending on answers: is the retrieval difference worth
+      testing on answers?
+    blocks:
+      - type: retrieval_pairs
+        title: Gemini − jua, paired by question
+        embeddings: [cross]
+        pairs: [[S1, S1], [S2, S2]]
+        level: article
+        view: budget
+        cutoffs: ["1000", "4000", "16000"]
+        metric: recall
+      - type: retrieval_pairs
+        title: "Gemini − jua, ranking: MRR (unit view)"
+        embeddings: [cross]
+        pairs: [[S1, S1], [S2, S2]]
+        level: article
+        view: unit
+        cutoffs: ["-"]
+        metric: mrr
+      - type: retrieval_curve
+        title: Article recall within the budget, both embeddings
+        embeddings: [jua-4b-mixed, gemini-emb-2]
+        level: article
+        view: budget
+        metric: recall
+        slice: all
+        strategies: [S1, S2]
+    reading: |
+      - Gemini ranks the cited provisions clearly better (MRR +0.08–0.09; top-10 article recall +0.05 to +0.08,
+        p < .001).
+      - Within 4k the advantage nearly vanishes: most rank improvements happen inside the context (rank ≈ 5 → 2)
+        or deep outside it (≈ 200 → 70), and Gemini prefers longer passages (+18–21%), so fewer fit.
+      - Its contexts overlap only 25–29% with jua's: mostly **different** passages.
+      - The S1 → S2 gain is the same under both embeddings.
+    conclusion: |
+      The gate passed on the overlap argument: the contexts differ even if cited-article recall does not. First
+      context support, then answers ([a-gemini](#/x/a-gemini)).
+    sources:
+      - 20261108_153258_gemini_embedding_2_comparison_plan.md
+      - 20261108_175117_gemini_embedding_2_setup_embedding_and_retrieval_gate.md
+    next: [a-gemini]
+
+  - id: r-fixa
+    track: retrieval
+    kind: method
+    date: 2026-11-15
+    title: "Fix A: the gold matcher (annex rule, misparsed article chunks)"
+    question: Are some gold provisions unmatchable because of how annexes and misparsed articles are matched?
+    design: |
+      Building the corpus explorer showed (i) annex articles matched against the main text and (ii) parser
+      output that had turned citation lines and headings into fake `Art. N` chunks. Fix A changed the matcher
+      only (no re-parse): the annex rule, and skipping the misparsed chunks. Retrieval, evaluation, contexts and
+      the oracle answers were regenerated ($0.08).
+    conclusion: |
+      Small effects on recall and on the oracle runs; no conclusion changed. The corpus itself was repaired later
+      ([fix B](#/x/r-fixb)).
+    sources:
+      - 20261115_172140_gold_matcher_annex_rule_and_misparsed_articles.md
+      - 20261115_181838_fix_a_gold_matcher_results.md
+    next: [r-fixb]
+
+  - id: r-granularity
+    track: retrieval
+    kind: analysis
+    date: 2026-11-22
+    title: Scoring granularity — whole-article vs sub-article citations
+    question: |
+      Is S1 penalised or favoured by the hit rule, and does the S1/S2 ordering depend on whether the citation is
+      a whole article or a sub-article unit?
+    design: |
+      Questions grouped by what they cite: 187 only whole articles, 130 only sub-article units, 235 a mix, 44 no
+      statutory provision. Provision-level full hit vs graded coverage (A1's `item_coverage`).
+    blocks:
+      - type: retrieval_curve
+        title: "Provision recall (full hit), sub-article citations only"
+        embeddings: [jua-4b-mixed]
+        level: provision
+        view: budget
+        metric: full_recall
+        slice: sub_article
+        strategies: [S1, S2, S3]
+      - type: retrieval_curve
+        title: "Provision recall (full hit), whole-article citations only"
+        embeddings: [jua-4b-mixed]
+        level: provision
+        view: budget
+        metric: full_recall
+        slice: whole_article
+        strategies: [S1, S2, S3]
+      - type: table
+        title: S2 − S1 at 4k by the question's citation granularity (provision level)
+        source: nuggets/scoring/analysis/gold-v0-auto/gemini-3.8-flash/all/sol_report/t2_retrieval_by_granularity_4k.csv
+        columns:
+          - [embedding, Embedding, text]
+          - [group, Questions, text]
+          - [S1 full, S1 full hit, "3"]
+          - [S2 full, S2 full hit, "3"]
+          - [S2−S1 full, S2 − S1 full, diff]
+          - [S2−S1 coverage, S2 − S1 coverage, diff]
+    reading: |
+      - A whole-article S1 chunk is a full hit for any unit inside it, so S1 is not penalised by the rule; its
+        cost is that fewer distinct articles fit in the budget.
+      - For a whole-article citation at the provision level only the S2 ART chunk counts as full; S2's sub-unit
+        chunks are only partial hits. The S1/S2 ordering therefore **flips** for whole-article citations under
+        the strict rule (S1 0.257 vs S2 0.234 at 4k), and mostly disappears with graded credit.
+    conclusion: |
+      **Asymmetric, not a crossover:** S2's retrieval lead is large on sub-article citations (+0.15 to +0.17) and
+      near zero on whole-article ones. The answer side of this split is [a-granularity](#/x/a-granularity).
+    sources:
+      - 20261122_130934_retrieval_scoring_granularity_and_answer_quality.md
+    next: [a-granularity, r-token, r-s3]
+
+  - id: r-fixb
+    track: retrieval
+    kind: method
+    date: 2026-11-22
+    title: "Fix B: corpus revision (parser rule, .docx repairs, re-run of everything)"
+    question: With the misparses repaired at the source, do any results move?
+    design: |
+      A parser rule (an `Art. N` line followed by a citation is not an article label), `.docx` repairs where the
+      source itself is wrong (DL 5.844, Lei 12.715), new audit checks (`Art . 1º` with a space; treaty annexes).
+      Then re-segmentation, re-embedding of the changed texts, retrieval, evaluation, contexts, 121 new answers
+      and rescoring ($0.98 on OpenRouter). Released as HF repos A `5886f9a` and B `4ea3a09`.
+    conclusion: |
+      Negligible: 4k recall unchanged at the article and provision levels; run-level V_strict |Δ| ≤ 0.0034; the
+      headline comparisons keep their significance. Every number in this view is after fix B.
+    sources:
+      - 20261122_181611_fix_b_corpus_revision_results.md
+    next: [r-token]
+
+  - id: r-token
+    track: retrieval
+    kind: experiment
+    date: 2026-11-22
+    title: "A1: a token-weighted provision metric"
+    question: |
+      Binary hits are generous to coarse chunks (S1 articles, S3 groupings). How much of the cited **text**
+      actually reaches the context, and how much of the context is the cited text?
+    design: |
+      A token count per LexML unit (`segmented/unit_tokens.csv.gz`, 81,179 units) and a token accounting of every
+      budget-view context against the gold units. Five new metrics: `token_recall`, `item_coverage`,
+      `token_precision`, `noise_share`, `scaffold_share` (evaluation `v3_either_containment_merge_skip`). No API
+      calls.
+    blocks:
+      - type: table
+        title: Retrieval at 4k, binary and token-weighted
+        source: nuggets/scoring/analysis/gold-v0-auto/gemini-3.8-flash/all/sol_report/t1_retrieval_4k.csv
+        columns:
+          - [embedding, Embedding, text]
+          - [level, Level, text]
+          - [strategy, Strategy, text]
+          - [binary recall, Binary recall, "3"]
+          - [token recall, Token recall, "3"]
+          - [item coverage, Item coverage, "3"]
+          - [token precision, Token precision, "3"]
+          - [noise share, Noise share, "3"]
+          - [scaffold share, Scaffold share, "3"]
+      - type: retrieval_curve
+        title: Token recall at the provision level
+        embeddings: [jua-4b-mixed, gemini-emb-2]
+        level: provision
+        view: budget
+        metric: token_recall
+        slice: all
+        strategies: [S1, S2, S3, S2c, S4]
+      - type: retrieval_curve
+        title: Noise share (off-gold content tokens) at the provision level
+        embeddings: [jua-4b-mixed]
+        level: provision
+        view: budget
+        metric: noise_share
+        slice: all
+        strategies: [S1, S2, S3, S2c, S4]
+    reading: |
+      - A 4k context is only 7–9% gold text at the provision level (11–13% at the article level); 62–68% is
+        off-gold content and 25–30% scaffold (title/ementa prefixes, ancestor paths).
+      - Provision level: S2's token-recall gain (+0.060) is as large as its binary gain.
+      - Article level: binary +0.106 but token recall only +0.008 (p .15, jua): S2 reaches more cited articles,
+        but with a paragraph or an inciso of each.
+      - S3's context-precision lead was an artefact: token precision +0.004 over S2.
+    conclusion: |
+      Report retrieval at the **provision level with token recall**; quote article-level binary recall only next
+      to its token-weighted counterpart. Whether token metrics track answers better: [a-metric](#/x/a-metric).
+    sources:
+      - 20261122_164407_methodology_additions_plan_token_weighted_citations_sol_and_fix_b.md
+      - 20261122_192653_a1_token_weighted_provision_metric_results.md
+    next: [a-metric]
+
+  - id: r-s3
+    track: retrieval
+    kind: analysis
+    date: 2026-11-22
+    title: S3's grouping chunks under the same rules
+    question: Do chapter and section chunks retrieve better, and at what cost?
+    design: |
+      A grouping chunk is a hit at every level for everything inside it (generous by construction). Compared with
+      S2 at each budget, by level, and with the token metrics.
+    blocks:
+      - type: retrieval_pairs
+        title: S3 − S2, provision full recall by budget (jua)
+        embeddings: [jua-4b-mixed]
+        pairs: [[S2, S3]]
+        level: provision
+        view: budget
+        cutoffs: ["1000", "2000", "4000", "8000", "16000"]
+        metric: full_recall
+      - type: retrieval_pairs
+        title: S3 − S2, document recall by budget (jua)
+        embeddings: [jua-4b-mixed]
+        pairs: [[S2, S3]]
+        level: document
+        view: budget
+        cutoffs: ["1000", "4000", "16000"]
+        metric: recall
+    reading: |
+      - **Document level: no gain** (one of the top 10 distinct documents is already right for 96% of questions).
+      - Whole-article citations: +0.02 over S2 at 4k, +0.06 at 16k. A grouping chunk then holds the whole cited
+        article.
+      - The cost is crowding out: when a grouping chunk is in a 4k context (58% of questions) it takes 32% of the
+        tokens; S3 has the highest noise share of the S2 family.
+    conclusion: |
+      S3's possible advantage lies at large budgets, where answers were generated only on 30-question samples.
+      At 4k it equals S2 for answers too ([a-variants](#/x/a-variants)).
+    sources:
+      - 20261122_130934_retrieval_scoring_granularity_and_answer_quality.md
+      - 20261122_192653_a1_token_weighted_provision_metric_results.md
+
+  # ------------------------------------------------------------------------------------------------------------
+  # Answer quality
+  # ------------------------------------------------------------------------------------------------------------
+  - id: a-nuggets
+    track: answers
+    kind: method
+    date: 2026-10-21
+    title: Nuggetization of the 715 gold answers
+    question: How can a free-text answer be scored against the official one, reproducibly?
+    design: |
+      - **Creation** (`create_v4`, one call): each official answer → atomic nuggets with an importance (vital /
+        okay), a category and the values they state. Three model families (GPT-6.1 Sol = primary set, Gemini 3.1
+        Pro, Qwen3.8-Max) for cross-set checks.
+      - **Preview** (10 questions) and **phase 1 pilot** (`stratified_30`) fixed the prompts and the gate.
+      - **Phases 2–4** on all 715: validation and repair, two independent LLM auditors, round trip, planted
+        errors, gold self-score, known-answer tests to choose the judge. Frozen as `nuggets/gold/v0-auto/`.
+      - Nuggetization cost $76.57 in all (phases 2–4: $65.34).
+    blocks:
+      - type: nuggetset
+        title: The frozen primary nugget set
+      - type: inline
+        title: Phase 2–4 gate
+        cols: [Gate, Threshold, Result]
+        rows:
+          - [Hard validation errors, "0", "3 enumerated items in 3 questions after 2 repair rounds (listed)"]
+          - [Gold self-score, "≥ 98%", "Flash 99.9%; 3.1 Pro 100% (stratified_70)"]
+          - [Flagged by both auditors after repair, "≤ 2%", "0.03% (1.3% before repair)"]
+          - [Judge sensitivity (value / year / verdict), "≥ 0.90", "Flash V 97%, VP 100%, Y 99%, N 96%"]
+          - [Auditors catch planted errors, "≥ 80%", "3.1 Pro 96%, Qwen 93%"]
+    conclusion: |
+      Gemini 3.8 Flash became the judge (prompt `assign_v2`); V_strict (vital nuggets, full support only) the
+      headline metric.
+    sources:
+      - 20261011_224049_gold_answer_nuggetization_plan_v2.md
+      - 20261012_192640_nuggetization_phase1_pilot.md
+      - 20261013_103834_nuggetization_open_decisions.md
+      - 20261021_155704_nuggetization_phases_2_to_4_execution.md
+    next: [a-pilot]
+
+  - id: a-pilot
+    track: answers
+    kind: experiment
+    date: 2026-10-23
+    title: Generation pilot — 14 context sets × 4 generators on 30 questions
+    question: Do the prompt, the generators and the controls behave, and what would a full run cost?
+    design: |
+      `stratified_30`; S1–S4 at 4k, S1 / S2 at 2k and 8k, closed book, oracle 4k and 16k, wrong context (another
+      question's S2 context) and `context_v1` (template ablation). Generators: GPT-5.6 Terra and Luna
+      (OpenRouter), Sabiá-4 and Sabiazinho-4 (Maritaca). $5.59.
+    blocks:
+      - type: runs_grid
+        title: V_strict on the pilot sample (30 questions; oracle 25)
+        llms: [gpt-5.6-terra, gpt-5.6-luna, sabia-4, sabiazinho-4]
+        contexts: [closed_book, S1_budget2000, S2_budget2000, S1_budget8000, S2_budget8000, S2_budget4000_context_v1, oracle_budget16000, wrong-S2_budget4000]
+        metrics: [V_strict]
+        only_n: 30
+        note: Means over 30 questions are noisy (pilot hints of S3 / S2c gains did not survive the full set).
+    reading: |
+      - The **wrong-context control works**: V_strict 0, abstention 87–100%; its few non-abstentions answer the
+        donor question's topic.
+      - Luna abstains most (10–23% on retrieval sets), a generator trait that lowers its recall on every
+        strategy alike.
+    conclusion: |
+      The grid was trimmed to fit the budget: S1 / S2 / S3 / S2c / S4 at 4k, closed book and oracle 4k on all 715
+      questions; Terra on S1, S2, closed book and oracle only; budgets and controls kept at pilot size.
+    sources:
+      - 20261023_110952_rag_phase3_generation_pilot.md
+      - 20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md
+    next: [a-full]
+
+  - id: a-full
+    track: answers
+    kind: experiment
+    date: 2026-10-23
+    title: First full evaluation — S1 vs S2 at 4k on 715 questions
+    question: Does S2's retrieval advantage become better answers? (pre-registered hypothesis H1)
+    design: |
+      25 generation runs on all 715 questions ($41.95), scored by Gemini 3.8 Flash against the primary nugget set
+      ($55.96 with context support, cross-sets and a second judge). Paired comparisons over 714 questions.
+      Pre-registered before scoring: S2 > S1; S3, S2c, S4 > S2; gains on temporal facts and on conditions.
+    blocks:
+      - type: runs_grid
+        title: Run means, 4k, jua (715 questions; oracle 596)
+        llms: [gpt-5.6-terra, gpt-5.6-luna, sabia-4, sabiazinho-4]
+        contexts: [closed_book, S1_budget4000, S2_budget4000, oracle_budget4000]
+        metrics: [V_strict, any_contradicts, abstained]
+      - type: answer_pairs
+        title: S2 − S1, V_strict, paired by question
+        source: primary
+        metric: V_strict
+        rows:
+          - {llm: gpt-5.6-terra, a: S1_budget4000, b: S2_budget4000}
+          - {llm: gpt-5.6-luna, a: S1_budget4000, b: S2_budget4000}
+          - {llm: sabia-4, a: S1_budget4000, b: S2_budget4000}
+          - {llm: sabiazinho-4, a: S1_budget4000, b: S2_budget4000}
+      - type: examples
+        title: "Questions with the largest S1 → S2 change (Luna)"
+        llm: gpt-5.6-luna
+        a: S1_budget4000
+        b: S2_budget4000
+    reading: |
+      - Positive for all four generators, significant for Luna and Sabiá-4 (+0.028, +0.027; a 10% relative gain).
+      - The chapter-cluster bootstrap agrees; S2 wins in 19–24 of 48 chapters per generator.
+      - The temporal and condition hypotheses are **not supported**.
+    conclusion: |
+      **S2 > S1 for answers, but small: +0.02–0.03 V_strict.** Why so small: [a-ceiling](#/x/a-ceiling). How
+      robust: [a-robust](#/x/a-robust).
+    sources:
+      - 20261023_151928_rag_phase3_trimmed_full_generation.md
+      - 20261023_210727_rag_phase5_scoring_and_analysis.md
+    next: [a-variants, a-closed, a-ceiling, a-robust]
+
+  - id: a-variants
+    track: answers
+    kind: experiment
+    date: 2026-10-23
+    title: S3, S2c and S4 against S2 (hypotheses H2–H3)
+    question: Do grouping chunks (context that explains the subject) or the caput sentence improve answers?
+    design: |
+      Same 4k budget, Luna, Sabiá-4, Sabiazinho-4 on 715 questions. At 4k, S2 and S3 hold the gold equally
+      often, so an S3 − S2 difference would come from the form of the context, not from retrieval.
+    blocks:
+      - type: answer_pairs
+        title: Differences in V_strict
+        source: primary
+        metric: V_strict
+        rows:
+          - {llm: gpt-5.6-luna, a: S2_budget4000, b: S3_budget4000}
+          - {llm: sabia-4, a: S2_budget4000, b: S3_budget4000}
+          - {llm: sabiazinho-4, a: S2_budget4000, b: S3_budget4000}
+          - {llm: gpt-5.6-luna, a: S2_budget4000, b: S2c_budget4000}
+          - {llm: sabia-4, a: S2_budget4000, b: S2c_budget4000}
+          - {llm: sabiazinho-4, a: S2_budget4000, b: S2c_budget4000}
+          - {llm: gpt-5.6-luna, a: S3_budget4000, b: S4_budget4000}
+          - {llm: sabia-4, a: S3_budget4000, b: S4_budget4000}
+          - {llm: sabiazinho-4, a: S3_budget4000, b: S4_budget4000}
+    conclusion: |
+      **Not supported:** |Δ| ≤ 0.014, none significant. The pilot hints of S3 / S2c gains were noise. S3 might
+      still help at larger budgets ([r-s3](#/x/r-s3)), not tested on answers.
+    sources:
+      - 20261023_210727_rag_phase5_scoring_and_analysis.md
+      - 20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md
+
+  - id: a-closed
+    track: answers
+    kind: control
+    date: 2026-10-23
+    title: Closed book vs retrieval — what does retrieval buy?
+    question: How do RAG answers compare with the same generator answering from memory?
+    design: |
+      Closed book = the same prompt without a context. Paired by question against S1 and S2 at 4k.
+    blocks:
+      - type: answer_pairs
+        title: Closed book → S2 4k, V_strict
+        source: primary
+        metric: V_strict
+        rows:
+          - {llm: gpt-5.6-terra, a: closed_book, b: S2_budget4000}
+          - {llm: gpt-5.6-luna, a: closed_book, b: S2_budget4000}
+          - {llm: sabia-4, a: closed_book, b: S2_budget4000}
+          - {llm: sabiazinho-4, a: closed_book, b: S2_budget4000}
+      - type: answer_pairs
+        title: Closed book → S2 4k, share of answers contradicting a vital fact
+        source: primary
+        metric: any_contradicts
+        rows:
+          - {llm: gpt-5.6-terra, a: closed_book, b: S2_budget4000}
+          - {llm: gpt-5.6-luna, a: closed_book, b: S2_budget4000}
+          - {llm: sabia-4, a: closed_book, b: S2_budget4000}
+          - {llm: sabiazinho-4, a: closed_book, b: S2_budget4000}
+    conclusion: |
+      Retrieval helps the weaker generators' recall (+0.04 to +0.10) but not Terra's, whose closed-book score is
+      as high as its RAG ones. For everyone it **cuts contradictions** (27–38% → 8–14% of answers). The newer
+      Sol extends this pattern ([a-sol](#/x/a-sol)).
+    sources:
+      - 20261023_210727_rag_phase5_scoring_and_analysis.md
+    next: [a-sol]
+
+  - id: a-robust
+    track: answers
+    kind: analysis
+    date: 2026-10-23
+    title: Robustness of S2 > S1
+    question: Does the S2 > S1 answer gain depend on the nugget set, the judge or a few nuggets?
+    design: |
+      - Nugget subsets: without filing-program (PGD) facts, only facts all three families agree on, without
+        audit-flagged facts.
+      - Two other nugget sets (Gemini 3.1 Pro, Qwen3.8-Max) for Terra and Sabiá-4.
+      - A second judge (Gemini 3.1 Pro) on `stratified_70`.
+      - Randomly damaged nugget sets (drop, merge, flip importance; 1,000 replicates per setting).
+    blocks:
+      - type: answer_pairs
+        title: S1 → S2 under the other nugget sets
+        source: crossset
+        metric: V_strict
+        rows:
+          - {llm: gpt-5.6-terra, a: S1_budget4000, b: S2_budget4000, nugget_set: gemini-3.1-pro.rep0}
+          - {llm: gpt-5.6-terra, a: S1_budget4000, b: S2_budget4000, nugget_set: qwen3.8-max.rep0}
+          - {llm: sabia-4, a: S1_budget4000, b: S2_budget4000, nugget_set: gemini-3.1-pro.rep0}
+          - {llm: sabia-4, a: S1_budget4000, b: S2_budget4000, nugget_set: qwen3.8-max.rep0}
+      - type: answer_pairs
+        title: S1 → S2 on nugget subsets
+        source: slices
+        metric: V_strict
+        rows:
+          - {llm: gpt-5.6-luna, a: S1_budget4000, b: S2_budget4000, subset: no_pgd}
+          - {llm: sabia-4, a: S1_budget4000, b: S2_budget4000, subset: no_pgd}
+          - {llm: gpt-5.6-luna, a: S1_budget4000, b: S2_budget4000, subset: stable_3of3}
+          - {llm: sabia-4, a: S1_budget4000, b: S2_budget4000, subset: stable_3of3}
+      - type: table
+        title: Second judge (Gemini 3.1 Pro vs 3.8 Flash), label agreement on 70 questions
+        source: nuggets/scoring/analysis/gold-v0-auto/gemini-3.8-flash/all/judge_agreement_gemini-3.1-pro.csv
+        columns:
+          - [llm, Generator, llm]
+          - [context_id, Context, ctx]
+          - [n, Nuggets, int]
+          - [agree_4, Agreement, pct]
+          - [kappa_4, κ (4 labels), "2"]
+      - type: table
+        title: Perturbed nugget sets — share of replicates keeping the sign and significance
+        source: nuggets/scoring/analysis/gold-v0-auto/gemini-3.8-flash/all/perturbation_s1_s2.csv
+        filter: {metric: V_strict, setting: [delete, flip_vital_okay], rate: [0.15, 0.2]}
+        columns:
+          - [llm, Generator, llm]
+          - [setting, Damage, text]
+          - [rate, Rate, "2"]
+          - [mean_diff, Mean S2 − S1, diff]
+          - [sign_kept, Sign kept, pct]
+          - [significant_same_sign, Still significant, pct]
+    conclusion: |
+      Robust: significant for Terra **and** Sabiá-4 under both other nugget sets (the primary set is the most
+      conservative; Kendall τ = 1 between sets), and 94.7% judge agreement (κ 0.90). Under 15–20% nugget damage
+      the sign never flips for Luna, Sabiá-4 and Terra, and Luna's and Sabiá-4's gains stay significant in 83–92%
+      of the replicates. Sabiazinho-4's and Sol's differences, near zero to begin with, are not robust.
+    sources:
+      - 20261023_210727_rag_phase5_scoring_and_analysis.md
+
+  - id: a-ceiling
+    track: answers
+    kind: analysis
+    date: 2026-10-24
+    title: The ceiling — context support, utilisation and the oracle audit
+    question: Why is the gain so small, and why does even the oracle score only 0.29–0.37?
+    design: |
+      - **Context support:** the judge labels the same nuggets against the context instead of an answer
+        (`assign_ctx_v1`), for S1, S2 and oracle 4k.
+      - **Utilisation:** P(answer supports | context supports), per generator.
+      - **Oracle audit** (§10 of the phase-5 note, $3.86): reliability of the context judge, the oracle without the
+        4k cut, and a classification of why 60 vital nuggets are unsupported (57 questions).
+    blocks:
+      - type: table
+        title: Context support (vital nuggets the context fully states)
+        source: nuggets/scoring/tables/gold-v0-auto/gemini-3.8-flash/all/ctxsupport_runs.csv
+        filter: {n: [715, 596]}
+        columns:
+          - [context_id, Context, ctx]
+          - [n, Questions, int]
+          - [V_strict, V_strict, "3"]
+          - [V, V, "3"]
+          - [any_contradicts, Contradicts ≥ 1, "3"]
+      - type: table
+        title: Utilisation of the context (vital nuggets, 4k jua)
+        source: nuggets/scoring/analysis/gold-v0-auto/gemini-3.8-flash/all/utilisation_runs.csv
+        filter: {nuggets: all, context_id: [S1_budget4000, S2_budget4000, oracle_budget4000]}
+        columns:
+          - [llm, Generator, llm]
+          - [context_id, Context, ctx]
+          - [ctx_support, Context supports, "3"]
+          - [utilisation, Utilisation, "3"]
+          - [leakage, Leakage, "3"]
+    reading: |
+      - The oracle 4k fully supports only 46.7% of vital nuggets (partial 20.1%).
+      - The audit: 50.5% of the vital content is stated by the cited provisions, 20.8% in part; **15.6% is stated
+        in no legal text of the corpus** (the Receita's application, program instructions, administrative
+        positions); 7.1% is in legislation the answer does not cite. The context judge is reliable (98.5% balanced
+        accuracy on known answers).
+      - Generators state 48–65% of what their context supports; leakage from memory is 2–6%.
+      - S1 → S2: the context support changes in only 73 of 552 questions; most of the answer gain comes from the
+        479 unchanged ones. S2 helps generators **use** what they get.
+    conclusion: |
+      Two limits that segmentation cannot change: the official answers go beyond the cited law, and generators use
+      half to two thirds of their context.
+    sources:
+      - 20261023_210727_rag_phase5_scoring_and_analysis.md
+      - 20261108_224913_results_overview_segmentation_and_embedding.md
+
+  - id: a-gemini
+    track: answers
+    kind: experiment
+    date: 2026-11-08
+    title: Answers with gemini-embedding-2
+    question: Do Gemini's different contexts give better answers, and does S2 > S1 survive the stronger retriever?
+    design: |
+      Context support on Gemini S1 / S2 4k first (option B of the gate), then Luna and Sabiá-4 on S1 / S2 4k
+      (the two generators where S2 > S1 was significant with jua). $26.91 in all.
+    blocks:
+      - type: answer_pairs
+        title: Gemini − jua, same strategy, V_strict
+        source: primary
+        metric: V_strict
+        rows:
+          - {llm: gpt-5.6-luna, a: S1_budget4000, b: S1_budget4000@gemini-emb-2}
+          - {llm: gpt-5.6-luna, a: S2_budget4000, b: S2_budget4000@gemini-emb-2}
+          - {llm: sabia-4, a: S1_budget4000, b: S1_budget4000@gemini-emb-2}
+          - {llm: sabia-4, a: S2_budget4000, b: S2_budget4000@gemini-emb-2}
+      - type: answer_pairs
+        title: S2 − S1 within Gemini, V_strict
+        source: primary
+        metric: V_strict
+        rows:
+          - {llm: gpt-5.6-luna, a: S1_budget4000@gemini-emb-2, b: S2_budget4000@gemini-emb-2}
+          - {llm: sabia-4, a: S1_budget4000@gemini-emb-2, b: S2_budget4000@gemini-emb-2}
+      - type: table
+        title: Context support, jua vs Gemini
+        source: nuggets/scoring/tables/gold-v0-auto/gemini-3.8-flash/all/ctxsupport_runs.csv
+        filter: {n: [715]}
+        columns:
+          - [context_id, Context, ctx]
+          - [V_strict, V_strict, "3"]
+          - [V, V, "3"]
+    reading: |
+      - Gemini's contexts state more of the answers' vital facts (+0.042 S1, +0.047 S2, p < .001): three times
+        the S1 → S2 effect on context support.
+      - Answers gain about as much as from S2 (+0.025–0.029 in 3 of 4); contradictions do not rise; Luna
+        abstains less.
+      - **Generator-dependent:** under Gemini, S2 > S1 holds for Luna (+0.030) but not Sabiá-4 (+0.009): Gemini
+        lifts Sabiá-4's S1 answers so much that S2 adds little.
+    conclusion: |
+      The embedding matters as much as the segmentation, through **which** passages it retrieves rather than how
+      many cited articles fit. The best RAG scores so far: Sabiá-4 and Luna with Gemini S2 (0.33), at or above
+      their own oracle.
+    sources:
+      - 20261108_175117_gemini_embedding_2_setup_embedding_and_retrieval_gate.md
+      - 20261108_224913_results_overview_segmentation_and_embedding.md
+
+  - id: a-granularity
+    track: answers
+    kind: analysis
+    date: 2026-11-22
+    title: S2 − S1 answers by citation granularity
+    question: Does S2 help answers where it helps retrieval, i.e. on sub-article citations?
+    design: |
+      The question groups of [r-granularity](#/x/r-granularity) (whole articles only, sub-article only, mixed),
+      paired V_strict S2 − S1 at 4k for every generator and embedding, GPT-6.2 Sol included.
+    blocks:
+      - type: table
+        title: V_strict S2 − S1 by group
+        source: nuggets/scoring/analysis/gold-v0-auto/gemini-3.8-flash/all/sol_report/t3_answers_s2_minus_s1_by_granularity.csv
+        columns:
+          - [embedding, Embedding, text]
+          - [llm, Generator, llm]
+          - [group, Questions, text]
+          - [n, n, int]
+          - [S2−S1, S2 − S1, diff]
+          - [ci_lo, CI low, diff]
+          - [ci_hi, CI high, diff]
+          - [p, p, p]
+    reading: |
+      - Sub-article questions: S2 > S1 for most generator/embedding pairs; significant only for Luna with jua
+        (+0.077, CI 0.02–0.13).
+      - Whole-article questions: S1 never wins clearly, although it gets the whole cited article into the context
+        somewhat more often. Most likely the gold answer rarely needs the whole article (untested).
+      - **Sol is the exception:** −0.004 on sub-article questions, +0.022 (p 0.075) on whole-article ones. It may
+        already know the cited incisos (its closed-book provision recall is twice Terra's); a hypothesis.
+    conclusion: |
+      For the older generators the result is **asymmetric**: finer chunks help when the citation is fine-grained
+      and cost nothing when it is coarse. Subgroups are small; treat the Sol pattern as a hypothesis.
+    sources:
+      - 20261122_130934_retrieval_scoring_granularity_and_answer_quality.md
+      - 20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md
+
+  - id: a-metric
+    track: answers
+    kind: analysis
+    date: 2026-11-22
+    title: Which retrieval metric tracks answer quality?
+    question: Do token-weighted metrics predict per-question answer quality (or its S2 − S1 gain) better than binary hits?
+    design: |
+      Spearman over questions, within the full-set S1 / S2 4k jua runs: retrieval metric levels against V_strict,
+      and per-question S2 − S1 retrieval gains against S2 − S1 V_strict gains.
+    blocks:
+      - type: table
+        title: Levels — Spearman ρ with V_strict, provision level
+        source: nuggets/scoring/analysis/gold-v0-auto/gemini-3.8-flash/all/sol_report/t4_spearman_levels_provision_jua4k.csv
+        columns:
+          - [llm, Generator, llm]
+          - [full-hit recall, Full-hit recall, "3"]
+          - [any-hit recall, Any-hit recall, "3"]
+          - [token recall, Token recall, "3"]
+          - [item coverage, Item coverage, "3"]
+          - [context precision, Context precision, "3"]
+          - [token precision, Token precision, "3"]
+          - [noise share, Noise share, "3"]
+      - type: table
+        title: Gains — Spearman ρ between the S2 − S1 retrieval gain and the S2 − S1 answer gain (all questions)
+        source: nuggets/scoring/analysis/gold-v0-auto/gemini-3.8-flash/all/sol_report/t5_spearman_gains_jua4k.csv
+        filter: {group: all}
+        columns:
+          - [llm, Generator, llm]
+          - [n, n, int]
+          - [article recall, Article recall, "3"]
+          - [prov. full hit, Prov. full hit, "3"]
+          - [prov. any hit, Prov. any hit, "3"]
+          - [token recall, Token recall, "3"]
+          - [item coverage, Item coverage, "3"]
+          - [token precision, Token precision, "3"]
+    conclusion: |
+      The recall-type metrics are interchangeable in levels (within 0.015). Noise share predicts nothing. For the
+      older generators no token metric beats the binary full hit as a predictor of gains; **for Sol the token
+      recall gain is the best predictor** (0.205 vs 0.143). All correlations are weak (≤ 0.29).
+    sources:
+      - 20261122_192653_a1_token_weighted_provision_metric_results.md
+      - 20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md
+
+  - id: a-citations
+    track: answers
+    kind: experiment
+    date: 2026-11-22
+    title: "A2: legal citations written in the answers — memory vs retrieval"
+    question: |
+      How much of the cited law does a generator know from memory, and how does it compare with what the
+      retrieval context holds?
+    design: |
+      The in-text citations of every answer ("art. 8º da Lei nº 9.250") are parsed and resolved against the corpus
+      (`nuggets.py intext`, no API calls), then scored against the same gold items and denominators as the
+      retrieval test. Closed-book runs were kept free of web search.
+    blocks:
+      - type: table
+        title: Article level — retrieval context vs citations in the answers
+        source: nuggets/scoring/analysis/gold-v0-auto/gemini-3.8-flash/all/sol_report/t6_citations_vs_retrieval.csv
+        filter: {level: article}
+        columns:
+          - [source, Source, text]
+          - [recall, Recall, "3"]
+          - [cited@any / hit, Cited ≥ 1 / hit, "3"]
+          - [precision, Precision (citing answers), "3"]
+          - [citing, Answers citing, pct]
+      - type: table
+        title: Does memory add what the S2 4k context misses? (gold articles, pooled)
+        source: nuggets/scoring/analysis/gold-v0-auto/gemini-3.8-flash/all/sol_report/t7_memory_vs_context_complementarity.csv
+        filter: {retrieval: S2 4k jua}
+        columns:
+          - [llm, Generator, llm]
+          - [both, Both, "3"]
+          - [context only, Context only, "3"]
+          - [memory only, Memory only, "3"]
+          - [union, Union, "3"]
+          - [memory share of context misses, Memory share of context misses, pct]
+      - type: table
+        title: How trustworthy are closed-book citations?
+        source: nuggets/scoring/analysis/gold-v0-auto/gemini-3.8-flash/all/sol_report/t8_closed_book_citation_validity.csv
+        columns:
+          - [llm, Generator, llm]
+          - [citations, Citations, int]
+          - [act outside corpus, Act outside the corpus, pct]
+          - [article missing, Article does not exist, pct]
+          - [unit missing, Unit does not exist, pct]
+          - [revoked (citations), Revoked (count), int]
+    reading: |
+      - Retrieval holds about **twice** what the best memory cites: S2 4k context 0.50 of the gold articles, Sol
+        from memory 0.24, the others 0.03–0.14.
+      - Memory is partly complementary: 12% of the gold articles the S2 context misses are cited by Sol from
+        memory (Terra 8%, the others ≤ 5%).
+      - Sol's memory is also the cleanest (3.6% non-existent units; Maritaca 17–22%). No generator cites a 2025+
+        act.
+    conclusion: |
+      A measure of **parametric legal knowledge** that explains why retrieval helps weaker models and not Sol.
+    sources:
+      - 20261122_134404_in_text_legal_citation_scoring_plan.md
+      - 20261122_194659_a2_in_text_legal_citations_results.md
+      - 20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md
+    next: [a-sol]
+
+  - id: a-sol
+    track: answers
+    kind: experiment
+    date: 2026-11-22
+    title: "A3: a newer generator, GPT-6.2 Sol"
+    question: Does a stronger, newer generator still benefit from retrieval, and from S2?
+    design: |
+      Sol in Terra's four conditions (closed book, S1 4k, S2 4k, oracle 4k, jua), through the OpenRouter Batch
+      API, at reasoning effort `minimal` ($18.41 with scoring).
+    blocks:
+      - type: runs_grid
+        title: V_strict at 4k, ordered by closed-book score
+        llms: [gpt-6.2-sol, gpt-5.6-terra, gpt-5.6-luna, sabia-4, sabiazinho-4]
+        contexts: [closed_book, S1_budget4000, S2_budget4000, S1_budget4000@gemini-emb-2, S2_budget4000@gemini-emb-2, oracle_budget4000]
+        metrics: [V_strict, any_contradicts]
+        only_n: [715, 596]
+      - type: table
+        title: Retrieval minus closed book, V_strict, paired by question
+        source: nuggets/scoring/analysis/gold-v0-auto/gemini-3.8-flash/all/sol_report/t12_answers_vs_closed_book.csv
+        filter: {metric: V_strict}
+        columns:
+          - [llm, Generator, llm]
+          - [context, Context, ctx]
+          - [n, n, int]
+          - [diff vs closed book, Diff vs closed book, diff]
+          - [ci_lo, CI low, diff]
+          - [ci_hi, CI high, diff]
+          - [p, p, p]
+      - type: examples
+        title: "Questions with the largest change, Sol closed book → S2 4k"
+        llm: gpt-6.2-sol
+        a: closed_book
+        b: S2_budget4000
+    reading: |
+      - The closed → S2 gain falls in the order of the closed-book scores, without exception: +0.096, +0.078,
+        +0.041, −0.009, −0.023. With retrieval, generators end up much closer together (0.27–0.42).
+      - For Sol, S1 at 4k is significantly **below** closed book (−0.036, p 0.03); only the oracle matches it.
+        About 60% of a 4k context is off-gold text, and the prompt asks for grounded claims.
+      - What retrieval still buys Sol: grounding (85% of its in-text citations come from the context) and fewer
+        contradictions with the oracle (−6.7 points).
+    conclusion: |
+      **The value of retrieval depends on what the generator already knows.** S2 > S1 is generator-dependent:
+      clear for the mid-range generators, weak for Terra and Sol. Confounds: generation and tier are not separated
+      (no `gpt-6.2-terra`); memorisation of the public P&R 2024 cannot be excluded.
+    sources:
+      - 20261122_205115_a3_gpt_6_2_sol_results.md
+      - 20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md
