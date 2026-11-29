@@ -130,7 +130,12 @@ links need those.
 3. rebuild.
 
 **HF Space:** `scripts/release/push_space.py` uploads `docs/explorer/data/` as it is, so the next push includes
-`experiments.js`. The file is now in its `REQUIRED` list. The Space was **not** pushed in this session.
+`experiments.js`. The file is now in its `REQUIRED` list. **Pushed on 2026-11-29** from git `321ea11` (clean):
+`push_space.py --delete-extra` → Space commit `cc3b3dd`, 1 new file (`data/experiments.js`) and 1 changed
+(`index.html`); recorded in `release/hf_release.json`. **The Space is public** (`private: False`; the direct URL
+answers without a login). The script does not change visibility, so this was set on the Hub after 2026-11-22.
+The Space note (§4) planned to keep it private until the final release, because it shows the answers, labels
+and contexts that repo B keeps behind its gate.
 
 ## 5. Checks
 

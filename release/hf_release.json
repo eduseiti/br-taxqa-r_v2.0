@@ -161,6 +161,24 @@
    "n_files": 1957,
    "bytes": 515259432,
    "note": "static Space with the corpus & question explorer at the root and the results dashboard in dashboard/ (scripts/release/push_space.py; docs/20261122_233723_hugging_face_space_explorer.md); same data as raw/dashboard_trace.tar.gz and raw/dashboard_explorer.tar.gz of repo B 74fc95f. Dirty = only push_space.py and its card, not yet committed"
+  },
+  {
+   "stage": "public (visibility changed on the Hub, not by push_space.py)",
+   "repo_id": "eduseiti/BR-TaxQA-R-explorer",
+   "repo_type": "space",
+   "url": "https://huggingface.co/spaces/eduseiti/BR-TaxQA-R-explorer",
+   "direct_url": "https://eduseiti-br-taxqa-r-explorer.static.hf.space/",
+   "hf_commit": "cc3b3ddcc0442319674974e78c36a19e405ef073",
+   "tag": null,
+   "uploaded": "2026-11-29",
+   "built_at": "2026-11-29T23:42:24+00:00",
+   "built_from_git": {
+    "commit": "321ea113cf91afb654c33fd762d5f6f687adc672",
+    "dirty": false
+   },
+   "n_files": 1958,
+   "bytes": 516114269,
+   "note": "update: the explorer's Experiments view (new data/experiments.js, changed index.html; docs/20261129_230236_explorer_experiments_view.md). Other files unchanged since be4bdf9."
   }
  ]
 }
