@@ -179,6 +179,59 @@
    "n_files": 1958,
    "bytes": 516114269,
    "note": "update: the explorer's Experiments view (new data/experiments.js, changed index.html; docs/20261109_123355_dashboards_and_explorer/20261129_230236_explorer_experiments_view.md). Other files unchanged since be4bdf9."
+  },
+  {
+   "stage": "public (visibility unchanged)",
+   "repo_id": "eduseiti/BR-TaxQA-R",
+   "url": "https://huggingface.co/datasets/eduseiti/BR-TaxQA-R",
+   "hf_commit": "9f6bd8e2eec61359f53427b352d512aca477d13e",
+   "tag": null,
+   "uploaded": "2026-12-07",
+   "built_at": "2026-12-07T12:14:01+00:00",
+   "built_from_git": {
+    "commit": "6fb473caf9df6c5174116702dc459175f3a9395d",
+    "dirty": false
+   },
+   "n_files": 1119,
+   "bytes": 121393758,
+   "parent_hf_commit": "5886f9aa4a0a2c5b14aaeb1fff7cca4ce080bab5",
+   "note": "docs/ reorganized into subject folders (git 6fb473c); only note paths changed: 6 files with rewritten paths (overrides, PARSER_VERSION, segmented/README.md, manifest)"
+  },
+  {
+   "stage": "public (visibility unchanged)",
+   "repo_id": "eduseiti/BR-TaxQA-R-RAG-eval",
+   "url": "https://huggingface.co/datasets/eduseiti/BR-TaxQA-R-RAG-eval",
+   "hf_commit": "049183285a44d539cf5fa9fdd837ca6d067ad158",
+   "tag": null,
+   "uploaded": "2026-12-07",
+   "built_at": "2026-12-07T12:17:10+00:00",
+   "built_from_git": {
+    "commit": "6fb473caf9df6c5174116702dc459175f3a9395d",
+    "dirty": false
+   },
+   "n_files": 1054,
+   "bytes": 3274237400,
+   "parent_hf_commit": "74fc95f9953b8c8c91b7fb9a0b8fa2d6b91a63eb",
+   "note": "docs/ reorganized into subject folders (git 6fb473c); only note paths changed: the 22 docs/ notes moved to docs/<subject>/ (old paths deleted, --delete-extra), card and reports with new paths; raw/dashboard_explorer.tar.gz repacked (now includes experiments.js, added 2026-11-29); other raw archives kept (--keep-raw)"
+  },
+  {
+   "stage": "public (visibility unchanged)",
+   "repo_id": "eduseiti/BR-TaxQA-R-explorer",
+   "repo_type": "space",
+   "url": "https://huggingface.co/spaces/eduseiti/BR-TaxQA-R-explorer",
+   "hf_commit": "de137bdefde4cfdf0298b0d9c83a17c682472827",
+   "tag": null,
+   "uploaded": "2026-12-07",
+   "built_at": "2026-12-07T12:19:46+00:00",
+   "built_from_git": {
+    "commit": "6fb473caf9df6c5174116702dc459175f3a9395d",
+    "dirty": false
+   },
+   "n_files": 1958,
+   "bytes": 516229437,
+   "parent_hf_commit": "cc3b3ddcc0442319674974e78c36a19e405ef073",
+   "note": "docs/ reorganized into subject folders (git 6fb473c); only note paths changed: dashboard/index.html (note-relative links), dashboard/data/docs.js (keyed by docs/ path), data/experiments.js",
+   "direct_url": "https://eduseiti-br-taxqa-r-explorer.static.hf.space/"
   }
  ]
 }
