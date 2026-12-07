@@ -41,7 +41,10 @@ than expected.
   `docs/<YYYYMMDD_HHMMSS>_<subject>/` folders whose prefix is the timestamp of their first note (corpus and
   dataset, segmentation, embedding, nuggetization and answer scoring, RAG pipeline and generation, retrieval
   evaluation, related work, results reports and paper, Hugging Face release, dashboards and explorer, corpus
-  revision fix A/B, methodology additions A1–A3). Check here first when the user refers to a previous analysis
+  revision fix A/B, methodology additions A1–A3, changes before publication). Pre-publication checks are in
+  `docs/20261207_123916_changes_before_publication/`, starting with the answer-length analysis (no length limit beyond
+  `max_tokens` 4000, hit once; length is associated with coverage, but the rankings and S2 > S1 survive a length
+  control; `scripts/report/answer_length_analysis.py`). Check here first when the user refers to a previous analysis
   or decision. `dashboard/`, `explorer/`, `figures/` and `slides/` hold the pages and assets.
 - **`original/`** — the fetched source documents as `.docx`:
   - `articulados/` — statutory documents (laws, decrees, INs, ADEs…), named

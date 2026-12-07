@@ -1,0 +1,2 @@
+run_id,question_number,error
+jua-4b-mixed/irpf/answer_closed_v1/sabiazinho-4/closed_book,672,"BadRequestError: Error code: 400 - {'error': {'message': ""The model output was truncated because max_tokens was reached and the partial JSON does not yet satisfy the provided schema ('afirmacoes' is a required property)."
