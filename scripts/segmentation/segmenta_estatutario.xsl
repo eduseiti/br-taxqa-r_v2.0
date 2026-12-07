@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
     Amended copy of GeraCSVporArtigoPorAgrupador.xsl (verbatim original in this folder).
-    Amendments X1-X9 of docs/20260924_123747_segmentation_implementation_plan.md §3.1:
+    Amendments X1-X9 of docs/20260923_193852_segmentation/20260924_123747_segmentation_implementation_plan.md §3.1:
 
     X1  param `metadados` (full prefix computed in Python, common.metadata_for); fallback
         Epigrafe | Ementa of the document itself when the parameter is empty.
@@ -9,7 +9,7 @@
     X3  one ancestor-path function lx:caminho (Rotulo + TituloDispositivo + string() of the own p of
         each dispositivo ancestor; string(), not p/text(), so span/Remissao text is kept).
     X3b caput sentence inserted after the article label for units inside a Paragrafo (and PAR rows).
-        Switchable since 2026-10-05 (caput plan D-A/D-B, docs/20261005_184116_*): param
+        Switchable since 2026-10-05 (caput plan D-A/D-B, docs/20260923_193852_segmentation/20261005_184116_*): param
         `caput_em_paragrafo` = 'nao' (default: no caput text; S1-S3 `base` rows) | 'frase' (the caput's
         own p after the label; the S4/S2c `caput` variant, produced in Python by add_caput_variants.py).
     X4  one content function lx:texto (own Rotulo, TituloDispositivo, NomeAgrupador, p and tables,

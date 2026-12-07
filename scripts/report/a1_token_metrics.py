@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A1 analyses (plan ``docs/20261122_164407_*`` §3.5): token-weighted retrieval metrics against answer quality.
+"""A1 analyses (plan ``docs/20261122_134404_methodology_additions_a1_a3/20261122_164407_*`` §3.5): token-weighted retrieval metrics against answer quality.
 
 No API calls. Inputs: the ``v3_either_containment_merge_skip`` evaluations (``rag.py evaluate --token-metrics``)
 of jua-4b-mixed and gemini-emb-2, and the phase 5 nugget scores (answers and context support, judge

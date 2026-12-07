@@ -7,7 +7,7 @@
   "'find' must occur exactly 'count' times. After the edits, lines made only of punctuation (left by the",
   "same cleaning) are dropped from every answer, or appended to the previous line when that line has no",
   "final punctuation (rule drop_punctuation_only_lines). Inventory and",
-  "rationale: docs/20261012_192640_nuggetization_phase1_pilot.md §8 and its update."
+  "rationale: docs/20260926_112714_nuggetization_and_answer_scoring/20261012_192640_nuggetization_phase1_pilot.md §8 and its update."
  ],
  "rules": {
   "drop_punctuation_only_lines": true

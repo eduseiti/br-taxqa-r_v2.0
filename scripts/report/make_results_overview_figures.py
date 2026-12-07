@@ -1,9 +1,9 @@
-"""Figures for docs/20261108_224913_results_overview_segmentation_and_embedding.md (no LLM calls).
+"""Figures for docs/20261024_145130_results_reports_and_paper/20261108_224913_results_overview_segmentation_and_embedding.md (no LLM calls).
 
 Run from the repo root:  .venv/bin/python scripts/report/make_results_overview_figures.py
 Inputs: the retrieval evaluations, the nugget scoring tables, the frozen nugget set and the chunk table.
 Numbers that exist only in the notes (perturbation shares, the cause audit of 57 questions) are copied
-from docs/20261023_210727_rag_phase5_scoring_and_analysis.md §7.2 and §10.3.
+from docs/20260926_112714_nuggetization_and_answer_scoring/20261023_210727_rag_phase5_scoring_and_analysis.md §7.2 and §10.3.
 """
 
 from __future__ import annotations

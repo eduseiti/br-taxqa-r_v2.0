@@ -112,7 +112,7 @@ def test_loose_offset_keeps_intervals_disjoint(tmp_path, xsl_out, tok):
 
 def test_rir_2018_tax_table_is_in_its_article():
     """decreto_9580.anexo1 (RIR/2018): since a94c2bf the 2015 table of art. 677, VI is inside the article,
-    not loose before LIVRO I (docs/20261009_121822_*, §10.2)."""
+    not loose before LIVRO I (docs/20260913_143905_corpus_and_dataset/20261009_121822_*, §10.2)."""
     tree = parse(fixture_path("decreto_9580_20181122.anexo1.xml"))
     ns = {"l": "http://www.lexml.gov.br/1.0"}
     assert not [e for e in loose_elements(tree, True) if e.tag.endswith("table")]

@@ -1,5 +1,5 @@
 # First full evaluation, stage 2: S3, S2c, S4 at 4k, all 715 questions, without Terra (trimmed grid adopted by the
-# user on 2026-10-23, docs/20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md §2–§3).
+# user on 2026-10-23, docs/20260927_204356_rag_pipeline_and_generation/20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md §2–§3).
 name: full_stage2
 contexts: runs/contexts/jua-4b-mixed/irpf      # main corpus (RIR/1999 excluded)
 sample: all

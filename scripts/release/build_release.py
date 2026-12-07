@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Hugging Face release trees (docs/20261024_180016_hugging_face_release_plan.md §6.1).
+"""Build the Hugging Face release trees (docs/20261024_180016_hugging_face_release/20261024_180016_hugging_face_release_plan.md §6.1).
 
 Run from the repo root. Copies the files listed in scripts/release/repo_{a,b}.yaml into <out>/<name>/ under the
 paths of the git repo, packs the LLM caches as tar.gz, writes the flat viewer tables, the card, LICENSE,

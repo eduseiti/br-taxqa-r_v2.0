@@ -2,13 +2,13 @@
 
 Tests whether **hierarchical segmentation** of the legal documents cited by the *Perguntas e
 Respostas IRPF 2024* gives better chunks for answering its questions. This directory holds the
-pipeline code. Design: `docs/20260927_204356_rag_pipeline_implementation_plan.md`.
+pipeline code. Design: `docs/20260927_204356_rag_pipeline_and_generation/20260927_204356_rag_pipeline_implementation_plan.md`.
 
 **Status: Phase 1 (retrieval and its evaluation, "the legal-provision test"), Phase 2 (generator
 contexts, `context`) and Phase 3 (answer generation, `generate` / `run`; pilot on `stratified_30`).**
-Phase 3 run and decisions: `docs/20261023_110952_rag_phase3_generation_pilot.md`. Phase 2 run and decisions:
-`docs/20261021_210251_rag_phase2_contexts_execution.md`; the first evaluation's plan, costs and grounding
-safeguards: `docs/20261021_194457_first_rag_evaluation_readiness_costs_and_grounding.md`.
+Phase 3 run and decisions: `docs/20260927_204356_rag_pipeline_and_generation/20261023_110952_rag_phase3_generation_pilot.md`. Phase 2 run and decisions:
+`docs/20260927_204356_rag_pipeline_and_generation/20261021_210251_rag_phase2_contexts_execution.md`; the first evaluation's plan, costs and grounding
+safeguards: `docs/20260927_204356_rag_pipeline_and_generation/20261021_194457_first_rag_evaluation_readiness_costs_and_grounding.md`.
 
 ## Stages
 
@@ -95,12 +95,12 @@ revoked as a whole before the P&R date, 2024-05-03). They stay in `dataset/`, `s
 (their gold items: `unreachable_reason = excluded_from_corpus`) and `context` (oracle) take it. Now excluded:
 `decreto_3000_19990326` (RIR/1999). The run without exclusions is kept as an ablation:
 `retrieve --exclusions none --run-name irpf_with_rir1999`. Analysis and audit:
-`docs/20261022_203625_corpus_exclusion_revoked_rir1999.md`.
+`docs/20260913_143905_corpus_and_dataset/20261022_203625_corpus_exclusion_revoked_rir1999.md`.
 
 ## What is measured
 
 **Strategies** (`strategies.yaml`): the chunk types each one indexes and the text variant it
-prefers per unit (`variantes`; caput plan `docs/20261005_184116_*`). Paragraph-family chunks have a
+prefers per unit (`variantes`; caput plan `docs/20260923_193852_segmentation/20261005_184116_*`). Paragraph-family chunks have a
 `base` text (article label + paragraph) and a `caput` text (with the caput's opening sentence).
 Counts of the 2026-10-08 chunk set (`d1b9cf7e…`):
 
@@ -152,7 +152,7 @@ provision levels, each context's tokens are split into gold text (the distinct g
 on an ancestor path, counted once), off-gold content and scaffold (prefixes, grouping names, path text outside
 the gold, repeats). This gives `token_precision`, `noise_share` and `scaffold_share`, which add up to 1, and
 `token_recall` / `item_coverage` (shown gold tokens ÷ gold tokens, items weighted by size / averaged). Design
-and results: `docs/20261122_192653_a1_token_weighted_provision_metric_results.md`.
+and results: `docs/20261122_134404_methodology_additions_a1_a3/20261122_192653_a1_token_weighted_provision_metric_results.md`.
 
 **Paired comparisons** (S1 vs S2, S2 vs S3): mean per-question difference, with a 95 % paired
 bootstrap CI (10,000 resamples, seed 13) and a two-sided sign-flip permutation p-value.

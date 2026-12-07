@@ -1,6 +1,6 @@
 """Token accounting of a context against the gold units: the token-weighted provision metric (A1).
 
-Plan: ``docs/20261122_164407_methodology_additions_plan_token_weighted_citations_sol_and_fix_b.md`` §3.
+Plan: ``docs/20261122_134404_methodology_additions_a1_a3/20261122_164407_methodology_additions_plan_token_weighted_citations_sol_and_fix_b.md`` §3.
 
 The building block is ``segmented/unit_tokens.csv.gz`` (``scripts/segmentation/unit_tokens.py``): one row
 per LexML unit (dispositivo or grouping) with its nested-set interval and the Qwen3 tokens of its **own**

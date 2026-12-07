@@ -1,8 +1,8 @@
 # Segmentation strategies indexed by the retrieval stage (plan §3.1,
-# docs/20260927_204356_rag_pipeline_implementation_plan.md; strategy doc §5).
+# docs/20260927_204356_rag_pipeline_and_generation/20260927_204356_rag_pipeline_implementation_plan.md; strategy doc §5).
 #
 # A strategy is the set of chunk `Tipo`s it indexes and the list of text variants it prefers
-# (`variantes`, default [base]; caput plan docs/20261005_184116_*, §4.2): per unit, the row of the
+# (`variantes`, default [base]; caput plan docs/20260923_193852_segmentation/20261005_184116_*, §4.2): per unit, the row of the
 # first listed variant that exists. Paragraph-family chunks exist twice since the caput plan: `base`
 # (article label + paragraph, S1-S3) and `caput` (with the caput's opening sentence, S2c/S4).
 # Adding a strategy = adding an entry here.
@@ -12,8 +12,8 @@
 #
 # expected_rows measured on segmented/chunks_all.csv.gz, SHA-256 21bf98e5…910a (2026-11-22, corpus fix B; before it,
 # SHA-256 a6087b7f…326a of 2026-10-09: 21,497 / 73,118 / 77,080 rows for S1 / S2 and S2c / S3 and S4, re-parse and
-# re-segmentation docs/20261009_121822_*). On 2026-10-08 (SHA-256 d1b9cf7e…525ff, corpus rebuild
-# docs/20261007_180833_*) S1/S2/S3 had 26,364 / 83,496 / 88,600 rows. Before that rebuild (SHA-256
+# re-segmentation docs/20260913_143905_corpus_and_dataset/20261009_121822_*). On 2026-10-08 (SHA-256 d1b9cf7e…525ff, corpus rebuild
+# docs/20260913_143905_corpus_and_dataset/20261007_180833_*) S1/S2/S3 had 26,364 / 83,496 / 88,600 rows. Before that rebuild (SHA-256
 # f3db0904…55f9b) S1/S2/S3 had 26,250 / 82,642 / 87,702 rows, and S2/S3 had the caput sentence in
 # paragraph chunks (= S2c/S4 now).
 

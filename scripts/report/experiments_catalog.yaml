@@ -314,9 +314,9 @@ experiments:
       S2 has 3.4× as many chunks as S1, most of them short. S2c and S4 index the same units as S2 and S3, with a
       different text.
     sources:
-      - 20260923_193852_segmentation_strategies_for_rag_experiments.md
-      - 20261005_184116_segmentation_s3_vs_lima_ementa_and_caput_strategy_plan.md
-      - 20261007_180833_corpus_fixes_and_full_rebuild_plan.md
+      - 20260923_193852_segmentation/20260923_193852_segmentation_strategies_for_rag_experiments.md
+      - 20260923_193852_segmentation/20261005_184116_segmentation_s3_vs_lima_ementa_and_caput_strategy_plan.md
+      - 20260913_143905_corpus_and_dataset/20261007_180833_corpus_fixes_and_full_rebuild_plan.md
     next: [r-metrics]
 
   - id: r-metrics
@@ -339,7 +339,7 @@ experiments:
       Recall **within the token budget** is the main criterion, because it is what the generator gets; the
       ranking metrics explain it.
     sources:
-      - 20261013_111626_retrieval_metrics_views_and_position_metrics.md
+      - 20260927_222210_retrieval_evaluation/20261013_111626_retrieval_metrics_views_and_position_metrics.md
     next: [r-rir1999, r-s1s2]
 
   - id: r-rir1999
@@ -366,7 +366,7 @@ experiments:
       Every strategy and budget improves; S1 → S2 at 4k stays +0.105 (p < 0.001). The audit found no other
       document revoked as a whole before the P&R date that the rule applies to.
     sources:
-      - 20261022_203625_corpus_exclusion_revoked_rir1999.md
+      - 20260913_143905_corpus_and_dataset/20261022_203625_corpus_exclusion_revoked_rir1999.md
     next: [r-s1s2]
 
   - id: r-s1s2
@@ -414,7 +414,7 @@ experiments:
       **S2 > S1 by +0.10 article recall at 4k (0.40 → 0.50), at every budget.** This premise justified the
       trimmed answer grid: S1 vs S2 at 4k as the main comparison, S3 / S2c / S4 as secondary.
     sources:
-      - 20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md
+      - 20260927_204356_rag_pipeline_and_generation/20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md
     next: [a-full, r-gemini, r-granularity]
 
   - id: r-gemini
@@ -463,8 +463,8 @@ experiments:
       The gate passed on the overlap argument: the contexts differ even if cited-article recall does not. First
       context support, then answers ([a-gemini](#/x/a-gemini)).
     sources:
-      - 20261108_153258_gemini_embedding_2_comparison_plan.md
-      - 20261108_175117_gemini_embedding_2_setup_embedding_and_retrieval_gate.md
+      - 20260925_122058_embedding/20261108_153258_gemini_embedding_2_comparison_plan.md
+      - 20260925_122058_embedding/20261108_175117_gemini_embedding_2_setup_embedding_and_retrieval_gate.md
     next: [a-gemini]
 
   - id: r-fixa
@@ -482,8 +482,8 @@ experiments:
       Small effects on recall and on the oracle runs; no conclusion changed. The corpus itself was repaired later
       ([fix B](#/x/r-fixb)).
     sources:
-      - 20261115_172140_gold_matcher_annex_rule_and_misparsed_articles.md
-      - 20261115_181838_fix_a_gold_matcher_results.md
+      - 20261115_172140_corpus_revision_fix_a_fix_b/20261115_172140_gold_matcher_annex_rule_and_misparsed_articles.md
+      - 20261115_172140_corpus_revision_fix_a_fix_b/20261115_181838_fix_a_gold_matcher_results.md
     next: [r-fixb]
 
   - id: r-granularity
@@ -534,7 +534,7 @@ experiments:
       **Asymmetric, not a crossover:** S2's retrieval lead is large on sub-article citations (+0.15 to +0.17) and
       near zero on whole-article ones. The answer side of this split is [a-granularity](#/x/a-granularity).
     sources:
-      - 20261122_130934_retrieval_scoring_granularity_and_answer_quality.md
+      - 20260927_222210_retrieval_evaluation/20261122_130934_retrieval_scoring_granularity_and_answer_quality.md
     next: [a-granularity, r-token, r-s3]
 
   - id: r-fixb
@@ -552,7 +552,7 @@ experiments:
       Negligible: 4k recall unchanged at the article and provision levels; run-level V_strict |Δ| ≤ 0.0034; the
       headline comparisons keep their significance. Every number in this view is after fix B.
     sources:
-      - 20261122_181611_fix_b_corpus_revision_results.md
+      - 20261115_172140_corpus_revision_fix_a_fix_b/20261122_181611_fix_b_corpus_revision_results.md
     next: [r-token]
 
   - id: r-token
@@ -609,8 +609,8 @@ experiments:
       Report retrieval at the **provision level with token recall**; quote article-level binary recall only next
       to its token-weighted counterpart. Whether token metrics track answers better: [a-metric](#/x/a-metric).
     sources:
-      - 20261122_164407_methodology_additions_plan_token_weighted_citations_sol_and_fix_b.md
-      - 20261122_192653_a1_token_weighted_provision_metric_results.md
+      - 20261122_134404_methodology_additions_a1_a3/20261122_164407_methodology_additions_plan_token_weighted_citations_sol_and_fix_b.md
+      - 20261122_134404_methodology_additions_a1_a3/20261122_192653_a1_token_weighted_provision_metric_results.md
     next: [a-metric]
 
   - id: r-s3
@@ -649,8 +649,8 @@ experiments:
       S3's possible advantage lies at large budgets, where answers were generated only on 30-question samples.
       At 4k it equals S2 for answers too ([a-variants](#/x/a-variants)).
     sources:
-      - 20261122_130934_retrieval_scoring_granularity_and_answer_quality.md
-      - 20261122_192653_a1_token_weighted_provision_metric_results.md
+      - 20260927_222210_retrieval_evaluation/20261122_130934_retrieval_scoring_granularity_and_answer_quality.md
+      - 20261122_134404_methodology_additions_a1_a3/20261122_192653_a1_token_weighted_provision_metric_results.md
 
   # ------------------------------------------------------------------------------------------------------------
   # Answer quality
@@ -685,10 +685,10 @@ experiments:
       Gemini 3.8 Flash became the judge (prompt `assign_v2`); V_strict (vital nuggets, full support only) the
       headline metric.
     sources:
-      - 20261011_224049_gold_answer_nuggetization_plan_v2.md
-      - 20261012_192640_nuggetization_phase1_pilot.md
-      - 20261013_103834_nuggetization_open_decisions.md
-      - 20261021_155704_nuggetization_phases_2_to_4_execution.md
+      - 20260926_112714_nuggetization_and_answer_scoring/20261011_224049_gold_answer_nuggetization_plan_v2.md
+      - 20260926_112714_nuggetization_and_answer_scoring/20261012_192640_nuggetization_phase1_pilot.md
+      - 20260926_112714_nuggetization_and_answer_scoring/20261013_103834_nuggetization_open_decisions.md
+      - 20260926_112714_nuggetization_and_answer_scoring/20261021_155704_nuggetization_phases_2_to_4_execution.md
     next: [a-pilot]
 
   - id: a-pilot
@@ -718,8 +718,8 @@ experiments:
       The grid was trimmed to fit the budget: S1 / S2 / S3 / S2c / S4 at 4k, closed book and oracle 4k on all 715
       questions; Terra on S1, S2, closed book and oracle only; budgets and controls kept at pilot size.
     sources:
-      - 20261023_110952_rag_phase3_generation_pilot.md
-      - 20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md
+      - 20260927_204356_rag_pipeline_and_generation/20261023_110952_rag_phase3_generation_pilot.md
+      - 20260927_204356_rag_pipeline_and_generation/20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md
     next: [a-full]
 
   - id: a-full
@@ -760,8 +760,8 @@ experiments:
       **S2 > S1 for answers, but small: +0.02–0.03 V_strict.** Why so small: [a-ceiling](#/x/a-ceiling). How
       robust: [a-robust](#/x/a-robust).
     sources:
-      - 20261023_151928_rag_phase3_trimmed_full_generation.md
-      - 20261023_210727_rag_phase5_scoring_and_analysis.md
+      - 20260927_204356_rag_pipeline_and_generation/20261023_151928_rag_phase3_trimmed_full_generation.md
+      - 20260926_112714_nuggetization_and_answer_scoring/20261023_210727_rag_phase5_scoring_and_analysis.md
     next: [a-variants, a-closed, a-ceiling, a-robust]
 
   - id: a-variants
@@ -792,8 +792,8 @@ experiments:
       **Not supported:** |Δ| ≤ 0.014, none significant. The pilot hints of S3 / S2c gains were noise. S3 might
       still help at larger budgets ([r-s3](#/x/r-s3)), not tested on answers.
     sources:
-      - 20261023_210727_rag_phase5_scoring_and_analysis.md
-      - 20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md
+      - 20260926_112714_nuggetization_and_answer_scoring/20261023_210727_rag_phase5_scoring_and_analysis.md
+      - 20260927_204356_rag_pipeline_and_generation/20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md
 
   - id: a-closed
     track: answers
@@ -827,7 +827,7 @@ experiments:
       as high as its RAG ones. For everyone it **cuts contradictions** (27–38% → 8–14% of answers). The newer
       Sol extends this pattern ([a-sol](#/x/a-sol)).
     sources:
-      - 20261023_210727_rag_phase5_scoring_and_analysis.md
+      - 20260926_112714_nuggetization_and_answer_scoring/20261023_210727_rag_phase5_scoring_and_analysis.md
     next: [a-sol]
 
   - id: a-robust
@@ -887,7 +887,7 @@ experiments:
       the sign never flips for Luna, Sabiá-4 and Terra, and Luna's and Sabiá-4's gains stay significant in 83–92%
       of the replicates. Sabiazinho-4's and Sol's differences, near zero to begin with, are not robust.
     sources:
-      - 20261023_210727_rag_phase5_scoring_and_analysis.md
+      - 20260926_112714_nuggetization_and_answer_scoring/20261023_210727_rag_phase5_scoring_and_analysis.md
 
   - id: a-ceiling
     track: answers
@@ -935,8 +935,8 @@ experiments:
       Two limits that segmentation cannot change: the official answers go beyond the cited law, and generators use
       half to two thirds of their context.
     sources:
-      - 20261023_210727_rag_phase5_scoring_and_analysis.md
-      - 20261108_224913_results_overview_segmentation_and_embedding.md
+      - 20260926_112714_nuggetization_and_answer_scoring/20261023_210727_rag_phase5_scoring_and_analysis.md
+      - 20261024_145130_results_reports_and_paper/20261108_224913_results_overview_segmentation_and_embedding.md
 
   - id: a-gemini
     track: answers
@@ -984,8 +984,8 @@ experiments:
       many cited articles fit. The best RAG scores so far: Sabiá-4 and Luna with Gemini S2 (0.33), at or above
       their own oracle.
     sources:
-      - 20261108_175117_gemini_embedding_2_setup_embedding_and_retrieval_gate.md
-      - 20261108_224913_results_overview_segmentation_and_embedding.md
+      - 20260925_122058_embedding/20261108_175117_gemini_embedding_2_setup_embedding_and_retrieval_gate.md
+      - 20261024_145130_results_reports_and_paper/20261108_224913_results_overview_segmentation_and_embedding.md
 
   - id: a-granularity
     track: answers
@@ -1020,8 +1020,8 @@ experiments:
       For the older generators the result is **asymmetric**: finer chunks help when the citation is fine-grained
       and cost nothing when it is coarse. Subgroups are small; treat the Sol pattern as a hypothesis.
     sources:
-      - 20261122_130934_retrieval_scoring_granularity_and_answer_quality.md
-      - 20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md
+      - 20260927_222210_retrieval_evaluation/20261122_130934_retrieval_scoring_granularity_and_answer_quality.md
+      - 20261024_145130_results_reports_and_paper/20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md
 
   - id: a-metric
     track: answers
@@ -1063,8 +1063,8 @@ experiments:
       older generators no token metric beats the binary full hit as a predictor of gains; **for Sol the token
       recall gain is the best predictor** (0.205 vs 0.143). All correlations are weak (≤ 0.29).
     sources:
-      - 20261122_192653_a1_token_weighted_provision_metric_results.md
-      - 20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md
+      - 20261122_134404_methodology_additions_a1_a3/20261122_192653_a1_token_weighted_provision_metric_results.md
+      - 20261024_145130_results_reports_and_paper/20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md
 
   - id: a-citations
     track: answers
@@ -1120,9 +1120,9 @@ experiments:
     conclusion: |
       A measure of **parametric legal knowledge** that explains why retrieval helps weaker models and not Sol.
     sources:
-      - 20261122_134404_in_text_legal_citation_scoring_plan.md
-      - 20261122_194659_a2_in_text_legal_citations_results.md
-      - 20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md
+      - 20261122_134404_methodology_additions_a1_a3/20261122_134404_in_text_legal_citation_scoring_plan.md
+      - 20261122_134404_methodology_additions_a1_a3/20261122_194659_a2_in_text_legal_citations_results.md
+      - 20261024_145130_results_reports_and_paper/20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md
     next: [a-sol]
 
   - id: a-sol
@@ -1170,5 +1170,5 @@ experiments:
       clear for the mid-range generators, weak for Terra and Sol. Confounds: generation and tier are not separated
       (no `gpt-6.2-terra`); memorisation of the public P&R 2024 cannot be excluded.
     sources:
-      - 20261122_205115_a3_gpt_6_2_sol_results.md
-      - 20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md
+      - 20261122_134404_methodology_additions_a1_a3/20261122_205115_a3_gpt_6_2_sol_results.md
+      - 20261024_145130_results_reports_and_paper/20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md

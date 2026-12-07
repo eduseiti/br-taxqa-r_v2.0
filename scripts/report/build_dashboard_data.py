@@ -16,7 +16,7 @@ Inputs (all relative to the repo root):
 
 Outputs, under docs/dashboard/data/:
 - core.js       summary tables (retrieval metrics and comparisons, nugget runs and comparisons, robustness);
-- docs.js       the docs/*.md notes, for the in-page reader;
+- docs.js       the docs/<subject>/*.md notes (keyed by path from docs/), for the in-page reader;
 - questions.js  per question: text, gold answer, references, nuggets, judge labels of every run, retrieval
                 ranks of every gold item (gitignored: per-question data, regenerated in about a minute);
 - contexts.js   per question and context: the selected chunks (gitignored);
@@ -378,7 +378,7 @@ def main() -> None:
     write_js(OUT / "core.js", "window.DATA_CORE", core)
 
     print("docs …")
-    docs = {p.name: p.read_text(encoding="utf-8") for p in sorted((ROOT / "docs").glob("*.md"))}
+    docs = {p.relative_to(ROOT / "docs").as_posix(): p.read_text(encoding="utf-8") for p in sorted((ROOT / "docs").glob("[0-9]*_*/*.md"))}
     docs["scripts/nuggets/README.md"] = (ROOT / "scripts/nuggets/README.md").read_text(encoding="utf-8")
     docs["scripts/rag/README.md"] = (ROOT / "scripts/rag/README.md").read_text(encoding="utf-8")
     write_js(OUT / "docs.js", "window.DATA_DOCS", docs)

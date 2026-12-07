@@ -1,6 +1,6 @@
 # Release tooling
 
-Scripts for the Hugging Face release (`docs/20261024_180016_hugging_face_release_plan.md`).
+Scripts for the Hugging Face release (`docs/20261024_180016_hugging_face_release/20261024_180016_hugging_face_release_plan.md`).
 
 ## `transfer_caches.py`: copy gitignored folders between computers
 

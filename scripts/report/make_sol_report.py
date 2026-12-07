@@ -1,4 +1,4 @@
-"""Figures and tables for docs/20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md.
+"""Figures and tables for docs/20261024_145130_results_reports_and_paper/20261122_231441_results_with_sol_granularity_citations_and_answer_quality.md.
 
 No LLM calls. Run from the repo root with an interpreter that has matplotlib (the .venv has none):
     python3 scripts/report/make_sol_report.py

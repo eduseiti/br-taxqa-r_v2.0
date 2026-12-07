@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A3 analyses (plan ``docs/20261122_164407_*`` §5.3): GPT-6.2 Sol against GPT-5.6 Terra in Terra's 4 conditions.
+"""A3 analyses (plan ``docs/20261122_134404_methodology_additions_a1_a3/20261122_164407_*`` §5.3): GPT-6.2 Sol against GPT-5.6 Terra in Terra's 4 conditions.
 
 No API calls. Inputs: the phase 5 nugget labels (primary set ``gold-v0-auto``, judge gemini-3.8-flash, all
 questions), the context-support labels (utilisation / leakage), and the A2 in-text citation tables

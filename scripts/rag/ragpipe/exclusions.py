@@ -4,7 +4,7 @@ An excluded document stays in the dataset, the chunk file and the embeddings; on
 being retrieval candidates. Excluded **chunks** (section ``chunks:``) are parser misparses with no legal
 text of their own (a citation line or a heading parsed as an ``Art. N``): they stop being retrieval
 candidates and the gold matcher ignores them (``Matcher(ignore_rows=...)``), since they are not the
-article whose id they carry (docs/20261115_172140_gold_matcher_annex_rule_and_misparsed_articles.md). The list is read by stage R and recorded in its manifest; stages RE and C
+article whose id they carry (docs/20261115_172140_corpus_revision_fix_a_fix_b/20261115_172140_gold_matcher_annex_rule_and_misparsed_articles.md). The list is read by stage R and recorded in its manifest; stages RE and C
 take it from that manifest, so they always agree with the rankings.
 """
 

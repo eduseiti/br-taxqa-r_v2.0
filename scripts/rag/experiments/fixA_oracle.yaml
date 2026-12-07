@@ -1,4 +1,4 @@
-# Fix A of docs/20261115_172140_gold_matcher_annex_rule_and_misparsed_articles.md (2026-11-15): the oracle 4k
+# Fix A of docs/20261115_172140_corpus_revision_fix_a_fix_b/20261115_172140_gold_matcher_annex_rule_and_misparsed_articles.md (2026-11-15): the oracle 4k
 # contexts of Q006, Q220, Q264 and Q438 changed (annex rule G3 for citations that name a file; misparsed chunks
 # ignored by the matcher). Only this set is regenerated: every other answer is unchanged and comes from the cache,
 # and the other experiments would also retry six old max_tokens errors, out of the scope of the fix.

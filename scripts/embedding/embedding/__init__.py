@@ -1,4 +1,4 @@
-"""Embedding pipeline for BR-TaxQA-R v2.0 (plan: docs/20260925_122058_embedding_implementation_plan.md).
+"""Embedding pipeline for BR-TaxQA-R v2.0 (plan: docs/20260925_122058_embedding/20260925_122058_embedding_implementation_plan.md).
 
 Modules:
 - ``config``    model registry (models.yaml), paths, prompt templates;

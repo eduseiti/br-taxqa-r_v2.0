@@ -137,4 +137,4 @@ refs = references.filter(lambda r: r["question_number"] == "001" and r["document
     cited acts are in the corpus and these references resolve (`auto_exact`), Q313's "Parecer Cosit
     nº 30, de 28/09/2001" (no such act) and Q187's "SCI Cosit nº 27/2008" (not found) are removed,
     and Q249's "Parecer PGFN/CAT nº 815/2010" points at Nota PGFN/CRJ nº 981/2015
-    (`docs/20261007_180833_corpus_fixes_and_full_rebuild_plan.md` §2).
+    (`docs/20260913_143905_corpus_and_dataset/20261007_180833_corpus_fixes_and_full_rebuild_plan.md` §2).

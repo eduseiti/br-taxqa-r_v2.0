@@ -1,4 +1,4 @@
-"""Caput text variants of paragraph-family rows (caput plan C3, docs/20261005_184116_*).
+"""Caput text variants of paragraph-family rows (caput plan C3, docs/20260923_193852_segmentation/20261005_184116_*).
 
 Since decision D-A (2026-10-05) the XSL writes paragraph-family rows (PAR, and INC/ALI/ITE under a
 ``Paragrafo`` of an ``Artigo``) **without** the caput sentence: these are the ``base`` rows of

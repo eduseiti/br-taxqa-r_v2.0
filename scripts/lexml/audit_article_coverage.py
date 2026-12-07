@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit: do the statutory LexML files hold every article of their source ``.docx``?
 
-Plan: ``docs/20261007_180833_corpus_fixes_and_full_rebuild_plan.md`` §3.1 (item 2 of the dataset
+Plan: ``docs/20260913_143905_corpus_and_dataset/20261007_180833_corpus_fixes_and_full_rebuild_plan.md`` §3.1 (item 2 of the dataset
 note's §7). A cited article that has no ``<Artigo id="artN">`` gets no chunk, so no retriever can
 find it. The cases found so far were found only because a question cites them; this audit looks at
 every article of every statutory document.
@@ -22,7 +22,7 @@ For each ``original/articulados/<stem>.docx``:
   ``scripts/lexml/unmatchable_articles.tsv`` with a reason, or the audit exits 1;
 - **out of sequence** (fix B, 2026-11-22): a top-level article whose number breaks the sequence of
   its neighbours (they are 1–2 apart and it is not between them), the symptom of a citation line or
-  heading parsed as ``Art. N`` (``docs/20261115_172140_*`` §2);
+  heading parsed as ``Art. N`` (``docs/20261115_172140_corpus_revision_fix_a_fix_b/20261115_172140_*`` §2);
 - **duplicate XML ids**: an article id that occurs more than once at the top level of one file.
   Reviewed cases (superseded wordings kept by the source, renumbered transitional provisions) are
   listed in ``scripts/lexml/reviewed_duplicate_articles.tsv``; the report marks the others **new**.

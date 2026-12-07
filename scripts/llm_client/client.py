@@ -3,7 +3,7 @@
 Completions through OpenRouter, pinned upstream provider) and ``fake`` (tests), a disk cache and a
 cost ledger. No request carries tools, and a reply that shows tool use or web search is rejected
 (``ToolUseDetected``): the RAG generators must answer from the given context only
-(``docs/20261021_194457_first_rag_evaluation_readiness_costs_and_grounding.md`` §4.1)."""
+(``docs/20260927_204356_rag_pipeline_and_generation/20261021_194457_first_rag_evaluation_readiness_costs_and_grounding.md`` §4.1)."""
 from __future__ import annotations
 
 import csv

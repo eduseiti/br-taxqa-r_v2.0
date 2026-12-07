@@ -12,7 +12,7 @@ A **context set** is one way of building the context of every question, named by
 - ``wrong:<strategy>@<cutoff>``: the retrieval context of another question (the *donor*: another
   P&R chapter, no shared gold document, none of the question's gold documents in the donor context;
   seeded), the control for answers drawn from the model's own
-  knowledge (``docs/20261021_194457_*`` §4.2).
+  knowledge (``docs/20260927_204356_rag_pipeline_and_generation/20261021_194457_*`` §4.2).
 
 Every context records which gold items it holds (same rules as the evaluation), so answer scores
 can be linked to retrieval per question (phase 5). For retrieval sets the coverage is checked

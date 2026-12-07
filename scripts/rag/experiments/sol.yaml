@@ -1,4 +1,4 @@
-# A3 of docs/20261122_164407_methodology_additions_plan_token_weighted_citations_sol_and_fix_b.md: GPT-6.2 Sol in
+# A3 of docs/20261122_134404_methodology_additions_a1_a3/20261122_164407_methodology_additions_plan_token_weighted_citations_sol_and_fix_b.md: GPT-6.2 Sol in
 # GPT-5.6 Terra's four full conditions (user decisions of 2026-11-22: these 4 conditions only; batch route).
 # Through OpenRouter's Batch API: `rag.py run --experiment scripts/rag/experiments/sol.yaml --batch --budget …`,
 # then `rag.py batch wait`, then the same command without --batch (everything from the cache).

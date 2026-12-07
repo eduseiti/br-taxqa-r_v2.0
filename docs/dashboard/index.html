@@ -245,7 +245,7 @@ table.t tr.sep td { background: var(--surface-2); color: var(--muted); font-styl
   <p class="lede">The system answers the 715 prose questions of the Receita Federal's <i>P&amp;R IRPF 2024</i> in four steps:
   segment the cited legislation, retrieve passages, put up to a token budget of them in front of a generator, and score the
   answer against the official one with nuggets. Click a stage to see what was varied, what was held fixed, and where it was decided.
-  The summary report is <span data-doc="20261108_224913_results_overview_segmentation_and_embedding.md"></span>.</p>
+  The summary report is <span data-doc="20261024_145130_results_reports_and_paper/20261108_224913_results_overview_segmentation_and_embedding.md"></span>.</p>
   <div class="card">
     <svg id="pipeSvg" viewBox="0 0 1180 190" width="100%" role="img" aria-label="Pipeline diagram"></svg>
     <div id="pipeDetail"></div>
@@ -266,9 +266,9 @@ table.t tr.sep td { background: var(--surface-2); color: var(--muted); font-styl
   <h2>Segmentation strategies: what each index contains</h2>
   <p class="lede">All strategies are filters over <b>one</b> chunk table (<code>segmented/chunks_all.csv.gz</code>), embedded once per
   model. A strategy is the set of chunk types (<code>Tipo</code>) it indexes and, for S2c/S4, which text variant of paragraph-family
-  chunks it uses (<code>scripts/rag/strategies.yaml</code>). Design: <span data-doc="20260923_193852_segmentation_strategies_for_rag_experiments.md"></span>;
-  caput variants: <span data-doc="20261005_184116_segmentation_s3_vs_lima_ementa_and_caput_strategy_plan.md"></span>; length cap:
-  <span data-doc="20261013_105850_segmentation_token_cap_summary.md"></span>.</p>
+  chunks it uses (<code>scripts/rag/strategies.yaml</code>). Design: <span data-doc="20260923_193852_segmentation/20260923_193852_segmentation_strategies_for_rag_experiments.md"></span>;
+  caput variants: <span data-doc="20260923_193852_segmentation/20261005_184116_segmentation_s3_vs_lima_ementa_and_caput_strategy_plan.md"></span>; length cap:
+  <span data-doc="20260923_193852_segmentation/20261013_105850_segmentation_token_cap_summary.md"></span>.</p>
   <div class="grid2">
     <div class="card">
       <h4>Interactive example: one article under each strategy</h4>
@@ -295,8 +295,8 @@ table.t tr.sep td { background: var(--surface-2); color: var(--muted); font-styl
   therefore <b>not</b> comparable between them. The evaluation (<code>scripts/rag/ragpipe/evaluation.py</code>,
   <code>relevance.py</code>) scores one ranked list of chunks per question three ways, and always matches the gold
   <b>at the level of the gold</b>, not at the level of the chunk. Reference note:
-  <span data-doc="20261013_111626_retrieval_metrics_views_and_position_metrics.md"></span>; plan:
-  <span data-doc="20260927_204356_rag_pipeline_implementation_plan.md" data-sec="4"></span>.</p>
+  <span data-doc="20260927_222210_retrieval_evaluation/20261013_111626_retrieval_metrics_views_and_position_metrics.md"></span>; plan:
+  <span data-doc="20260927_204356_rag_pipeline_and_generation/20260927_204356_rag_pipeline_implementation_plan.md" data-sec="4"></span>.</p>
 
   <div class="card">
     <h3>Answer to the key question: "if the gold is an article, how are S2 retrievals evaluated?"</h3>
@@ -348,7 +348,7 @@ table.t tr.sep td { background: var(--surface-2); color: var(--muted); font-styl
   <h2>Retrieval results (legal-provision test)</h2>
   <p class="lede">Evaluation <code id="evalId"></code> of each embedding's rankings
   (<code>runs/retrieval/&lt;embedding&gt;/irpf/eval/…</code>). The same code builds the generator contexts, so budget-view numbers
-  describe exactly what the generator saw. Gemini comparison: <span data-doc="20261108_175117_gemini_embedding_2_setup_embedding_and_retrieval_gate.md" data-sec="4"></span>.</p>
+  describe exactly what the generator saw. Gemini comparison: <span data-doc="20260925_122058_embedding/20261108_175117_gemini_embedding_2_setup_embedding_and_retrieval_gate.md" data-sec="4"></span>.</p>
   <div class="card">
     <div class="controls" id="rControls"></div>
     <div class="what" id="rWhat"></div>
@@ -383,16 +383,16 @@ table.t tr.sep td { background: var(--surface-2); color: var(--muted); font-styl
   <p class="lede">Each official answer was broken into <b>nuggets</b>, short facts a correct answer must state, labelled
   <b>vital</b> or <b>okay</b> (frozen set <code>nuggets/gold/v0-auto/</code>). A judge (Gemini 3.8 Flash, prompt <code>assign_v2</code>)
   reads a system answer and labels every nugget <i>support</i>, <i>partial_support</i>, <i>not_support</i> or <i>contradicts</i>.
-  Plan: <span data-doc="20261011_224049_gold_answer_nuggetization_plan_v2.md"></span>; execution:
-  <span data-doc="20261021_155704_nuggetization_phases_2_to_4_execution.md"></span>; scoring:
-  <span data-doc="20261023_210727_rag_phase5_scoring_and_analysis.md"></span>; code: <code>scripts/nuggets/nuggetizer/scoring.py</code>.</p>
+  Plan: <span data-doc="20260926_112714_nuggetization_and_answer_scoring/20261011_224049_gold_answer_nuggetization_plan_v2.md"></span>; execution:
+  <span data-doc="20260926_112714_nuggetization_and_answer_scoring/20261021_155704_nuggetization_phases_2_to_4_execution.md"></span>; scoring:
+  <span data-doc="20260926_112714_nuggetization_and_answer_scoring/20261023_210727_rag_phase5_scoring_and_analysis.md"></span>; code: <code>scripts/nuggets/nuggetizer/scoring.py</code>.</p>
   <details class="card">
     <summary><b>Vital or okay: what it means, who assigned it, where it comes from</b></summary>
     <ul class="small">
       <li><b>Test (check C4 of the nuggetization plan):</b> would an answer to <i>this</i> question without this fact be wrong or misleading?
         Yes = vital, no = okay. Project rules: every question has at least one vital nugget (except pointer answers such as Q316);
         "Atenção" notes are usually okay. 2,262 of the 3,175 gold nuggets are vital.
-        <span data-doc="20260926_112714_gold_answer_nuggetization_plan.md" data-sec="3.1"></span></li>
+        <span data-doc="20260926_112714_nuggetization_and_answer_scoring/20260926_112714_gold_answer_nuggetization_plan.md" data-sec="3.1"></span></li>
       <li><b>Who assigned it:</b> the nugget creator, GPT-6.1 Sol (prompt <code>create_v4</code>), in the same call that wrote the nugget. No person labelled them.
         Checks: where Gemini 3.1 Pro and Qwen 3.8 Max produced the same nugget independently, all three families gave it the same importance
         81 % of the time; random vital ↔ okay flips (10 / 20 / 30 %) keep S2 − S1 significant in 95 / 79 / 65 % of replicates (Luna; tab 6, robustness).</li>
@@ -447,7 +447,7 @@ table.t tr.sep td { background: var(--surface-2); color: var(--muted); font-styl
   <h2>Answer and context scores</h2>
   <p class="lede">Tables in <code>nuggets/scoring/tables/gold-v0-auto/gemini-3.8-flash/all/</code>. Run ids with
   <code>@gemini-emb-2</code> use the Gemini retrieval; the others use jua-4b-mixed. Trimmed grid:
-  <span data-doc="20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md"></span>.</p>
+  <span data-doc="20260927_204356_rag_pipeline_and_generation/20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md"></span>.</p>
   <div class="card">
     <div class="controls" id="aControls"></div>
     <div id="aHeat"></div>
@@ -571,7 +571,7 @@ table.t tr.sep td { background: var(--surface-2); color: var(--muted); font-styl
   (A), the gold documents under every segmentation strategy (B), the ranking of one strategy × embedding run with gold marks (C), the
   texts that fit in the token budget and the prompt sent to the generator (D), and the answer with the judge's label for every gold
   nugget (E). Links between panels: click a nugget, a chunk, a ranked row or a context item. Plan:
-  <span data-doc="20261110_155548_question_trace_dashboard_feasibility_and_plan.md"></span>; data:
+  <span data-doc="20261109_123355_dashboards_and_explorer/20261110_155548_question_trace_dashboard_feasibility_and_plan.md"></span>; data:
   <code>scripts/report/build_trace_data.py</code>.</p>
   <div id="trMissing"></div>
   <div class="tr-bar" id="trBar"></div>
@@ -684,7 +684,7 @@ for (const [name, md] of Object.entries(window.DATA_DOCS || {})) {
 }
 function docLink(name, sec, label) {
   const a = h("a", { class: "doc", href: "../" + name, "data-name": name });
-  a.textContent = label || (name.replace(/^\d{8}_\d{6}_/, "").replace(/\.md$/, "").replace(/_/g, " ") + (sec ? ` §${sec}` : ""));
+  a.textContent = label || (name.replace(/^.*\//, "").replace(/^\d{8}_\d{6}_/, "").replace(/\.md$/, "").replace(/_/g, " ") + (sec ? ` §${sec}` : ""));
   a.title = (DOC_TITLES[name] || name) + (sec ? ` — §${sec}` : "");
   a.onclick = ev => { if (window.DATA_DOCS && DATA_DOCS[name]) { ev.preventDefault(); openDoc(name, sec); } };
   return a;
@@ -693,6 +693,12 @@ function hydrateDocLinks(root = document) {
   for (const el of $$("span[data-doc]", root)) {
     el.replaceWith(docLink(el.dataset.doc, el.dataset.sec, el.dataset.label));
   }
+}
+// a path written in a note, resolved against the note's folder (both relative to docs/)
+function docRel(name, rel) {
+  const out = name.split("/").slice(0, -1);
+  for (const s of rel.split("/")) { if (s === "..") out.pop(); else if (s && s !== ".") out.push(s); }
+  return out.join("/");
 }
 function openDoc(name, sec) {
   const md = DATA_DOCS[name] || "";
@@ -703,11 +709,12 @@ function openDoc(name, sec) {
     body.innerHTML = marked.parse(md);
     for (const img of $$("img", body)) {
       const src = img.getAttribute("src");
-      if (src && !/^(https?:|data:|\/)/.test(src)) img.src = "../" + src;
+      if (src && !/^(https?:|data:|\/)/.test(src)) img.src = "../" + docRel(name, src);
     }
     for (const a of $$("a", body)) {
       const href = a.getAttribute("href") || "";
-      const base = href.split("#")[0].replace(/^\.\//, "");
+      const base = /^(https?:|\/|#)/.test(href) || name.startsWith("scripts/") ? "" : docRel(name, href.split("#")[0]);
+      if (base) a.setAttribute("href", "../" + base);
       if (DATA_DOCS[base]) { a.onclick = ev => { ev.preventDefault(); openDoc(base); }; }
     }
   } else {
@@ -992,31 +999,31 @@ const PIPE = [
     what: "The legal documents cited by the P&R answers, fetched and parsed to LexML XML (statutory and non-statutory). 596 questions cite at least one provision; 119 cite none. The revoked RIR/1999 is excluded from the search corpus (main run <code>irpf</code>).",
     varied: "Nothing in the reported results (one corpus build, 2026-10-08/09; <code>irpf_with_rir1999</code> is a side run without the exclusion).",
     fixed: "Chunk table <code>segmented/chunks_all.csv.gz</code> (SHA a6087b7f…).",
-    docs: [["20261007_180833_corpus_fixes_and_full_rebuild_plan.md"], ["20261008_010441_corpus_rebuild_results.md"], ["20261022_203625_corpus_exclusion_revoked_rir1999.md"], ["20260927_180401_dataset_v2_format_and_reference_fixes.md"]] } },
+    docs: [["20260913_143905_corpus_and_dataset/20261007_180833_corpus_fixes_and_full_rebuild_plan.md"], ["20260913_143905_corpus_and_dataset/20261008_010441_corpus_rebuild_results.md"], ["20260913_143905_corpus_and_dataset/20261022_203625_corpus_exclusion_revoked_rir1999.md"], ["20260913_143905_corpus_and_dataset/20260927_180401_dataset_v2_format_and_reference_fixes.md"]] } },
   { id: "seg", t1: "Segmentation", t2: ["S1 · S2 · S3 · S2c · S4", "cap 1,024 tokens"], tab: "tab-seg", detail: {
     what: "One chunk table; each strategy is a filter over it. S1 = articles (+ non-statutory units); S2 = S1 + every caput/§/inciso/alínea/item with its ancestor path; S3 = S2 + groupings; S2c/S4 = S2/S3 with the caput sentence in paragraph-family chunks. Every chunk carries a [title | ementa] prefix.",
     varied: "The strategy (main factor).", fixed: "Prefix, 1,024-token cap on basic chunks, splitting rules for long articles/texts/tables.",
-    docs: [["20260923_193852_segmentation_strategies_for_rag_experiments.md"], ["20261005_184116_segmentation_s3_vs_lima_ementa_and_caput_strategy_plan.md"], ["20261013_105850_segmentation_token_cap_summary.md"]] } },
+    docs: [["20260923_193852_segmentation/20260923_193852_segmentation_strategies_for_rag_experiments.md"], ["20260923_193852_segmentation/20261005_184116_segmentation_s3_vs_lima_ementa_and_caput_strategy_plan.md"], ["20260923_193852_segmentation/20261013_105850_segmentation_token_cap_summary.md"]] } },
   { id: "emb", t1: "Embedding", t2: ["jua-4b-mixed (reference)", "gemini-embedding-2"], detail: {
     what: "Each unique chunk text is embedded once per model; queries are the question texts with an instruction. Dense cosine retrieval of the top 1,000 texts per question and strategy.",
     varied: "The embedding model (second factor): jua-4b-mixed (open, own endpoint) vs Google gemini-embedding-2 (via OpenRouter).", fixed: "Instruction <code>irpf</code>, top-n, corpus exclusions.",
-    docs: [["20260925_122058_embedding_implementation_plan.md"], ["20261108_153258_gemini_embedding_2_comparison_plan.md"], ["20261108_175117_gemini_embedding_2_setup_embedding_and_retrieval_gate.md"]] } },
+    docs: [["20260925_122058_embedding/20260925_122058_embedding_implementation_plan.md"], ["20260925_122058_embedding/20261108_153258_gemini_embedding_2_comparison_plan.md"], ["20260925_122058_embedding/20261108_175117_gemini_embedding_2_setup_embedding_and_retrieval_gate.md"]] } },
   { id: "ret", t1: "Retrieval test", t2: ["budget · unit · raw", "doc · article · provision"], tab: "tab-rhow", detail: {
     what: "Rankings scored against the provisions the P&R answer cites (dataset references). Headline: article recall within the 4k-token context. Ranking quality: MRR / nDCG@10 over distinct articles.",
     varied: "Strategy × embedding.", fixed: "Gold (<code>references.jsonl</code>), annex rule <code>either</code>, dedup <code>containment_merge</code>, overflow <code>skip</code>, Qwen3 token counts.",
-    docs: [["20260927_204356_rag_pipeline_implementation_plan.md", "4"], ["20261013_111626_retrieval_metrics_views_and_position_metrics.md"], ["20260927_213420_reference_provisions_from_citation_text.md"]] } },
+    docs: [["20260927_204356_rag_pipeline_and_generation/20260927_204356_rag_pipeline_implementation_plan.md", "4"], ["20260927_222210_retrieval_evaluation/20261013_111626_retrieval_metrics_views_and_position_metrics.md"], ["20260913_143905_corpus_and_dataset/20260927_213420_reference_provisions_from_citation_text.md"]] } },
   { id: "ctx", t1: "Context (4k)", t2: ["best-ranked first", "no repeated text"], detail: {
     what: "The generator's context: texts in score order, a text contained in an already-selected one is dropped, a parent that comes after its children replaces them, a text that does not fit is skipped. Controls: closed book (no context), oracle (only the cited articles, 4k/16k), wrong context (another question's S2 context).",
     varied: "Budget (2k/8k on the 30-question pilot only).", fixed: "4,000 Qwen3 tokens, template <code>context_v2</code> (v1 = ablation on the pilot).",
-    docs: [["20261021_210251_rag_phase2_contexts_execution.md"]] } },
+    docs: [["20260927_204356_rag_pipeline_and_generation/20261021_210251_rag_phase2_contexts_execution.md"]] } },
   { id: "gen", t1: "Generation", t2: ["Sol (GPT-6.2) · Terra · Luna (GPT-5.6)", "Sabiá-4 · Sabiazinho-4"], tab: "tab-ans", detail: {
     what: "Five generators, non-reasoning settings (Sol: reasoning effort <code>minimal</code>, the lowest it accepts), temperature 0 where available, the same prompt (<code>answer_v1</code>; <code>answer_closed_v1</code> for closed book). Answers are claims with quotes.",
     varied: "Generator. Trimmed grid: Terra and Sol only S1/S2/closed/oracle (Sol added 2026-11-22, batch route); S3/S2c/S4 without Terra; Gemini contexts only with Luna and Sabiá-4.", fixed: "Prompt, context, max tokens.",
-    docs: [["20261023_110952_rag_phase3_generation_pilot.md"], ["20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md"], ["20261023_151928_rag_phase3_trimmed_full_generation.md"], ["20261122_205115_a3_gpt_6_2_sol_results.md"]] } },
+    docs: [["20260927_204356_rag_pipeline_and_generation/20261023_110952_rag_phase3_generation_pilot.md"], ["20260927_204356_rag_pipeline_and_generation/20261023_120734_first_full_evaluation_budget_trimmed_plan_and_s2_s3_hypotheses.md"], ["20260927_204356_rag_pipeline_and_generation/20261023_151928_rag_phase3_trimmed_full_generation.md"], ["20261122_134404_methodology_additions_a1_a3/20261122_205115_a3_gpt_6_2_sol_results.md"]] } },
   { id: "nug", t1: "Nugget scoring", t2: ["judge: Gemini 3.8 Flash", "V_strict headline"], tab: "tab-nhow", detail: {
     what: "Gold answers → 3,175 nuggets (2,262 vital), frozen before any RAG answer was scored. A judge labels each nugget for each answer (and for each context). Paired comparisons with bootstrap, permutation and chapter-cluster CIs.",
     varied: "For robustness only: nugget set (3 makers), judge (Flash vs 3.1 Pro on 70 questions), perturbed nugget sets, nugget subsets.", fixed: "Primary set <code>gold-v0-auto</code>, judge prompt <code>assign_v2</code>.",
-    docs: [["20261011_224049_gold_answer_nuggetization_plan_v2.md"], ["20261013_103834_nuggetization_open_decisions.md"], ["20261021_155704_nuggetization_phases_2_to_4_execution.md"], ["20261023_210727_rag_phase5_scoring_and_analysis.md"]] } },
+    docs: [["20260926_112714_nuggetization_and_answer_scoring/20261011_224049_gold_answer_nuggetization_plan_v2.md"], ["20260926_112714_nuggetization_and_answer_scoring/20261013_103834_nuggetization_open_decisions.md"], ["20260926_112714_nuggetization_and_answer_scoring/20261021_155704_nuggetization_phases_2_to_4_execution.md"], ["20260926_112714_nuggetization_and_answer_scoring/20261023_210727_rag_phase5_scoring_and_analysis.md"]] } },
 ];
 let pipeSel = "ret";
 function renderPipe() {

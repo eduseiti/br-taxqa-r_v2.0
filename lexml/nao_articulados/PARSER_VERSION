@@ -1,4 +1,4 @@
-# Non-statutory LexML of this folder (re-parse of docs/20261009_121822_nonstat_reparse_decision_and_pipeline_rerun_log.md, 2026-10-09)
+# Non-statutory LexML of this folder (re-parse of docs/20260913_143905_corpus_and_dataset/20261009_121822_nonstat_reparse_decision_and_pipeline_rerun_log.md, 2026-10-09)
 parser_repo: ../lexml_parser_non_statutory (lexml_nonstat), commit e8c3d1ee72ec6e37320bf27bbd540411d40bc405 (unchanged since the 2026-10-08 R3c parse)
 command: cd ../lexml_parser_non_statutory && set -a && . ./.env && set +a && LC_ALL=C.UTF-8 PYTHONPATH=src python3 -m lexml_nonstat parse --emitter=generico-aninhado --generation=proposed --referee=api --referee-cache=.cache/referee --linker=/usr/local/bin/linkertool --linker-cache=.cache/linker_51874d9 --metadata ../br-taxqa-r_v2.0/scripts/lexml/nonstat_metadata.tsv -o <out> ../br-taxqa-r_v2.0/original/nao_articulados/*.docx ../br-taxqa-r_v2.0/lexml/nao_articulados/_text/*.txt
 sources: 232 original/nao_articulados/*.docx + 12 PDFs through _text/<stem>.txt (scripts/lexml/pdf_to_text.py); SC Cosit 140/2015 and 194/2015 .docx repaired by the user on 2026-10-09 (sha256 65aa4fd9…89e5 and 6452628c…5403)

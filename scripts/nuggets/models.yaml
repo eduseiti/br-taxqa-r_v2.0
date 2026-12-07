@@ -3,7 +3,7 @@
 # with probe calls on 2026-10-12 (preview run).
 #
 # `openrouter:` blocks: the same model through OpenRouter (`nuggets.py --route openrouter`; plan
-# docs/20261020_130829_openrouter_support_plan.md). One upstream provider is pinned (`only`, no fallbacks,
+# docs/20260927_204356_rag_pipeline_and_generation/20261020_130829_openrouter_support_plan.md). One upstream provider is pinned (`only`, no fallbacks,
 # every parameter honoured); `served_provider` is checked on every reply. GPT and Gemini use the `flex`
 # endpoints (synchronous, half price). The block's `price` overrides the list price; the billed cost comes
 # from OpenRouter (`usage.cost`, ledger column `usd_billed`). Catalog checked 2026-10-20.

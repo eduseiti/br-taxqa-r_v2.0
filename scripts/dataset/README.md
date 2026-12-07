@@ -2,7 +2,7 @@
 
 Builds `dataset/{questions,references,documents}.jsonl` and `dataset/build_report.json` from the
 v1.1 questions, the fetcher's canonical document list and this repository's `original/` and
-`lexml/`. Design and findings: `docs/20260927_180401_dataset_v2_format_and_reference_fixes.md`.
+`lexml/`. Design and findings: `docs/20260913_143905_corpus_and_dataset/20260927_180401_dataset_v2_format_and_reference_fixes.md`.
 
 ```bash
 python3 scripts/dataset/build_v2_dataset.py            # defaults below; about 2 s
@@ -37,7 +37,7 @@ cites (still needed: every canonical file name must resolve), and on documents n
 empty.
 
 Provisions are parsed from the Q&A citation text by `citations.py` (design and cross-check in
-`docs/20260927_213420_reference_provisions_from_citation_text.md`). The build also fails if a
+`docs/20260913_143905_corpus_and_dataset/20260927_213420_reference_provisions_from_citation_text.md`). The build also fails if a
 citation in the text cannot be attributed to any v1.1 reference. Tests:
 
 ```bash
@@ -56,7 +56,7 @@ python3 -m pytest scripts/dataset/tests
   `find`/`replace` edits per question, each pinned to the SHA-256 of the v1.1 text and to an exact
   occurrence count, so a changed input makes the build fail. Also the rule that removes the lines made
   only of punctuation left by the v1 cleaning (`build_report.json` → `answer_overrides`). Why:
-  `docs/20261012_192640_nuggetization_phase1_pilot.md` §8.
+  `docs/20260926_112714_nuggetization_and_answer_scoring/20261012_192640_nuggetization_phase1_pilot.md` §8.
 - `nonstat_lexml_map.tsv`: `original/nao_articulados/<stem>.{docx,pdf}` → `lexml/nao_articulados/<urn file>.xml`.
   Those XMLs are named after their URN, so the stem is not in the name. Since the 2026-10-08 rebuild
   every non-statutory source is parsed with a **declared** URN (`scripts/lexml/nonstat_metadata.tsv`,

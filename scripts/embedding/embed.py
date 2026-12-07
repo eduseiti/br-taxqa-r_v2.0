@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Embed the BR-TaxQA-R chunks and questions with one configured model.
 
-Plan: docs/20260925_122058_embedding_implementation_plan.md. Usage (from the repository root):
+Plan: docs/20260925_122058_embedding/20260925_122058_embedding_implementation_plan.md. Usage (from the repository root):
 
   python scripts/embedding/embed.py models
   python scripts/embedding/embed.py check    --model jua-4b-mixed --resume

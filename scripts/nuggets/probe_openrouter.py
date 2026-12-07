@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Probe the OpenRouter route before using it (plan docs/20261020_130829_openrouter_support_plan.md §5 step 1).
+"""Probe the OpenRouter route before using it (plan docs/20260927_204356_rag_pipeline_and_generation/20261020_130829_openrouter_support_plan.md §5 step 1).
 
 One ``create_v4`` call per model on the first questions of ``preview_10``, plus Qwen variants. Checks: the
 strict schema is accepted and the reply validates; the served upstream provider; the billed cost against the

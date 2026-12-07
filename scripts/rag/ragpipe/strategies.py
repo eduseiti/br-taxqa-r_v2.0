@@ -1,7 +1,7 @@
 """Strategy definitions (``strategies.yaml``) and the text ↔ chunk aliasing of a strategy (plan §3.1, §3.3).
 
 A strategy is a set of chunk ``Tipo``s and a list of text variants (column ``variante``; caput plan
-§4.2, ``docs/20261005_184116_*``): per unit, the row of the first listed variant that exists is
+§4.2, ``docs/20260923_193852_segmentation/20261005_184116_*``): per unit, the row of the first listed variant that exists is
 indexed. ``[base]`` (default) is S1–S3; ``[caput, base]`` is S2c/S4, whose paragraph-family chunks
 carry the caput sentence. A ``caput`` row's ``chunk_id`` is ``<stem>#c<seq>``, its base twin's
 ``<stem>#<seq>``.

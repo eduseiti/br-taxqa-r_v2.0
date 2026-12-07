@@ -1,5 +1,5 @@
 # Article ids that occur more than once at the top level of one LexML file, checked against the source .docx
-# (corpus fix B, 2026-11-22; docs/20261115_172140_* §5 step 2). Read by audit_article_coverage.py, which marks
+# (corpus fix B, 2026-11-22; docs/20261115_172140_corpus_revision_fix_a_fix_b/20261115_172140_* §5 step 2). Read by audit_article_coverage.py, which marks
 # every other duplicate as "new". The id column is as the audit prints it ("art33 (anexo1)" for an annex file).
 # Verdict "source": the repetition is in the source text (not a parser error), so the XML is right to hold it.
 document_id	article_id	verdict

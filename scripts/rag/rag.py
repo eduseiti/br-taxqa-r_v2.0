@@ -2,7 +2,7 @@
 """RAG pipeline of the BR-TaxQA-R v2.0 segmentation experiment — Phase 1: retrieval and its
 evaluation (the legal-provision test); Phase 2: generator contexts; Phase 3: answer generation.
 
-Plan: docs/20260927_204356_rag_pipeline_implementation_plan.md. Usage (from the repository root):
+Plan: docs/20260927_204356_rag_pipeline_and_generation/20260927_204356_rag_pipeline_implementation_plan.md. Usage (from the repository root):
 
   python scripts/rag/rag.py check    --embedding jua-4b-mixed
   python scripts/rag/rag.py retrieve --embedding jua-4b-mixed [--instruction irpf] [--strategies S1,S2,S3] [--top-n 1000]

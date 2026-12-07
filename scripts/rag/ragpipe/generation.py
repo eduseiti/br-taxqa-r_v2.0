@@ -4,7 +4,7 @@ One **answer run** = one context set × one generator × one prompt. Every quest
 sample gets one call, answered from its context line (``contexts.jsonl.gz``) with a versioned prompt
 (``prompts/answer_v1.pt.md``; the closed-book set uses ``answer_closed_v1``). The reply is JSON:
 claims, each with the context documents it rests on and a verbatim quote from each
-(``docs/20261021_194457_first_rag_evaluation_readiness_costs_and_grounding.md`` §4.2, option A of
+(``docs/20260927_204356_rag_pipeline_and_generation/20261021_194457_first_rag_evaluation_readiness_costs_and_grounding.md`` §4.2, option A of
 2026-10-23). The answer the judge scores is the claim texts joined in order.
 
 Grounding checks (no LLM), per answer: quotes found in the cited block of the context, document

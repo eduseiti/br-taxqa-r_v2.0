@@ -1,4 +1,4 @@
-"""In-text legal citations of the generated answers (A2; plan ``docs/20261122_134404_*``).
+"""In-text legal citations of the generated answers (A2; plan ``docs/20261122_134404_methodology_additions_a1_a3/20261122_134404_*``).
 
 The generators write their legal basis in the answer text ("conforme o art. 8º, inciso II, da Lei nº 9.250,
 de 1995"). This module extracts those citations claim by claim, resolves each cited act to a corpus document,

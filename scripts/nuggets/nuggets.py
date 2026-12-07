@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Gold-answer nuggetization (plan: docs/20261011_224049_gold_answer_nuggetization_plan_v2.md).
+"""Gold-answer nuggetization (plan: docs/20260926_112714_nuggetization_and_answer_scoring/20261011_224049_gold_answer_nuggetization_plan_v2.md).
 
 Phase 0/1 subset of the plan: sample, create (synchronous calls, replicates), the 2-call importance
 mode, validate, gold self-score, cross-set alignment, round trip, two-auditor review with repair,
@@ -861,7 +861,7 @@ def cmd_scoretable(a):
 
 
 def cmd_intext(a):
-    """A2: in-text legal citations of every answer run (no LLM calls; docs/20261122_134404_*)."""
+    """A2: in-text legal citations of every answer run (no LLM calls; docs/20261122_134404_methodology_additions_a1_a3/20261122_134404_*)."""
     import pandas as pd
     from nuggetizer import analysis as an
     from nuggetizer import intext_citations as it

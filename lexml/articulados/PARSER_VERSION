@@ -1,4 +1,4 @@
-# Statutory LexML of this folder (corpus fix B, 2026-11-22: docs/20261122_181611_fix_b_corpus_revision_results.md)
+# Statutory LexML of this folder (corpus fix B, 2026-11-22: docs/20261115_172140_corpus_revision_fix_a_fix_b/20261122_181611_fix_b_corpus_revision_results.md)
 parser_repo: ../lexml-parser-projeto-lei
 parser_commit: d6e254954ce07907196bfb403ef7930c46e997cd (branch extensions, 2026-11-22: "Citation lines are not article labels; accept \"Art . N\"; treaty headings open the implicit annex"; work_history/20261122_181813_*). The parse ran on 4c85e81 + this change uncommitted; the committed tree is that same change.
 jar: target/lexml-parser-projeto-lei-1.15.0-onejar.jar (LC_ALL=C.UTF-8 mvn -q -Ponejar package -DskipTests, 2026-11-22), sha256 99845bf8f4b27ec75c51be87d1a48fd70be4f6e1dfa97c1fbb2981d1f5f8c292

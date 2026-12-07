@@ -7,7 +7,7 @@
 # Rule (user, 2026-10-22): **revoked documents** are not part of this experiment, which is about
 # segmentation, not about telling revoked from current law. A document is excluded when it was revoked
 # as a whole before the P&R date (2024-05-03). Analysis and audit:
-# docs/20261022_203625_corpus_exclusion_revoked_rir1999.md.
+# docs/20260913_143905_corpus_and_dataset/20261022_203625_corpus_exclusion_revoked_rir1999.md.
 
 documents:
   decreto_3000_19990326:
@@ -20,7 +20,7 @@ documents:
 
 # Chunks excluded from the retrieval corpus AND ignored by the gold matcher: parser misparses that carry an
 # article id but no legal text of their own (a citation line, a heading or a note parsed as "Art. N").
-# Fix A (user, 2026-11-15; docs/20261115_172140_gold_matcher_annex_rule_and_misparsed_articles.md) listed 4 chunks
+# Fix A (user, 2026-11-15; docs/20261115_172140_corpus_revision_fix_a_fix_b/20261115_172140_gold_matcher_annex_rule_and_misparsed_articles.md) listed 4 chunks
 # here: decreto_9580_20181122.anexo1#2754, lei_12350_20101220#179, port_conj_tse_srf_74_20060110#23 and
 # circ_bc_3432_20090203#30 (ids of the 2026-10-08 chunk set). Fix B (corpus revision, 2026-11-22) repaired the parse,
 # so these misparses no longer exist and the list is empty. Their old ids now name other chunks (e.g. #2754 is the

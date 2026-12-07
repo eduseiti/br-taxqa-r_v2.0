@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Qwen3 token counts per LexML unit, for the token-weighted retrieval metric (A1).
 
-Plan: ``docs/20261122_164407_methodology_additions_plan_token_weighted_citations_sol_and_fix_b.md`` §3.2.
+Plan: ``docs/20261122_134404_methodology_additions_a1_a3/20261122_164407_methodology_additions_plan_token_weighted_citations_sol_and_fix_b.md`` §3.2.
 
 For every statutory file that has dispositivo or grouping chunks in ``segmented/chunks_all.csv.gz``,
 one row per **unit**, i.e. per element numbered by ``calculaPos`` (the 13 dispositivo and grouping

@@ -1,4 +1,4 @@
-"""diff_vs_frozen: like-with-like comparison of base and caput rows (X7, docs/20261009_121822_*)."""
+"""diff_vs_frozen: like-with-like comparison of base and caput rows (X7, docs/20260913_143905_corpus_and_dataset/20261009_121822_*)."""
 
 from __future__ import annotations
 

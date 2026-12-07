@@ -1,4 +1,4 @@
-# Repo A: the benchmark (docs/20261024_180016_hugging_face_release_plan.md §2).
+# Repo A: the benchmark (docs/20261024_180016_hugging_face_release/20261024_180016_hugging_face_release_plan.md §2).
 # copy: `from` (repo-relative folder) → `to` (release-relative folder); `include` / `exclude` are globs relative
 # to `from` (`**` recurses). Paths mirror the git repo, so documents.jsonl's original_file / lexml_file resolve.
 name: BR-TaxQA-R

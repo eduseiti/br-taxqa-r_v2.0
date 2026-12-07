@@ -135,7 +135,7 @@ def context_key(path_id: str) -> str:
     """Context id of a scored run or context set, from its path id (``<embedding>/<run>/…/<context>``,
     optionally under ``runs/answers/`` or ``runs/contexts/``). Runs of the primary embedding keep the bare id
     (``S2_budget4000``), so every table made before the second embedding is unchanged; other embeddings get
-    ``S2_budget4000@gemini-emb-2`` (docs/20261108_153258_gemini_embedding_2_comparison_plan.md §3 item 8)."""
+    ``S2_budget4000@gemini-emb-2`` (docs/20260925_122058_embedding/20261108_153258_gemini_embedding_2_comparison_plan.md §3 item 8)."""
     parts = [p for p in path_id.split("/") if p]
     if parts[:1] == ["runs"]:
         parts = parts[2:]

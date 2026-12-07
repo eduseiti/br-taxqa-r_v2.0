@@ -1,7 +1,7 @@
 """OpenRouter embeddings client (``POST /api/v1/embeddings``, OpenAI-compatible).
 
 Used for API embedding models such as ``google/gemini-embedding-2`` (plan
-docs/20261108_153258_gemini_embedding_2_comparison_plan.md §3):
+docs/20260925_122058_embedding/20261108_153258_gemini_embedding_2_comparison_plan.md §3):
 
 - the upstream provider is pinned through the request's ``provider`` block (``routing`` in models.yaml:
   ``only``, ``allow_fallbacks: false``, ``data_collection: deny``), and every reply's ``provider`` is

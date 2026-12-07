@@ -1,5 +1,5 @@
 # Generator registry of RAG Phase 3 (RAG plan §7.2; generators chosen in
-# docs/20261021_194457_first_rag_evaluation_readiness_costs_and_grounding.md §5, user decision of 2026-10-23:
+# docs/20260927_204356_rag_pipeline_and_generation/20261021_194457_first_rag_evaluation_readiness_costs_and_grounding.md §5, user decision of 2026-10-23:
 # Sabiá-4, Sabiazinho-4, GPT-5.6 Terra and Luna; non-reasoning settings; answer format = claims with quotes).
 #
 # Same entry format as scripts/nuggets/models.yaml (scripts/llm_client): `route: openrouter` entries are called
@@ -64,7 +64,7 @@ models:
       params: {reasoning: {effort: none}, max_tokens: 4000, response_format: json_schema}
       routing: {only: [openai/flex], allow_fallbacks: false, require_parameters: true, data_collection: deny}
       served_provider: OpenAI
-  # A3 of docs/20261122_164407_*: GPT-6.2 Sol in Terra's 4 conditions (user decisions of 2026-11-22: batch route,
+  # A3 of docs/20261122_134404_methodology_additions_a1_a3/20261122_164407_*: GPT-6.2 Sol in Terra's 4 conditions (user decisions of 2026-11-22: batch route,
   # 4 conditions). Run through OpenRouter's Batch API (`rag.py run --batch`, then `rag.py batch wait`; llm_client/
   # batch.py): $1 / $5, half the $2 / $10 list price of the `openai` endpoint (Sol has no flex endpoint; the `:batch`
   # model id is refused on chat/completions). Reasoning cannot be disabled ("Reasoning is mandatory for this

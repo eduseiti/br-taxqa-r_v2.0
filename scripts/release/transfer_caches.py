@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Move gitignored folders (LLM caches) between computers in one checked archive.
 
-The release plan (docs/20261024_180016_hugging_face_release_plan.md §7, C1) needs the nugget caches of the
+The release plan (docs/20261024_180016_hugging_face_release/20261024_180016_hugging_face_release_plan.md §7, C1) needs the nugget caches of the
 pilot and the previews, which exist only on the computer that ran them. Run both commands from the repo root;
 standard library only, so any python3 works (no .venv needed).
 

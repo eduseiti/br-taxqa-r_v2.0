@@ -63,7 +63,7 @@ models:
     price: {usd_per_hour: 1.80, instance: nvidia-l40s, checked: "2026-09-25"}
     reference: {dtype: bfloat16, trust_remote_code: true}
 
-  # gemini-embedding-2 through OpenRouter (docs/20261108_153258_gemini_embedding_2_comparison_plan.md;
+  # gemini-embedding-2 through OpenRouter (docs/20260925_122058_embedding/20261108_153258_gemini_embedding_2_comparison_plan.md;
   # user decisions of 2026-11-08: OpenRouter route, `title: none`, all texts embedded).
   # - Templates from Google's embeddings page (checked 2026-11-08): gemini-embedding-2 takes no task_type; queries
   #   `task: search result | query: {content}`, documents `title: {title} | text: {content}` with `title: none`

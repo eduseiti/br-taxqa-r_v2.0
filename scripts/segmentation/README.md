@@ -1,10 +1,10 @@
 # Segmentation pipeline
 
-Implements `docs/20260924_123747_segmentation_implementation_plan.md` (design) on top of
-`docs/20260923_193852_segmentation_strategies_for_rag_experiments.md` (strategies S1/S2/S3). The
-execution log with findings and deviations is `docs/20260924_175304_segmentation_execution_log.md`.
-The caput text variants (S4/S2c) follow `docs/20261005_184116_segmentation_s3_vs_lima_ementa_and_caput_strategy_plan.md`
-(C1–C10), as adapted by `docs/20261007_180833_corpus_fixes_and_full_rebuild_plan.md` §4.
+Implements `docs/20260923_193852_segmentation/20260924_123747_segmentation_implementation_plan.md` (design) on top of
+`docs/20260923_193852_segmentation/20260923_193852_segmentation_strategies_for_rag_experiments.md` (strategies S1/S2/S3). The
+execution log with findings and deviations is `docs/20260923_193852_segmentation/20260924_175304_segmentation_execution_log.md`.
+The caput text variants (S4/S2c) follow `docs/20260923_193852_segmentation/20261005_184116_segmentation_s3_vs_lima_ementa_and_caput_strategy_plan.md`
+(C1–C10), as adapted by `docs/20260913_143905_corpus_and_dataset/20261007_180833_corpus_fixes_and_full_rebuild_plan.md` §4.
 
 ## Environment
 

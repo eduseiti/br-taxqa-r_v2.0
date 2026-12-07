@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the data of the dashboard's question-trace tab (docs/dashboard/index.html, tab 9).
 
-Plan: docs/20261110_155548_question_trace_dashboard_feasibility_and_plan.md. No LLM or API calls: it reads the
+Plan: docs/20261109_123355_dashboards_and_explorer/20261110_155548_question_trace_dashboard_feasibility_and_plan.md. No LLM or API calls: it reads the
 local result files and writes JavaScript files that the static page loads on demand with <script> tags.
 
 Outputs, under docs/dashboard/data/trace/ (gitignored, per-question data):

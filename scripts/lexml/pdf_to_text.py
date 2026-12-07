@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Born-digital Solução de Consulta PDF → cleaned plain text for ``lexml_nonstat parse``.
 
-Plan: ``docs/20261007_180833_corpus_fixes_and_full_rebuild_plan.md`` §1.3 (R1).
+Plan: ``docs/20260913_143905_corpus_and_dataset/20261007_180833_corpus_fixes_and_full_rebuild_plan.md`` §1.3 (R1).
 
 ``pdftotext -raw`` loses the paragraph structure (one line per PDF line) and keeps the page
 furniture, so the non-statutory parser reads the whole document as one ``<p>``. This script reads

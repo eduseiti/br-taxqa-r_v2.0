@@ -35,7 +35,7 @@ runs/**
 
 # Nuggets: raw API responses (cache/) are backed up on a private HF dataset repo and released with
 # the frozen nuggets, not in git; input/ is regenerated from dataset/questions.jsonl (SHA-256 in
-# sample.json). Docs: 20261012_154616_nuggetization_preview_open_items_resolution.md §3.
+# sample.json). Docs: docs/20260926_112714_nuggetization_and_answer_scoring/20261012_154616_nuggetization_preview_open_items_resolution.md §3.
 nuggets/**/cache/
 nuggets/**/input/
 

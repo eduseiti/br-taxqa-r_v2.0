@@ -104,7 +104,7 @@ cited below are copied under `docs/`.
 | Sabiazinho-4 | 0.178 | 0.267 | 0.274 | 0.293 |
 | GPT-5.6 Luna | 0.258 | 0.271 | 0.300 | 0.336 |
 
-(Values after the corpus revision of 2026-11-22, `docs/20261122_181611_fix_b_corpus_revision_results.md`.)
+(Values after the corpus revision of 2026-11-22, `docs/20261115_172140_corpus_revision_fix_a_fix_b/20261122_181611_fix_b_corpus_revision_results.md`.)
 
 - **S2 beats S1 for all five generators by +0.006 to +0.029**, significant for Luna and Sabiá-4 (paired
   bootstrap and permutation tests).
@@ -113,7 +113,7 @@ cited below are copied under `docs/`.
   contradict a nugget, against 8–14 % with retrieval.
 - **GPT-6.2 Sol** is +0.08 to +0.09 V_strict above Terra in every condition. It answers best without retrieval
   (only the oracle context matches its closed book), and contradicts a nugget in only 11 % of its closed-book
-  answers: `docs/20261122_205115_a3_gpt_6_2_sol_results.md`.
+  answers: `docs/20261122_134404_methodology_additions_a1_a3/20261122_205115_a3_gpt_6_2_sol_results.md`.
 
 **Second embedding** (`gemini-emb-2`, same 4k budget, prompt and judge; paired differences with 95 % bootstrap CI and
 permutation p):
@@ -130,8 +130,8 @@ permutation p):
 - S2 > S1 holds for Luna under Gemini, not for Sabiá-4.
 
 Every metric for every run: config `run_metrics`; tests: config `comparisons`. Details:
-`docs/20261023_210727_rag_phase5_scoring_and_analysis.md` and
-`docs/20261108_175117_gemini_embedding_2_setup_embedding_and_retrieval_gate.md`.
+`docs/20260926_112714_nuggetization_and_answer_scoring/20261023_210727_rag_phase5_scoring_and_analysis.md` and
+`docs/20260925_122058_embedding/20261108_175117_gemini_embedding_2_setup_embedding_and_retrieval_gate.md`.
 
 ## Configurations (dataset viewer)
 
@@ -190,7 +190,7 @@ prompt hash, model, sample, cost); `runs/costs.csv` is the generation cost ledge
 | `scoring/ctxsupport/…` | per-context nugget support |
 | `scoring/ctxaudit/…` | audit of the vital nuggets that the cited provisions do not support |
 | `scoring/tables/<set>/<judge>/<sample>/` | `runs.csv`, `comparisons.csv`, per-question and context-support tables |
-| `scoring/analysis/…` | value checks, citation scores, linkage, utilisation, slices, perturbation, cross-sets, judge agreement; `token_metrics/` (token-weighted provision metric, `docs/20261122_192653_*`), `intext/` (legal citations written in the answers, `docs/20261122_194659_*`), `sol/` (GPT-6.2 Sol vs Terra, `docs/20261122_205115_*`) |
+| `scoring/analysis/…` | value checks, citation scores, linkage, utilisation, slices, perturbation, cross-sets, judge agreement; `token_metrics/` (token-weighted provision metric, `docs/20261122_134404_methodology_additions_a1_a3/20261122_192653_*`), `intext/` (legal citations written in the answers, `docs/20261122_134404_methodology_additions_a1_a3/20261122_194659_*`), `sol/` (GPT-6.2 Sol vs Terra, `docs/20261122_134404_methodology_additions_a1_a3/20261122_205115_*`) |
 | `*/costs.csv` | cost ledgers |
 
 **Raw LLM responses** — `raw/*.tar.gz`. Each archive holds one cache folder of the pipeline: one JSON file per
@@ -240,7 +240,7 @@ $5.43. GPT-6.2 Sol (2026-11-22) cost $18.41: generation $12.73 (batch), scoring 
   covers only Terra's four conditions and was scored with the primary nugget set and judge only.
 - Served models can change behind a model id. `model_served` and the raw responses record what answered.
 - The P&R answers do not always follow from the provisions they cite: only ≈ 47 % of vital nuggets are fully
-  supported by the cited provisions within 4k tokens (`docs/20261023_210727_*` §4, §10).
+  supported by the cited provisions within 4k tokens (`docs/20260926_112714_nuggetization_and_answer_scoring/20261023_210727_*` §4, §10).
 
 ## License
 

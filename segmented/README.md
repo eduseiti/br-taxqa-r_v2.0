@@ -70,8 +70,8 @@ s2 = strategies.filter(df, "S2")   # "S1", "S2", "S3", "S2C", "S4"
 ```
 
 The code is in `scripts/segmentation/` (see its `README.md`); the design decisions are in
-`docs/20260923_193852_segmentation_strategies_for_rag_experiments.md` and
-`docs/20261005_184116_segmentation_s3_vs_lima_ementa_and_caput_strategy_plan.md`.
+`docs/20260923_193852_segmentation/20260923_193852_segmentation_strategies_for_rag_experiments.md` and
+`docs/20260923_193852_segmentation/20261005_184116_segmentation_s3_vs_lima_ementa_and_caput_strategy_plan.md`.
 
 ## Examples
 

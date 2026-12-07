@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-verified resolutions of BR-TaxQA-R v1.1 reference file names that the automatic matcher (prefix + number + date against original/) cannot resolve, or resolves wrongly. Keys are the v1.1 'file' values. document_id null means the cited act is not in the v2.0 corpus. See docs/20260927_*_dataset_v2_format_and_reference_fixes.md.",
+  "_comment": "Hand-verified resolutions of BR-TaxQA-R v1.1 reference file names that the automatic matcher (prefix + number + date against original/) cannot resolve, or resolves wrongly. Keys are the v1.1 'file' values. document_id null means the cited act is not in the v2.0 corpus. See docs/20260913_143905_corpus_and_dataset/20260927_*_dataset_v2_format_and_reference_fixes.md.",
   "files": {
     "Acordo para Evitar a Dupla Tributação em Matéria de Impostos sobre a Renda e o Capital firmado entre o Brasil e a Alemanha.txt": {
       "document_id": "decreto_legislativo_92_19751105",

@@ -2,7 +2,7 @@
 
 Embeds the BR-TaxQA-R v2.0 chunks (`segmented/chunks_all.csv.gz`) and questions with one configured
 model at a time, and writes vectors plus full provenance. Design and decisions:
-`docs/20260925_122058_embedding_implementation_plan.md` (referred to as "the plan").
+`docs/20260925_122058_embedding/20260925_122058_embedding_implementation_plan.md` (referred to as "the plan").
 
 **Status (2026-09-25):** implemented for the `tei` provider (HF Inference Endpoints running Text
 Embeddings Inference) and a `fake` provider for tests. Configured and set up: `jua-4b-mixed`.
@@ -93,7 +93,7 @@ E="scripts/embedding/embed.py"
 ## Running an API model through OpenRouter (gemini-emb-2)
 
 Provider `openrouter` (`embedding/providers/openrouter.py`; plan
-`docs/20261108_153258_gemini_embedding_2_comparison_plan.md`, results `docs/20261108_175117_*`). Needs
+`docs/20260925_122058_embedding/20261108_153258_gemini_embedding_2_comparison_plan.md`, results `docs/20260925_122058_embedding/20261108_175117_*`). Needs
 `OPENROUTER_API_KEY`. The upstream provider is pinned in `models.yaml` (`routing`, `served_provider`).
 
 ```bash
