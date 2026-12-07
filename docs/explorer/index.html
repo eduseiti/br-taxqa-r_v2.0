@@ -103,6 +103,9 @@ table.t tr.sep td { background: var(--surface-2); color: var(--muted); font-styl
 .scount { display: inline-flex; gap: 3px; flex-wrap: wrap; }
 .scount span { font-size: 10.5px; border-radius: 3px; padding: 0 4px; font-variant-numeric: tabular-nums; border: 1px solid var(--ring); color: var(--ink-2); }
 .scount span.zero { opacity: .45; }
+.strips { display: inline-flex; flex-direction: column; gap: 2px; vertical-align: middle; }
+.strip { display: inline-flex; align-items: center; gap: 6px; }
+.striplab { font-size: 10px; font-weight: 650; letter-spacing: .02em; color: var(--muted); min-width: 64px; text-transform: uppercase; }
 .imp-badge { display: inline-block; font-size: 10.5px; font-weight: 650; border-radius: 4px; padding: 0 6px; cursor: help; }
 .imp-badge.vital { background: var(--ink); color: var(--surface); }
 .imp-badge.okay { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--axis); }
@@ -579,6 +582,30 @@ function qAnswer(b, d) {
 }
 
 // ---------------------------------------------------------------- nuggets
+/** Context-support keys of the retrieval contexts judged for this question (no oracle, no wrong context),
+ *  ordered by embedding, strategy and budget. Key: <strategy>_budget<b>[@<embedding>]. */
+function retCtxOf(d) {
+  const ord = k => { const m = k.match(/^(S2c|S\d)_budget(\d+)(?:@(.+))?$/); return m ? [m[3] ? 1 : 0, STRATS.indexOf(m[1]), +m[2]] : null; };
+  return Object.keys(d.ctxsup || {}).filter(k => ord(k)).sort((a, b) => { const x = ord(a), y = ord(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; });
+}
+const retCtxKey = (runKey, budget) => { const [e, s] = runKey.split("|"); return `${s}_budget${budget}` + (e === "jua-4b-mixed" ? "" : "@" + e); };
+const CELL_W = 8, CELL_GAP = 3, GROUP_GAP = 6;   // strip geometry: a context spanning k answers is k·W + (k−1)·GAP wide
+const miniCell = (L, title, { span = 1, first = false, extra = "" } = {}) => h("span", { class: "labcell " + (L && L !== "-" ? L : "X"), title,
+  style: `min-width:0;width:${span * CELL_W + (span - 1) * CELL_GAP}px;padding:0;height:12px;font-size:0;box-sizing:border-box${first ? `;margin-left:${GROUP_GAP}px` : ""}${extra}` });
+const gapCell = (span, first, title) => h("span", { title, style: `display:inline-block;box-sizing:border-box;padding:0;border:0;width:${span * CELL_W + (span - 1) * CELL_GAP}px;height:12px${first ? `;margin-left:${GROUP_GAP}px` : ""}` });
+/** The answer runs grouped by the context they were given (runsOf keeps each context's runs contiguous). */
+function ctxGroups(runs) {
+  const g = [];
+  for (const k of runs) { const c = TI.runs.find(x => x.key === k).context_id; if (g.length && g[g.length - 1].ctx === c) g[g.length - 1].n++; else g.push({ ctx: c, n: 1 }); }
+  return g;
+}
+/** Nugget recall of one judged context for this question: V_strict (vital nuggets fully supported) and A_strict (all). */
+function ctxNuggetScores(d, labs) {
+  if (!labs) return null;
+  const vit = d.nuggets.map((n, i) => i).filter(i => d.nuggets[i].imp === "vital");
+  const sh = ix => ix.length ? ix.filter(i => labs[i]?.[0] === "S").length / ix.length : null;
+  return { V_strict: sh(vit), A_strict: sh(d.nuggets.map((_, i) => i)) };
+}
 function runsOf(d) {
   const order = k => { const r = TI.runs.find(x => x.key === k); const c = r.context_id; const m = c.match(/^(S2c|S\d)_budget(\d+)/);
     return [r.embedding === "gemini-emb-2" ? 1 : 0, m ? 0 : 1, m ? STRATS.indexOf(m[1]) : 0, m ? +m[2] : 0, c, LLMS.indexOf(r.llm)]; };
@@ -586,13 +613,34 @@ function runsOf(d) {
 }
 function qNuggets(b, d) {
   if (!d.nuggets.length) { b.append(h("p", { class: "small", text: "No nuggets." })); return; }
-  b.append(h("div", { class: "what", text: "One gold nugget per row; open one for its details. The strip after each nugget is its label in every scored answer (S support, P partial, N not support, C contradicts), in the order of the Answer generation section." }));
+  b.append(h("div", { class: "what", html: "One gold nugget per row; open one for its details. After each nugget, two strips of labels (green support, yellow partial support, grey not support, red contradicts; hover a cell for the run): " +
+    "<b>ANSWERS</b>, the nugget judged in every scored final answer, in the order of the Answer generation section; " +
+    "<b>RETRIEVAL</b>, the nugget judged in the context those answers were generated from (the ranking cut at the token budget): each cell sits under, and spans, the answers of its context (same embedding, strategy and budget; one answer per generator), so the two strips line up. Gaps separate the contexts; closed book has no context (blank); the oracle (gold texts) and the wrong-context control have a dashed outline; a grey cell is a context not judged for this question; a trailing +N counts judged contexts with no answer run here (the 2k / 8k pilot contexts: see the Retrieval section). " +
+    "Supported in the context but not in the answer: a generation miss; missing from the context: a retrieval miss. Not every context was judged on every question (the 2k / 8k budgets, S2c, S3 and S4 only on the pilot sample of 30)." }));
   const or4 = d.ctxsup["oracle_budget4000"], or16 = d.ctxsup["oracle_budget16000"];
-  const runs = runsOf(d);
+  const runs = runsOf(d), rctx = retCtxOf(d), groups = ctxGroups(runs);
+  const firstOfGroup = new Set(); { let j = 0; for (const g of groups) { if (j) firstOfGroup.add(j); j += g.n; } }
+  const extraCtx = rctx.filter(k => !groups.some(g => g.ctx === k));   // judged contexts with no answer run for this question
   d.nuggets.forEach((n, i) => {
     const labs = runs.map(k => (d.ans[k].src === "abstained" ? "N" : (d.ans[k].lab[i] || ["-"])[0]));
     const nS = labs.filter(L => L === "S").length;
-    const strip = h("span", { class: "scount", title: `supported in ${nS} of ${runs.length} answers` }, ...labs.map((L, j) => h("span", { class: "labcell " + (L !== "-" ? L : "X"), style: "min-width:8px;padding:0;height:12px;font-size:0", title: `${runLabel(runs[j])}: ${LAB_NAME[L]}` })));
+    const rlabs = rctx.map(k => (d.ctxsup[k][i] || ["-"])[0]);
+    const rS = rlabs.filter(L => L === "S").length;
+    const strip = h("span", { class: "strips" },
+      h("span", { class: "strip", title: `final answers: supported in ${nS} of ${runs.length}` }, h("span", { class: "striplab", text: "answers" }),
+        h("span", { class: "scount" }, ...labs.map((L, j) => miniCell(L, `answer · ${runLabel(runs[j])}: ${LAB_NAME[L]}`, { first: firstOfGroup.has(j) })))),
+      h("span", { class: "strip", title: rctx.length ? `retrieved contexts: supported in ${rS} of ${rctx.length}; each cell spans the answers generated from that context` : "no retrieved context was judged for this question" }, h("span", { class: "striplab", text: "retrieval" }),
+        h("span", { class: "scount" }, ...groups.map((g, gi) => {
+          const c = g.ctx, labs_ = d.ctxsup[c], L = labs_ ? (labs_[i] || ["-"])[0] : null, first = gi > 0;
+          if (c === "closed_book") return gapCell(g.n, first, "closed book: no context");
+          const isRet = /^(S2c|S\d)_budget\d+(@.+)?$/.test(c);
+          const what = isRet ? `retrieved context · ${ctxLabel(c)}` : c.startsWith("oracle") ? `oracle context (the gold texts, not a retrieval run) · ${ctxLabel(c)}` : `context · ${ctxLabel(c)}`;
+          return labs_ ? miniCell(L, `${what}: ${LAB_NAME[L]} (spans its ${g.n} answers)`, { span: g.n, first, extra: isRet ? "" : ";outline:1px dashed var(--axis);outline-offset:-1px" })
+            : miniCell("-", `${what}: not judged for this question`, { span: g.n, first });
+        })),
+        extraCtx.length ? h("span", { class: "small muted", style: "font-size:10px;cursor:help", text: `+${extraCtx.length}`,
+          title: `${extraCtx.length} more judged contexts without answer runs in the explorer (pilot-only runs are not loaded): ` +
+            extraCtx.map(k => `${ctxLabel(k)} ${LAB_NAME[(d.ctxsup[k][i] || ["-"])[0]]}`).join("; ") + ". See Retrieval → Gold nuggets in the retrieved context (budget selector)." }) : null));
     b.append(sec(null, h("span", {}, `${i + 1}. `, impBadge(n), " ", h("span", { class: "plain", text: n.text })), body => {
       body.append(h("p", { class: "small mono", text: `${n.id} · ${n.cat}${n.values.length ? " · values " + n.values.join(", ") : ""}${n.stab != null ? ` · found by ${n.stab}/3 model families` : ""}` }));
       if (n.span) body.append(h("p", { class: "small" }, h("b", { text: "Source span: " }), h("q", { text: n.span })));
@@ -602,6 +650,8 @@ function qNuggets(b, d) {
         if (or16) t.append(h("tr", {}, h("td", { text: "Oracle 16k" }), h("td", {}, labCell(or16[i][0])), h("td", { class: "just", text: or16[i][1] })));
       }
       t.append(h("tr", {}, h("td", { text: "Supported in the answers" }), h("td", { class: "n", text: `${nS}/${runs.length}` }), h("td", { class: "small", text: `partial ${labs.filter(L => L === "P").length}, contradicts ${labs.filter(L => L === "C").length}` })));
+      t.append(h("tr", {}, h("td", { text: "Supported in the retrieved contexts", title: "the nugget judged against the context the generator received (nuggets.py ctxsupport)" }), h("td", { class: "n", text: rctx.length ? `${rS}/${rctx.length}` : "—" }),
+        h("td", { class: "small", text: rctx.length ? `partial ${rlabs.filter(L => L === "P").length}, contradicts ${rlabs.filter(L => L === "C").length}; supported in: ${rctx.filter((k, j) => rlabs[j] === "S").map(ctxLabel).join(", ") || "none"}` : "no retrieved context judged for this question" })));
       const lb = h("td", { class: "small" });
       for (const xb of n.lb) {
         const line = h("div", {}, short(xb.s, 80) + " ");
@@ -709,7 +759,9 @@ function qRet(b, d, x) {
     t.append(h("tr", {}, h("th", { text: "run" }), ...BUDGETS.map(bb => h("th", { class: "n", text: `recall ${bb / 1000}k`, title: "share of gold items hit by the context of this budget" })),
       ...(lv === "provision" ? [h("th", { class: "n", text: `full ${qState.budget / 1000}k`, title: "share hit in full (not only a sub-unit)" })] : []),
       ...EI.unit_k.filter(k => [1, 5, 10, 100].includes(k)).map(k => h("th", { class: "n", text: `R@${k}`, title: `recall in the first ${k} distinct units` })),
-      h("th", { class: "n", text: "MRR" }), h("th", { class: "n", text: "nDCG@10" }), h("th", { class: "n", text: `ctx prec. ${qState.budget / 1000}k`, title: "share of the context's tokens in texts that hit a gold item" })));
+      h("th", { class: "n", text: "MRR" }), h("th", { class: "n", text: "nDCG@10" }), h("th", { class: "n", text: `ctx prec. ${qState.budget / 1000}k`, title: "share of the context's tokens in texts that hit a gold item" }),
+      h("th", { class: "n nugh", text: `nuggets V_strict ${qState.budget / 1000}k`, title: "gold nuggets in the context: share of the vital nuggets the judge finds fully supported by the context of this budget (nuggets.py ctxsupport). n.j.: this context was not judged for this question" }),
+      h("th", { class: "n nugh", text: `nuggets A_strict ${qState.budget / 1000}k`, title: "the same over all nuggets (vital and okay)" })));
     let anyRow = false;
     for (const k of keys) {
       const mm = x.ret[k]?.[lv];
@@ -717,11 +769,35 @@ function qRet(b, d, x) {
       t.append(h("tr", { class: "clk", onclick: () => reveal($("#run-" + k.replace(/\W/g, "_"))) }, h("td", {}, h("span", { class: "sw", style: `display:inline-block;width:9px;height:9px;border-radius:2px;background:${scol(k.split("|")[1])};margin-right:6px` }), runName(k)),
         ...mm.b.map(v => heatTd(v)), ...(lv === "provision" ? [heatTd(mm.bf[bi])] : []),
         ...EI.unit_k.map((kk, j) => [kk, mm.u[j]]).filter(([kk]) => [1, 5, 10, 100].includes(kk)).map(([, v]) => heatTd(v)),
-        heatTd(mm.mrr), heatTd(mm.ndcg), heatTd(mm.cp[bi])));
+        heatTd(mm.mrr), heatTd(mm.ndcg), heatTd(mm.cp[bi]), ...nugTds(k)));
     }
     const n = x.ret[keys[0]]?.[lv]?.n;
     body.append(h("h4", { text: `Per-question metrics (${n ?? 0} gold ${lv === "document" ? "documents" : lv + "s"})` }),
       anyRow ? h("div", { class: "tablewrap free" }, t) : h("p", { class: "small", text: "No gold item at this level: no retrieval metric." }));
+    if (!anyRow && d.nuggets.length) {   // no gold item: the nugget columns still apply
+      const tn = h("table", { class: "t" });
+      tn.append(h("tr", {}, h("th", { text: "run" }), h("th", { class: "n", text: `nuggets V_strict ${qState.budget / 1000}k` }), h("th", { class: "n", text: `nuggets A_strict ${qState.budget / 1000}k` })));
+      for (const k of keys) tn.append(h("tr", {}, h("td", { text: runName(k) }), ...nugTds(k)));
+      body.append(h("div", { class: "tablewrap free" }, tn));
+    }
+    // gold nuggets in the retrieved context
+    if (d.nuggets.length) body.append(sec("q:ret:nuggets", `Gold nuggets in the retrieved context (${qState.budget / 1000}k)`, nb => {
+      const g = h("table", { class: "ng" });
+      g.append(h("tr", {}, h("th", { text: "context" }), ...d.nuggets.map((nn, i) => h("th", { class: "v", style: nn.imp === "vital" ? "font-weight:700;color:var(--ink)" : "", text: i + 1, title: `${nn.imp}: ${nn.text}` })),
+        h("th", { class: "n", text: "V_strict" }), h("th", { class: "n", text: "A_strict" })));
+      const row = (label, ck, extra) => {
+        const labs = d.ctxsup[ck];
+        if (!labs) return h("tr", {}, h("th", { text: label }), h("td", { colspan: d.nuggets.length + 2, class: "small muted", text: extra || "not judged for this question at this budget" }));
+        const sc = ctxNuggetScores(d, labs);
+        return h("tr", {}, h("th", { text: label }), ...d.nuggets.map((nn, i) => { const [L, J] = labs[i] || ["-", ""]; return h("td", { class: "lab " + (L !== "-" ? L : "X"), text: L, title: `nugget ${i + 1} (${nn.imp}) in ${ctxLabel(ck)}: ${LAB_NAME[L]}\n${J}` }); }),
+          heatTd(sc.V_strict), heatTd(sc.A_strict));
+      };
+      for (const k of keys) g.append(row(runName(k), retCtxKey(k, qState.budget)));
+      const ok = `oracle_budget${qState.budget}`;
+      if (d.ctxsup[ok]) g.append(h("tr", { class: "sep" }, h("td", { colspan: d.nuggets.length + 3, text: "ceiling: the gold texts themselves" })), row(`oracle (gold texts) ${qState.budget / 1000}k`, ok));
+      nb.append(h("p", { class: "small", text: "Each gold nugget judged against the context each retrieval run gives the generator at the selected budget (the ranking after dedup, cut at the budget; nuggets.py ctxsupport, prompt assign_ctx_v1, Gemini 3.8 Flash). Columns: the nuggets, numbered as in the nugget list; bold numbers are vital nuggets. Hover a cell for the judge's justification. Program (PGD) instructions and another period's values count as not supported, so even the gold texts rarely reach 1." }),
+        h("div", { style: "overflow:auto" }, g));
+    }, { level: 2, open: true, sub: "judge on the context, before any generator" }));
     // first ranks
     const items = d.gold[lv];
     if (items.length) {
@@ -738,6 +814,8 @@ function qRet(b, d, x) {
         sub: [`${R.n} ranked texts`, `${qState.budget / 1000}k context: ${R.ctx_n[qState.budget]} texts`, mm ? `${lv} recall ${fmt(mm.b[bi], 2)}` : ""] }));
     }
   };
+  const nugTds = k => { const labs = d.ctxsup[retCtxKey(k, qState.budget)], sc = ctxNuggetScores(d, labs);
+    return sc ? [heatTd(sc.V_strict), heatTd(sc.A_strict)] : [0, 1].map(() => h("td", { class: "n small muted", text: d.nuggets.length ? "n.j." : "—", title: "not judged for this question at this budget" })); };
   chips(lvBox, LEVELS, qState, "retLevel", { onchange: draw });
   chips(bBox, BUDGETS.map(bb => ({ value: bb, label: bb / 1000 + "k" })), qState, "budget", { onchange: draw });
   draw();
@@ -1687,16 +1765,67 @@ function pageXE(m, id) {
 }
 
 // ---- data pages
-const xrState = { emb: "jua-4b-mixed", level: "article", view: "budget", slice: "all", metric: "recall", cutoff: "4000" };
+const xrState = { gold: "provisions", emb: "jua-4b-mixed", level: "article", view: "budget", slice: "all", metric: "recall", cutoff: "4000" };
+const xnState = { emb: "jua-4b-mixed", slice: "all", metric: "V_strict", budget: "4000" };
+const NUG_METRIC_LABEL = { V_strict: "V_strict (vital nuggets fully supported)", V: "V (vital, partial = ½)", A_strict: "A_strict (all nuggets fully supported)", A: "A (all, partial = ½)", W: "W (weighted: vital 1, okay ½)", any_contradicts: "contexts contradicting ≥ 1 nugget" };
+const NUG_FULL = 500;   // contexts judged on fewer questions are the pilot sample (30)
+/** Retrieval data, gold = nuggets: context support per strategy × budget (XD.nugret, build_experiments_data.py). */
+function drawXNuggets(ctr, out) {
+  const NR = XD.nugret, S = xnState;
+  if (!NR) { out.append(h("p", { class: "warnbox", text: "No nugget data in data/experiments.js: rebuild it with scripts/report/build_experiments_data.py." })); return; }
+  const redraw = () => { ctr.innerHTML = ""; out.innerHTML = ""; drawXRetrievalControls(ctr); drawXNuggets(ctr, out); };
+  const sel = (label, key, opts) => { const x = h("select", {}, ...opts.map(o => h("option", { value: o.value, text: o.label, selected: S[key] === o.value ? "selected" : null }))); x.onchange = () => { S[key] = x.value; redraw(); }; return ctl(label, x); };
+  ctr.append(ctl("Embedding", chips(h("div", { class: "opts" }), EMBS.filter(e => NR.values[e]).map(e => ({ value: e, label: EMB_SHORT[e] })), S, "emb", { onchange: redraw })),
+    sel("Questions", "slice", [{ value: "all", label: "all questions judged" }, { value: "oracle", label: `with a gold text in the corpus (${NR.n_oracle_questions})` }]),
+    sel("Metric", "metric", Object.keys(NUG_METRIC_LABEL).map(m => ({ value: m, label: NUG_METRIC_LABEL[m] }))));
+  out.append(h("div", { class: "what", html: "The retrieval stage judged by the <b>gold nuggets</b> instead of the legal provisions: the share of each question's gold nuggets that the retrieved context states, " +
+    "as labelled by the nugget judge on the context the generator receives (the ranking after dedup, cut at the token budget; <code>nuggets.py ctxsupport</code>, prompt <code>assign_ctx_v1</code>, Gemini 3.8 Flash), averaged over the questions. " +
+    "No generator is involved. Program (PGD) instructions and other periods' values count as not supported, so the ceiling is the oracle (the gold texts themselves), not 1. " +
+    "<b>Only S1 and S2 at 4k (both embeddings) and the oracle at 4k were judged on every question</b>; the other contexts only on the pilot sample of 30 questions (shown in grey italics, left out of the chart; their comparisons use those 30 questions)." }));
+  const vals = NR.values[S.emb]?.[S.slice]?.[S.metric] || {}, ns = NR.n[S.emb] || {};
+  const cuts = [...new Set(Object.values(vals).flatMap(o => Object.keys(o)))].sort((a, b) => +a - +b);
+  const strats = [...STRATS.filter(s => vals[s]), ...(vals.oracle ? ["oracle"] : [])];
+  const full = (st, c) => (ns[st]?.[c] ?? 0) >= NUG_FULL;
+  const fullCuts = cuts.filter(c => strats.some(st => st !== "oracle" && full(st, c)));
+  if (fullCuts.length > 1) {
+    const series = strats.map(st => ({ name: st === "oracle" ? "oracle" : st, cssVar: SVAR[st] || "--muted", values: fullCuts.map(c => full(st, c) ? vals[st][c] ?? null : null) }));
+    out.append(h("div", { class: "xblock" }, legend(series), lineChart(fullCuts.map(cutLabel), series, { xTitle: "token budget" })));
+  }
+  const t = h("table", { class: "t" });
+  t.append(h("tr", {}, h("th", { text: "Context" }), ...cuts.map(c => h("th", { class: "n", text: cutLabel(c) }))));
+  for (const st of strats) t.append(h("tr", st === "oracle" ? { style: "border-top: 2px solid var(--axis)" } : {}, h("td", { text: st === "oracle" ? "oracle (gold texts)" : st }), ...cuts.map(c => {
+    const v = vals[st]?.[c], n = ns[st]?.[c];
+    if (v == null) return h("td", { class: "n muted", text: "—" });
+    return full(st, c) ? heatTd(v, 3, `${n} questions`) : h("td", { class: "n muted", style: "font-style:italic", text: fmt(v, 3), title: `pilot sample only: ${n} questions; not comparable with the full columns` });
+  })));
+  out.append(h("div", { class: "xblock" }, h("h4", { text: `${NUG_METRIC_LABEL[S.metric]} · ${EMB_SHORT[S.emb]} · ${S.slice === "all" ? "all questions judged" : "questions with a gold text"}` }), h("div", { class: "tablewrap free" }, t),
+    h("p", { class: "small muted", text: "Hover a cell for the number of questions. Grey italics: judged on part of the questions only (the pilot sample of 30; 57 for the oracle at 16k)." })));
+  // paired comparisons (all questions judged by both contexts)
+  const C = NR.comps, ci = Object.fromEntries(C.cols.map((c, i) => [c, i]));
+  const rows = C.rows.filter(r => r[ci.metric] === S.metric && (r[ci.embedding] === S.emb || r[ci.embedding] === "cross"));
+  const mk = r => ({ label: [r[ci.embedding] === "cross" ? `${r[ci.a]}: jua → Gemini` : `${r[ci.a]} → ${r[ci.b]}`, r[ci.a].includes(" ") ? "budget step" : cutLabel(r[ci.budget]), r[ci.n] < NUG_FULL ? "pilot (30)" : "full"],
+    n: r[ci.n], mean_a: r[ci.mean_a], mean_b: r[ci.mean_b], diff: r[ci.diff], lo: r[ci.lo], hi: r[ci.hi], p: r[ci.p] });
+  const fullRows = rows.filter(r => r[ci.n] >= NUG_FULL).map(mk), pilotRows = rows.filter(r => r[ci.n] < NUG_FULL).map(mk);
+  out.append(h("div", { class: "xblock" }, h("h4", { text: "Paired comparisons (b − a, same questions)" }),
+    fullRows.length ? forestTable(fullRows, { labels: ["Comparison", "Budget", "Sample"] }) : h("p", { class: "small muted", text: "No comparison on the full question set for this embedding." }),
+    pilotRows.length ? sec("x:nug:pilot", `Pilot-sample comparisons (${pilotRows.length}; 30 questions, low power)`, b => b.append(forestTable(pilotRows, { labels: ["Comparison", "Budget", "Sample"] })), { level: 2 }) : null,
+    h("p", { class: "small muted", text: "95% CI: paired bootstrap over questions; p: paired permutation test (scoring.compare, 10,000 resamples). Gemini has contexts only for S1 and S2 at 4k." })));
+}
+function drawXRetrievalControls(ctr) {
+  ctr.append(ctl("Gold", chips(h("div", { class: "opts" }), [{ value: "provisions", label: "legal provisions" }, { value: "nuggets", label: "gold nuggets" }], xrState, "gold", { onchange: () => XR_REDRAW && XR_REDRAW() })));
+}
+let XR_REDRAW = null;
 function pageXRetrieval(m) {
   m.append(xTabs("#/x/data/retrieval"),
     h("h2", { text: "Retrieval data" }),
-    h("p", { class: "small", text: `Every metric of the legal-provision test (evaluation ${XD.eval_id}, gold = all resolved references), for both embeddings, all strategies and the question slices. Budget view: what fits in the token budget; unit view: the first k distinct units.` }));
+    h("p", { class: "small", text: `Every metric of the legal-provision test (evaluation ${XD.eval_id}, gold = all resolved references), for both embeddings, all strategies and the question slices. Budget view: what fits in the token budget; unit view: the first k distinct units. Switch Gold to "gold nuggets" for the same contexts judged by the share of the gold nuggets they state.` }));
   const ctr = h("div", { class: "controls" }), out = h("div");
   m.append(ctr, out);
   const S = xrState;
   const draw = () => {
     ctr.innerHTML = ""; out.innerHTML = "";
+    drawXRetrievalControls(ctr);
+    if (S.gold === "nuggets") { drawXNuggets(ctr, out); return; }
     const node = RET()[S.emb]?.[S.level]?.[S.view] || {};
     if (!node[S.slice]) S.slice = "all";
     const metrics = Object.keys(node[S.slice] || {});
@@ -1727,6 +1856,7 @@ function pageXRetrieval(m) {
         pairRows.length ? forestTable(pairRows, { labels: ["Comparison"] }) : h("p", { class: "small muted", text: "No paired comparison stored for this metric and view." })));
     } else out.append(h("p", { class: "small muted", text: "Paired comparisons are stored for all questions only." }));
   };
+  XR_REDRAW = draw;
   draw();
   return null;
 }

@@ -11,7 +11,8 @@ Reads:
 - runs/retrieval/<embedding>/irpf/eval/v3_either_containment_merge_skip/{metrics,comparisons}.csv, and
   per_question.csv.gz for the Gemini − jua comparisons (computed as in build_dashboard_data.py). per_question.csv.gz
   is gitignored: regenerate it with `rag.py evaluate --token-metrics` or take it from the HF evaluation repo;
-- nuggets/scoring/tables/gold-v0-auto/gemini-3.8-flash/all/{runs,comparisons}.csv, per_question.csv.gz;
+- nuggets/scoring/tables/gold-v0-auto/gemini-3.8-flash/all/{runs,comparisons}.csv, per_question.csv.gz, and
+  ctxsupport_per_question.csv.gz (the retrieval stage judged by the gold nuggets: Retrieval data, "gold nuggets");
 - the analysis tables named by the catalog's `table` blocks, and the slices / cross-set / judge comparisons;
 - segmented/chunks_all.csv.gz (chunks per strategy), nuggets/gold/v0-auto/nuggets.jsonl, dataset/questions.jsonl.
 
@@ -101,6 +102,61 @@ def retrieval_data() -> tuple[dict, list]:
         comps.append(["cross", s, s, r.level, r.view, r.cutoff, r.metric, clean(r.mean_a), clean(r.mean_b),
                       clean(r.diff), clean(r.ci_low), clean(r.ci_high), clean(r.p_permutation), int(r.n_questions)])
     return vals, comps
+
+
+NUG_METRICS = ["V_strict", "V", "A_strict", "A", "W", "any_contradicts"]
+NUG_PAIRS = [("S1", "S2"), ("S2", "S3"), ("S2", "S2c"), ("S3", "S4"), ("S1", "S2c")]
+
+
+def nugget_retrieval() -> dict:
+    """The retrieval stage judged by the gold nuggets: context support (``nuggets.py ctxsupport``) per strategy and
+    budget, both embeddings, plus paired comparisons over the questions both contexts were judged on.
+
+    values[emb][slice][metric][strategy][budget] = mean; n[emb][strategy][budget] = questions judged (all slice).
+    Strategy ``oracle`` is the gold-text context (jua only). Slice ``oracle`` = the questions with an oracle
+    context (a gold text in the corpus, 596). Contexts judged on part of the questions (the pilot sample) keep
+    their n so the page can mark them."""
+    sys.path.insert(0, str(ROOT / "scripts" / "nuggets"))
+    from nuggetizer import scoring  # noqa: E402  (paired bootstrap / permutation / chapter clusters)
+    pq = pd.read_csv(TABLES / "ctxsupport_per_question.csv.gz", dtype={"question_number": str})
+    pq = pq[pq.source == "judge"].copy()   # empty contexts (oracle without gold text) are not retrieval results
+    parsed = pq.context_id.str.extract(r"^(S1|S2c|S2|S3|S4|oracle)_budget(\d+)(?:@(.+))?$")
+    pq["strategy"], pq["budget"], pq["emb"] = parsed[0], parsed[1], parsed[2].fillna("jua-4b-mixed")
+    pq = pq[pq.strategy.notna()]
+    oracle_q = set(pq[(pq.strategy == "oracle") & (pq.budget == "4000")].question_number)
+    vals: dict = {}
+    ns: dict = {}
+    for (emb, s, b), g in pq.groupby(["emb", "strategy", "budget"]):
+        ns.setdefault(emb, {}).setdefault(s, {})[b] = int(len(g))
+        for sl, gs in (("all", g), ("oracle", g[g.question_number.isin(oracle_q)])):
+            for m in NUG_METRICS:
+                vals.setdefault(emb, {}).setdefault(sl, {}).setdefault(m, {}).setdefault(s, {})[b] = clean(gs[m].mean())
+    pq["grp"] = "ctx"
+    comps = []
+    def add(emb, a, b, ca, cb):
+        if not {ca, cb} <= set(pq.context_id):
+            return
+        for r in scoring.compare(pq, ca, cb, ["grp"]).itertuples(index=False):
+            comps.append([emb, a, b, ca.split("_budget")[1].split("@")[0], r.metric, clean(r.mean_a), clean(r.mean_b),
+                          clean(r.diff), clean(r.ci_lo), clean(r.ci_hi), clean(r.p_perm), int(r.n)])
+    for emb in sorted(ns):
+        sfx = "" if emb == "jua-4b-mixed" else "@" + emb
+        for bud in sorted({b for s in ns[emb].values() for b in s}, key=int):
+            for a, b in NUG_PAIRS:
+                add(emb, a, b, f"{a}_budget{bud}{sfx}", f"{b}_budget{bud}{sfx}")
+            if emb == "jua-4b-mixed":
+                for s in ("S1", "S2"):
+                    add(emb, s, "oracle", f"{s}_budget{bud}", f"oracle_budget{bud}")
+        for s in ("S1", "S2"):          # budget steps
+            for lo, hi in (("2000", "4000"), ("4000", "8000")):
+                add(emb, f"{s} {int(lo) // 1000}k", f"{s} {int(hi) // 1000}k", f"{s}_budget{lo}{sfx}", f"{s}_budget{hi}{sfx}")
+    for s in sorted({s for s in ns.get("gemini-emb-2", {})}):
+        for bud in sorted(ns["gemini-emb-2"][s], key=int):
+            add("cross", s, s, f"{s}_budget{bud}", f"{s}_budget{bud}@gemini-emb-2")
+    print(f"  nugget support: {sum(len(b) for e in ns.values() for b in e.values())} contexts, {len(comps)} comparisons")
+    return {"values": vals, "n": ns, "n_oracle_questions": len(oracle_q),
+            "comps": {"cols": ["embedding", "a", "b", "budget", "metric", "mean_a", "mean_b", "diff", "lo", "hi", "p", "n"],
+                      "rows": comps}}
 
 
 def answer_data() -> dict:
@@ -312,6 +368,7 @@ def main() -> None:
         "answers": ans,
         "strategies": strategies_data(),
         "ctxsupport": records(pd.read_csv(TABLES / "ctxsupport_runs.csv")),
+        "nugret": nugget_retrieval(),
         "nugget_set": nugget_set(),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

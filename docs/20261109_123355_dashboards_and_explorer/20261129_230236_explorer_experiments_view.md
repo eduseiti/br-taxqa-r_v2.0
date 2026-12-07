@@ -212,3 +212,11 @@ longer says the variants "match S2 at best". It says:
     scroll sideways.
   - The heat shading of the strategy table was uniform, since the values are close. It was removed; bold marks
     the best value.
+
+## Update 2026-12-07: retrieval judged by the gold nuggets
+
+The question view now shows, under each gold nugget, an **ANSWERS** strip (the existing one: final answers) and a new
+**RETRIEVAL** strip (retrieved contexts). Its Retrieval section has nugget columns and a nugget × run grid. The
+Retrieval data page has a **Gold** switch, "legal provisions" / "gold nuggets". Data: `nugret` in `experiments.js`
+(`build_experiments_data.py`, `nugget_retrieval()`). Details and first results:
+`docs/20261207_123916_changes_before_publication/20261207_145352_retrieval_evaluation_by_gold_nugget_support_plan.md` §7.
