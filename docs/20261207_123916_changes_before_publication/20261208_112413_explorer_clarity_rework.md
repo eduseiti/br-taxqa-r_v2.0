@@ -4,8 +4,8 @@
 **Built from:** git `8d97a08` plus the uncommitted changes listed in §5.
 **Page:** `docs/explorer/index.html`. Data: `docs/explorer/data/experiments.js`, rebuilt by
 `scripts/report/build_experiments_data.py` (≈ 2 min, no API calls).
-**Not yet published:** the HF Space (`eduseiti/BR-TaxQA-R-explorer`, last pushed as `0573839`) still serves the
-previous page. See §6.
+**Published 2026-12-08:** HF Space `eduseiti/BR-TaxQA-R-explorer` `7145e34` and repo B `919f964`, built from git
+`7112cca` (§7).
 
 ## 1. Why
 
@@ -119,8 +119,22 @@ environment, even of a blank page. Results:
 - **Review:** the screenshots were looked at. Fixed after that review: capitalised terms inside sentences ("the
   generator's Context") and a syntax error caused by quote nesting.
 
-**Left to do:**
-- push the Space with `scripts/release/push_space.py`, `--dry-run` first;
-- if repo B should match, rebuild `raw/dashboard_explorer.tar.gz` with `build_release.py --repos b --keep-raw`.
+## 7. Publication (2026-12-08)
 
-Neither was done: both publish, and they wait for the user's go-ahead.
+Built from git `7112cca` (clean). Records: the last two entries of `release/hf_release.json`.
+
+| Repo | Visibility (unchanged) | Hub commit | Diff |
+|---|---|---|---|
+| `eduseiti/BR-TaxQA-R-RAG-eval` (B) | public, gated | `919f964` (parent `aa1ef42`) | 1 changed: `raw/dashboard_explorer.tar.gz` |
+| `eduseiti/BR-TaxQA-R-explorer` (Space) | public, not gated | `7145e34` (parent `0573839`) | 2 changed: `index.html`, `data/experiments.js` |
+
+```bash
+# the old explorer archive moved aside (../br-taxqa-r_hf_release/_old_raw_20261208b/), the others reused
+.venv/bin/python scripts/release/build_release.py --repos b --keep-raw
+.venv/bin/python scripts/release/push_release.py --tree ../br-taxqa-r_hf_release/BR-TaxQA-R-RAG-eval \
+  --repo-id eduseiti/BR-TaxQA-R-RAG-eval --dry-run          # then without --dry-run
+.venv/bin/python scripts/release/push_space.py --dry-run   # then without --dry-run
+```
+
+Repo A was not pushed: nothing in it changed. The live Space page was fetched after the push: it serves the new
+`index.html` (About and Glossary code present) and the new `experiments.js` (with `retrieval_n`).

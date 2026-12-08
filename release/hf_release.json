@@ -268,6 +268,42 @@
    "parent_hf_commit": "de137bdefde4cfdf0298b0d9c83a17c682472827",
    "note": "retrieval judged by the gold nuggets: question view with aligned ANSWERS / RETRIEVAL strips and nugget columns and grid in Retrieval; Retrieval data with a Gold switch (legal provisions / gold nuggets); new experiment r-nuggets and conclusion c-nuggets; trace data rebuilt with the new context-support labels. 687 changed, 0 new, 0 removed",
    "direct_url": "https://eduseiti-br-taxqa-r-explorer.static.hf.space/"
+  },
+  {
+   "stage": "public, gated (visibility unchanged)",
+   "repo_id": "eduseiti/BR-TaxQA-R-RAG-eval",
+   "url": "https://huggingface.co/datasets/eduseiti/BR-TaxQA-R-RAG-eval",
+   "hf_commit": "919f9648070d4e46b4a0432032fcf1318df106a1",
+   "tag": null,
+   "uploaded": "2026-12-08",
+   "built_at": "2026-12-08T11:58:34+00:00",
+   "built_from_git": {
+    "commit": "7112cca037f999b319e76c624e2746418ff3f930",
+    "dirty": false
+   },
+   "n_files": 1084,
+   "bytes": 3334335103,
+   "parent_hf_commit": "aa1ef428bbd7b706d86cb42c11755690bd45723b",
+   "note": "explorer clarity rework: raw/dashboard_explorer.tar.gz repacked (experiments.js with retrieval_n and the corrected full_recall blocks); other raw archives kept (--keep-raw). 0 new, 1 changed, 0 removed"
+  },
+  {
+   "stage": "public (visibility unchanged)",
+   "repo_id": "eduseiti/BR-TaxQA-R-explorer",
+   "repo_type": "space",
+   "url": "https://huggingface.co/spaces/eduseiti/BR-TaxQA-R-explorer",
+   "hf_commit": "7145e345973c8dce990556637dbddad450caaa83",
+   "tag": null,
+   "uploaded": "2026-12-08",
+   "built_at": "2026-12-08T12:00:54+00:00",
+   "built_from_git": {
+    "commit": "7112cca037f999b319e76c624e2746418ff3f930",
+    "dirty": false
+   },
+   "n_files": 1958,
+   "bytes": 520672208,
+   "parent_hf_commit": "0573839f724f3ce4f0f3d9bbd0cdfaa9febd0d09",
+   "note": "explorer clarity rework (docs/20261207_123916_changes_before_publication/20261208_112413_explorer_clarity_rework.md): About and Glossary pages, hover definitions, reworked Retrieval data page, chart captions and axis titles, explained comparison tables; full_recall labels and stale context-support coverage texts corrected. 0 new, 2 changed (index.html, data/experiments.js), 0 removed",
+   "direct_url": "https://eduseiti-br-taxqa-r-explorer.static.hf.space/"
   }
  ]
 }
