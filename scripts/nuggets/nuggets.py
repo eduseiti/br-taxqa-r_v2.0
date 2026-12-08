@@ -727,8 +727,9 @@ def judge_items(a, role: str, jobs: list[tuple[Path, list[dict]]], nugs: dict, q
     flat = [(d, it) for d, items in jobs for it in items if it["question_number"] in nugs]
     calls = [(d, it) for d, it in flat if it["source"] == "judge"]
     if a.dry_run:
-        new = sum(not m.is_cached(system, assign_user(qs[it["question_number"]], it["text"],
-                                                       nugs[it["question_number"]]), sch) for _, it in calls)
+        keys = [m.request_key(system, assign_user(qs[it["question_number"]], it["text"], nugs[it["question_number"]]), sch)[1]
+                for _, it in calls]
+        new = len({k for k in keys if not (m.cache_dir / f"{k}.json").exists()})   # identical requests are sent once
         led = [r for r in jl_ledger(out / "costs.csv") if r["tag"].startswith(role + ":")]
         per = (sum(float(r["usd_billed"] or r["usd_standard"]) for r in led) / len(led)) if led else EST_USD[role]
         print(f"{len(jobs)} outputs, {len(flat)} items, {len(calls)} need the judge, {new} not cached; "
@@ -747,7 +748,7 @@ def judge_items(a, role: str, jobs: list[tuple[Path, list[dict]]], nugs: dict, q
                                 validate=check_cover("nugget", len(qn)),
                                 tag=f"{role}:{d.relative_to(out)}:{q['question_number']}")
         except (LLMError, ValueError) as e:
-            if type(e).__name__ in ("BudgetExceeded", "CreditsExhausted"):
+            if type(e).__name__ in ("BudgetExceeded", "CreditsExhausted", "BatchDeferred"):   # --batch: queued, not failed
                 raise
             print(f"  FAILED {d.relative_to(out)} Q{q['question_number']}: {str(e)[:200]}", flush=True)
             return d, None, None
@@ -798,6 +799,51 @@ def cmd_score(a):
     judge_items(a, "score", jobs, nugs, qs, a.prompt)
 
 
+def reuse_ctx_labels(a, set_name: str, nugs: dict, qs: dict, jobs: list[tuple[Path, list[dict]]]):
+    """``--reuse`` (docs/20261207_123916_changes_before_publication/20261207_145352_retrieval_evaluation_by_gold_nugget_support_plan.md §8):
+    1. drop the questions already labelled in their output dir (those labels are kept as they are);
+    2. copy the labels of a byte-identical context already judged for the same question, nugget set, prompt and
+       judge (another context set: S3 = S2 when no grouping chunk is retrieved, oracle 16k = oracle 4k when the
+       gold texts fit in 4k). The judge would get exactly the same input; this is what the response cache does
+       within one route, done by hand because the cache key includes the route. Copied rows carry ``copied_from``.
+    Returns the jobs left for the judge and the copied rows per output dir (written unless --dry-run)."""
+    base = Path(a.out) / "ctxsupport" / set_name / a.judge
+    psha = sha(prompt(a.prompt))
+    index: dict[tuple[str, str], tuple[dict, str]] = {}
+    for lp in sorted(base.glob("**/labels.jsonl")):
+        mp = lp.parent / "manifest.json"
+        if not mp.exists():
+            continue
+        man = json.loads(mp.read_text())
+        if man.get("nugget_set") != set_name or man.get("assign_prompt_sha256") != psha:
+            continue
+        texts = {it["question_number"]: it["text"] for it in scoring.context_items(REPO / man["contexts"], set(qs))}
+        for row in jl_read(lp):
+            qn = row["question_number"]
+            if row.get("source") == "judge" and qn in texts and qn in nugs and len(row["labels"]) == len(nugs[qn]):
+                index.setdefault((qn, texts[qn]), (row, str(lp.parent.relative_to(base))))
+    left, copies, n_have = [], {}, 0
+    for d, items in jobs:
+        have = {r["question_number"] for r in (jl_read(d / "labels.jsonl") if (d / "labels.jsonl").exists() else [])
+                if r["question_number"] in nugs and len(r["labels"]) == len(nugs[r["question_number"]])}
+        keep = []
+        for it in items:
+            qn = it["question_number"]
+            if qn in have:
+                n_have += 1
+            elif it["source"] == "judge" and (qn, it["text"]) in index:
+                row, src = index[(qn, it["text"])]
+                copies.setdefault(d, []).append({"question_number": qn, "source": "judge", "labels": row["labels"],
+                                                 "copied_from": row.get("copied_from", src)})
+            else:
+                keep.append(it)
+        left.append((d, keep))
+    n_copy = sum(len(v) for v in copies.values())
+    print(f"--reuse: {n_have} items already labelled (kept), {n_copy} copied from identical judged contexts, "
+          f"{sum(len(i) for _, i in left)} left for the judge")
+    return left, copies
+
+
 def cmd_ctxsupport(a):
     """Judge the gold nuggets against each context (first-evaluation note §4.3; ``assign_ctx_v1``)."""
     set_name, nugs = scoring_set(a.set)
@@ -807,9 +853,22 @@ def cmd_ctxsupport(a):
         rel_ctx = cd.relative_to(REPO / "runs" / "contexts")
         d = Path(a.out) / "ctxsupport" / set_name / a.judge / rel_ctx
         jobs.append((d, scoring.context_items(cd, set(qs))))
-        if not a.dry_run:
+    copies = {}
+    if a.reuse:
+        jobs, copies = reuse_ctx_labels(a, set_name, nugs, qs, jobs)
+    if not a.dry_run:
+        for d, _ in jobs:
+            cd = REPO / "runs" / "contexts" / d.relative_to(Path(a.out) / "ctxsupport" / set_name / a.judge)
+            old = json.loads((d / "manifest.json").read_text()) if (d / "manifest.json").exists() else None
+            extra = {"previous_manifest": old} if old and old.get("route") != ROUTE else {}
+            if old and "previous_manifest" in old and not extra:
+                extra = {"previous_manifest": old["previous_manifest"]}
             write_manifest(d, kind="ctxsupport", contexts=str(cd.relative_to(REPO)), nugget_set=set_name,
-                           judge=a.judge, registry=model_cfg(a.judge), sample=a.sample, assign_prompt=a.prompt)
+                           judge=a.judge, registry=model_cfg(a.judge), sample=a.sample, assign_prompt=a.prompt, **extra)
+        for d, rows in copies.items():
+            have = {x["question_number"]: x for x in (jl_read(d / "labels.jsonl") if (d / "labels.jsonl").exists() else [])}
+            have.update({r["question_number"]: r for r in rows})
+            jl_write(d / "labels.jsonl", [have[k] for k in sorted(have)])
     judge_items(a, "ctxsupport", jobs, nugs, qs, a.prompt)
 
 
@@ -1235,6 +1294,9 @@ def main():
     ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--budget", type=float, default=None,
                     help="stop before any call once the --out ledger (costs.csv) reaches this many USD")
+    ap.add_argument("--batch-max-tokens", type=int, default=None,
+                    help="split each model's batch into jobs of at most this many (estimated) input tokens; jobs over "
+                         "the provider's active-token limit are left for a rerun (Gemini 3.8 Flash Tier 1: 3M)")
     ap.add_argument("--batch", action="store_true",
                     help="queue every uncached OpenAI/Gemini request in Batch API jobs instead of calling it; "
                          "then `batch wait` and rerun the same command without --batch (direct route only)")
@@ -1328,6 +1390,9 @@ def main():
     p.add_argument("--judge", default="gemini-3.8-flash")
     p.add_argument("--prompt", default="assign_ctx_v1")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--reuse", action="store_true",
+                   help="keep the questions already labelled and copy the labels of byte-identical judged contexts "
+                        "(the response cache cannot, across routes); only the rest goes to the judge")
     p.set_defaults(fn=cmd_ctxsupport)
     p = sp.add_parser("scoretable", help="phase 5: per-question scores, run means, paired comparisons (no LLM)")
     p.add_argument("--set", default="gold")
@@ -1372,12 +1437,15 @@ def main():
     if a.batch and ROUTE != "direct":
         sys.exit("--batch is for the direct route; through OpenRouter, GPT and Gemini use the flex endpoints")
     if a.batch:
-        BATCH = llm_batch.BatchRecorder(Path(a.out))
+        BATCH = llm_batch.BatchRecorder(Path(a.out), max_tokens=a.batch_max_tokens)
     try:
         a.fn(a)
     except BatchPending:
         jobs = BATCH.submit(a.budget, Path(a.out) / "costs.csv", note=" ".join(sys.argv[1:]))
         for j in jobs:
+            if j["job"] is None:
+                print(f"left for later ({j['model']}): {j['n_requests']} requests: {j['record']}")
+                continue
             print(f"submitted {j['job']} ({j['model']}): {j['n_requests']} requests, "
                   f"≈ ${j['estimated_usd_billed']:.2f} billed")
         print("outputs not written yet: `batch wait`, then rerun this command without --batch")

@@ -190,8 +190,9 @@ that is what §4 buys.
 
 The user decided to change the explorer first, with the labels already on disk. Whether to spend the budget of §4
 is still open. Once those contexts are judged, `scoretable` + `build_experiments_data.py` fill the new places
-without code changes. The question view reads the trace data, which already holds every `ctxsupport` label, so it
-needs no rebuild.
+without code changes. The question view reads the labels from the trace data, so it also needs `build_trace_data.py`
+(≈ 7 min) and `build_explorer_data.py`. (A first version of this note said it needed no rebuild; that held only for
+labels already on disk.)
 
 **Question view (`#/q/<n>`):**
 - **Gold nuggets**: under each nugget there are now two labelled strips.
@@ -255,3 +256,105 @@ was checked differently:
   mode. Strips, labels, "n.j." cells, the grid, the oracle row, the table and the comparisons came out as expected.
 
 Open the page in a browser before publishing it to the Space.
+
+## 8. Execution (2026-12-07): the 8 context sets on all questions, via the Gemini direct route and Batch
+
+The user chose to spend the Google direct API credit (R$ 257.50) instead of the OpenRouter key.
+
+**Code changes:**
+- **`nuggets.py ctxsupport --reuse`** (`reuse_ctx_labels`):
+  - it keeps the questions already labelled in each output dir;
+  - it copies the labels of a byte-identical context already judged for the same question, nugget set,
+    prompt (`assign_ctx_v1`, same SHA-256) and judge.
+
+  The response cache cannot do this across routes, because its key includes the route (provider, model id,
+  parameters, routing). Copied rows carry `copied_from`. A folder whose route changed keeps its old manifest
+  under `previous_manifest`.
+- `judge_items` now re-raises `BatchDeferred`. Before, a request queued for a batch counted as a failed item.
+  It was never used with `--batch` before: phase 5 ran on OpenRouter.
+- **`--batch-max-tokens`** (`llm_client/batch.py`) splits a model's batch into jobs under an estimated input-token
+  cap, at 1 token per 3 characters of the request body. A Gemini HTTP 429 after a first job is accepted now leaves
+  the rest "for a rerun" instead of aborting, as OpenRouter already did.
+- The driver loop (submit → `batch wait` → resubmit) was a scratch script:
+
+  ```bash
+  N=scripts/nuggets/nuggets.py; C=runs/contexts/jua-4b-mixed/irpf
+  .venv/bin/python $N --route direct --batch --batch-max-tokens 1000000 --out nuggets/scoring --sample all --budget 104 \
+    ctxsupport --reuse --contexts $C/S1_budget2000 $C/S2_budget2000 $C/S1_budget8000 $C/S2_budget8000 \
+    $C/S2c_budget4000 $C/S3_budget4000 $C/S4_budget4000 $C/oracle_budget16000
+  .venv/bin/python $N --route direct --out nuggets/scoring batch wait     # repeat both until "all cached"
+  ```
+
+**Gemini Tier 1 limit.** Gemini 3.8 Flash allows **3M active batch tokens**, and a job over the limit gets
+HTTP 429.
+- The first jobs of ≈ 2.5M estimated tokens went through one at a time.
+- After 8 jobs, Google refused even 2.5M jobs for 15 minutes, although every job was `SUCCEEDED`. Its
+  `batchStats` still listed all their requests as pending.
+- Jobs of ≈ 1M tokens kept going.
+- In all: 16 jobs from 17:44 to 20:17, 0 failed requests.
+
+**Counts and cost:**
+- 4,568 items needed labels: 267 already labelled, 766 copied, and **4,250 judged** (all `finish = STOP`).
+- Cost: **$21.29** (list $42.59 at the batch discount; estimate §4: ≈ $21.5).
+- Ledger `nuggets/scoring/costs.csv`: $78.23 → $99.52. Rows tagged `batch:ctxsupport:…`, route `direct`. This was
+  billed to the Google key, not to OpenRouter.
+- Copied labels: S3 290, S2c 99, S4 75, oracle 16k 302.
+
+**Labels on disk:** every context set has 715 questions (oracle: 596). The judge model and prompt are the same as for
+the other labels. The route differs: earlier labels came through OpenRouter flex, these through Google direct Batch.
+No agreement check between the two routes was run (offered; ≈ $0.25).
+
+### 8.1 Results (`ctxsupport_runs.csv`; paired comparisons in the explorer's Retrieval data, Gold = gold nuggets)
+
+Vital-nugget recall of the context (V_strict), jua, all questions (oracle: 596):
+
+| Context | 2k | 4k | 8k | 16k |
+|---|---:|---:|---:|---:|
+| S1 | 0.333 | 0.396 | 0.462 | |
+| S2 | 0.347 | 0.411 | 0.461 | |
+| S2c | | 0.424 | | |
+| S3 | | 0.410 | | |
+| S4 | | 0.427 | | |
+| oracle (gold texts) | | 0.483 | | 0.518 |
+| S1 / S2, Gemini | | 0.439 / 0.458 | | |
+
+Paired differences (V_strict, 714 questions; 95 % bootstrap CI, permutation p):
+
+| Comparison | b − a | 95 % CI | p |
+|---|---:|---|---:|
+| S1 → S2, 2k | +0.014 | −0.002 … +0.029 | 0.09 |
+| S1 → S2, 4k | +0.015 | +0.003 … +0.027 | 0.018 |
+| S1 → S2, 8k | −0.001 | −0.013 … +0.012 | 0.87 |
+| S2 → S2c, 4k (caput sentence) | +0.013 | +0.002 … +0.024 | 0.029 |
+| S3 → S4, 4k (caput sentence) | +0.016 | +0.005 … +0.028 | 0.003 |
+| S2 → S3, 4k (grouping chunks) | −0.001 | −0.011 … +0.009 | 0.85 |
+| S1 → S2c, 4k | +0.028 | +0.014 … +0.041 | < 0.001 |
+| 2k → 4k (S1 / S2) | +0.063 / +0.064 | | < 0.001 |
+| 4k → 8k (S1 / S2) | +0.065 / +0.049 | | < 0.001 |
+| jua → Gemini, 4k (S1 / S2) | +0.043 / +0.047 | | < 0.001 |
+
+**Findings:**
+- **The budget is the largest lever.** Each doubling adds about +0.05–0.065 V_strict. That is four times the S1 → S2
+  difference and larger than the embedding change (+0.045).
+- **S2 > S1 in nugget content holds only at small budgets.** The gap is +0.014–0.015 at 2k and 4k, and it is gone at
+  8k (−0.001). The provision test goes the other way: there, S2's article-recall gain grows with the budget. Once
+  8k tokens are available, the extra gold provisions that S2 retrieves add no new nugget content.
+- **The caput sentence helps nugget content.** S2c > S2 (+0.013) and S4 > S3 (+0.016), both significant. In the
+  provision test the caput costs retrieval (S2c < S2, S4 < S3, by about 0.02). The repeated caput lowers the share of
+  gold provisions but gives the judge (and the generator) the rule the paragraph qualifies. This matches the
+  answers, where the variants are ≈ S2.
+- **Grouping chunks (S3) add nothing** (−0.001 vs S2).
+- **Retrieval nearly reaches the gold texts at the same budget.** On the 596 questions with a gold text:
+  - at 4k, S2c 0.478 and S4 0.483, the same as the oracle at 4k (0.483);
+  - at 8k, S1 0.517 and S2 0.511, the same as the oracle at 16k (0.518).
+
+  So, by nugget content, the ceiling comes from the corpus and the P&R answers (phase 5 note §10: 15.6 % of the vital
+  content is in no legal text), not from the retriever. The provision metrics (article recall 0.50 vs 0.80 for the
+  oracle) understate how much of the needed content retrieval already brings.
+- **Contradictions** stay rare in every context: 2–4 % of the contexts contradict at least one nugget.
+
+**Caveats:**
+- The pilot answers were run only on 30 questions, so the 2k / 8k contexts can be compared with each other but not
+  linked to answers.
+- The labels come from one judge, as in phase 5.
+- The two routes were not cross-checked.

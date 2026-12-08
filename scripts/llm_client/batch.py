@@ -46,11 +46,12 @@ class BatchRecorder:
     batch whose worst-case cost, every request at ``max_tokens``, exceeds the account balance). Keys already in a
     job that is not collected yet are not queued again (a rerun while jobs are open)."""
 
-    def __init__(self, out: Path, max_requests: int | None = None):
+    def __init__(self, out: Path, max_requests: int | None = None, max_tokens: int | None = None):
         self.dir = Path(out) / "batches"
         self.pending: dict[str, dict] = {}         # model name -> {"llm", "items": {key: (req, body, tag)}}
         self._lock = threading.Lock()
         self.max_requests = max_requests
+        self.max_tokens = max_tokens     # per job, estimated (Gemini Tier 1: 3M active batch tokens per model)
         self.in_open_jobs: set[str] = set()
         for path in self.dir.glob("*.json") if self.dir.exists() else []:
             rec = json.loads(path.read_text())
@@ -86,7 +87,19 @@ class BatchRecorder:
             keys = list(g["items"])
             n = self.max_requests or len(keys) or 1
             for i in range(0, len(keys), n):
-                groups.append((m, {"llm": g["llm"], "items": {k: g["items"][k] for k in keys[i:i + n]}}))
+                part_keys = keys[i:i + n]
+                if not self.max_tokens:
+                    groups.append((m, {"llm": g["llm"], "items": {k: g["items"][k] for k in part_keys}}))
+                    continue
+                cur, tok = [], 0
+                for k in part_keys:      # conservative token estimate: 1 token per 3 characters of the request body
+                    t = len(json.dumps(g["items"][k][1], ensure_ascii=False)) // 3
+                    if cur and tok + t > self.max_tokens:
+                        groups.append((m, {"llm": g["llm"], "items": {x: g["items"][x] for x in cur}}))
+                        cur, tok = [], 0
+                    cur.append(k); tok += t
+                if cur:
+                    groups.append((m, {"llm": g["llm"], "items": {x: g["items"][x] for x in cur}}))
         for part, (m, g) in enumerate(groups):
             llm = g["llm"]
             est[m] = _estimate(llm, g["items"], ledger)
@@ -112,7 +125,16 @@ class BatchRecorder:
                                  "record": f"NOT SUBMITTED ({str(e)[:200]}); rerun after the open jobs finish"})
                     break
             else:
-                job_id = _submit_gemini(llm, local, m)
+                try:
+                    job_id = _submit_gemini(llm, local, m)
+                except LLMError as e:   # e.g. 429, active batch tokens over the tier limit: submit the rest later
+                    local.unlink(missing_ok=True)
+                    if not jobs or "429" not in str(e):
+                        raise
+                    left = sum(len(x["items"]) for _, x in groups[part:])
+                    jobs.append({"job": None, "model": m, "n_requests": left, "estimated_usd_billed": 0.0,
+                                 "record": f"NOT SUBMITTED ({str(e)[:120]}); rerun after the open jobs finish"})
+                    break
             reqs = self.dir / f"{_safe(job_id)}.requests.jsonl"     # the cache records need the request
             with open(reqs, "w") as f:
                 for k, (req, _, t) in g["items"].items():

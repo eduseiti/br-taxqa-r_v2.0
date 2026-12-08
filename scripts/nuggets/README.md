@@ -158,6 +158,12 @@ $P $N --out nuggets/scoring --sample stratified_70 --budget <cap> ctxaudit known
   cross-check (`linker_crosscheck.json`; needs `linkertool` on the PATH, else `--no-linker`). Tests:
   `scripts/nuggets/tests/test_intext_citations.py`. Results: `docs/20261122_134404_methodology_additions_a1_a3/20261122_194659_a2_in_text_legal_citations_results.md`.
 - Measured cost (Flash flex): $0.0023 per answer, $0.0044–0.0047 per 4k context; Gemini 3.1 Pro $0.0091 per answer.
+- `ctxsupport --reuse` keeps the questions already labelled in each output dir and copies the labels of byte-identical
+  contexts already judged (same question, nugget set, prompt and judge; rows get `copied_from`). Use it when changing
+  route: the response cache key includes the route, so a direct-route run cannot see OpenRouter replies.
+- Gemini Batch on the direct route (`--route direct --batch`): Tier 1 allows 3M active batch tokens for Gemini 3.8 Flash.
+  Add `--batch-max-tokens 1000000` and repeat `ctxsupport … --batch` + `batch wait` until the run writes its outputs
+  (2026-12-07: 16 jobs; `docs/20261207_123916_changes_before_publication/20261207_145352_retrieval_evaluation_by_gold_nugget_support_plan.md` §8).
 
 ## OpenRouter route (default)
 

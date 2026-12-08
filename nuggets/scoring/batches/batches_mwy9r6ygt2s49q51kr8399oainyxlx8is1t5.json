@@ -1,0 +1,25 @@
+{
+ "job": "batches/mwy9r6ygt2s49q51kr8399oainyxlx8is1t5",
+ "provider": "gemini",
+ "model": "gemini-3.8-flash",
+ "model_id": "gemini-3.8-flash",
+ "created": "2026-12-07T17:44:11",
+ "n_requests": 738,
+ "estimated_usd_billed": 3.3417,
+ "note": "--route direct --batch --batch-max-tokens 2500000 --out nuggets/scoring --sample all --workers 24 --budget 104 ctxsupport --reuse --contexts runs/contexts/jua-4b-mixed/irpf/S1_budget2000 runs/contexts/jua-4b-mixed/irpf/S2_budget2000 runs/contexts/jua-4b-mixed/irpf/S1_budget8000 runs/contexts/jua-4b-mixed/irpf/S2_budget8000 runs/contexts/jua-4b-mixed/irpf/S2c_budget4000 runs/contexts/jua-4b-mixed/irpf/S3_budget4000 runs/contexts/jua-4b-mixed/irpf/S4_budget4000 runs/contexts/jua-4b-mixed/irpf/oracle_budget16000",
+ "state": "collected",
+ "input_file": "gemini-3.8-flash_20261207_174401_0.input.jsonl",
+ "requests_file": "batches_mwy9r6ygt2s49q51kr8399oainyxlx8is1t5.requests.jsonl",
+ "tags": [
+  "ctxsupport"
+ ],
+ "last_poll": {
+  "ts": "2026-12-07T17:58:22",
+  "state": "BATCH_STATE_SUCCEEDED"
+ },
+ "provider_state": "BATCH_STATE_SUCCEEDED",
+ "n_cached": 738,
+ "n_failed": 0,
+ "errors": {},
+ "collected": "2026-12-07T17:59:03"
+}
