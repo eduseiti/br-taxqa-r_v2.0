@@ -39,7 +39,10 @@ copy:
       20261122_134404_methodology_additions_a1_a3/20261122_134404_in_text_legal_citation_scoring_plan.md,
       20261122_134404_methodology_additions_a1_a3/20261122_192653_a1_token_weighted_provision_metric_results.md,
       20261122_134404_methodology_additions_a1_a3/20261122_194659_a2_in_text_legal_citations_results.md,
-      20261122_134404_methodology_additions_a1_a3/20261122_205115_a3_gpt_6_2_sol_results.md]}
+      20261122_134404_methodology_additions_a1_a3/20261122_205115_a3_gpt_6_2_sol_results.md,
+      20261207_123916_changes_before_publication/20261207_123916_answer_length_distribution_and_nugget_coverage.md,
+      "20261207_123916_changes_before_publication/20261207_123916_answer_length/*",
+      20261207_123916_changes_before_publication/20261207_145352_retrieval_evaluation_by_gold_nugget_support_plan.md]}
 pack:
   raw/runs_answers_cache.tar.gz: runs/answers/cache
   raw/nuggets_full_cache.tar.gz: nuggets/full/cache

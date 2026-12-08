@@ -42,7 +42,7 @@ COMP_COLS = ["llm", "a", "b", "metric", "n", "mean_a", "mean_b", "diff", "ci_lo"
              "cluster_ci_lo", "cluster_ci_hi"]
 BLOCK_TYPES = {"md", "retrieval_curve", "retrieval_pairs", "runs_grid", "answer_pairs", "table", "inline",
                "examples", "strategies", "nuggetset", "strategy_summary", "embedding_summary", "stackbar", "dotplot_4k",
-               "levels_table"}
+               "levels_table", "nugget_pairs"}
 LEVELS = ["document", "article", "provision"]
 VERDICTS = {"supported", "partly", "not_supported", "method"}
 
@@ -104,6 +104,7 @@ def retrieval_data() -> tuple[dict, list]:
     return vals, comps
 
 
+NUGRET: dict = {}
 NUG_METRICS = ["V_strict", "V", "A_strict", "A", "W", "any_contradicts"]
 NUG_PAIRS = [("S1", "S2"), ("S2", "S3"), ("S2", "S2c"), ("S3", "S4"), ("S1", "S2c")]
 
@@ -298,6 +299,11 @@ def resolve_block(b: dict, eid: str, ret: dict, ans: dict, run_keys: set) -> Non
         b["data"] = answer_pair_rows(b, eid)
     elif t == "levels_table":
         b["data"] = levels_table(b, eid)
+    elif t == "nugget_pairs":
+        have = {(r[0], r[1], r[2], r[3]) for r in NUGRET["comps"]["rows"] if r[4] == b.get("metric", "V_strict")}
+        for a_, b_, bud in b["rows"]:
+            if (b["embedding"], a_, b_, str(bud)) not in have:
+                raise SystemExit(f"{eid}: nugget_pairs row {[a_, b_, bud]} ({b['embedding']}) not in the nugget comparisons")
     elif t == "stackbar":
         if sum(x[1] for x in b["segments"]) != b["total"]:
             raise SystemExit(f"{eid}: stackbar segments do not add up to {b['total']}")
@@ -357,6 +363,9 @@ def main() -> None:
     ret, rcomps = retrieval_data()
     print("answer tables …")
     ans = answer_data()
+    global NUGRET
+    print("nugget support …")
+    NUGRET = nugget_retrieval()
     print("strategies, nugget set …")
     data = {
         "generated": pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"),
@@ -368,7 +377,7 @@ def main() -> None:
         "answers": ans,
         "strategies": strategies_data(),
         "ctxsupport": records(pd.read_csv(TABLES / "ctxsupport_runs.csv")),
-        "nugret": nugget_retrieval(),
+        "nugret": NUGRET,
         "nugget_set": nugget_set(),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

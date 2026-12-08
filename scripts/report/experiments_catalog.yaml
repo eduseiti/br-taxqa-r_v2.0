@@ -19,6 +19,7 @@
 #   table            {source: <csv>, columns: [[column, label, format]], filter: {column: value | [values]}}
 #   inline           {cols: [...], rows: [[...]]}
 #   examples         {llm, a, b}    the questions that gain or lose most, linked to the question pages
+#   nugget_pairs     {embedding: <emb>|cross, metric, rows: [[a, b, budget]]}  paired diffs of context nugget support
 # Every block takes an optional `title` and `note`.
 
 intro: |
@@ -51,15 +52,19 @@ summary:
           the generator.
         - **The richer variants add nothing measurable:** S3 (+ chapter and section chunks), S2c and S4 (+ the caput
           sentence) differ from S2 by at most 0.014 V_strict, none significant. Their small edges in the table
-          below (S3's article recall, S2c's and S4's mean V_strict) are within that noise. And the caput sentence
-          costs retrieval: S2c holds significantly *fewer* cited articles than S2, and S4 than S3 (−0.02 at 4k).
+          below (S3's article recall, S2c's and S4's mean V_strict) are within that noise. The caput sentence costs
+          provision recall (S2c holds significantly *fewer* cited articles than S2, and S4 than S3: −0.02 at 4k), but
+          its contexts state slightly *more* of the answers' vital facts (+0.013 / +0.016 context nugget support,
+          significant), a gain the answers do not show.
+        - **Judged by the gold nuggets** (the share of vital facts the context itself states), S2 > S1 is small
+          (+0.015 at 4k) and gone at 8k; the token budget matters far more (+0.05–0.065 per doubling).
       blocks:
         - type: strategy_summary
           title: The five strategies at 4k (jua)
           llms: [gpt-5.6-luna, sabia-4, sabiazinho-4]
           note: >-
-            Retrieval: 553 questions citing an article, 4k budget. V_strict: mean over Luna, Sabiá-4 and Sabiazinho-4,
-            the three generators run on every strategy. The S2 − S1 answer gain per generator follows below.
+            Retrieval: 553 questions citing an article, 4k budget. Context nugget support: the judge on the 4k context,
+            715 questions. V_strict: mean over Luna, Sabiá-4 and Sabiazinho-4, the three generators run on every strategy. The S2 − S1 answer gain per generator follows below.
         - type: answer_pairs
           title: S2 − S1 answers, V_strict, paired by question (jua, 4k)
           source: primary
@@ -70,7 +75,7 @@ summary:
             - {llm: gpt-5.6-luna, a: S1_budget4000, b: S2_budget4000}
             - {llm: sabia-4, a: S1_budget4000, b: S2_budget4000}
             - {llm: sabiazinho-4, a: S1_budget4000, b: S2_budget4000}
-      details: [r-s1s2, r-token, a-full, a-variants, a-robust, a-granularity]
+      details: [r-s1s2, r-token, r-nuggets, a-full, a-variants, a-robust, a-granularity]
     - id: h-embedding
       title: gemini-embedding-2 is better than jua-4b-mixed for retrieval
       text: |
@@ -188,8 +193,9 @@ conclusions:
       Indexing articles **and** their paragraphs, incisos and alíneas (S2) puts more of the cited provisions in a
       4k-token context than indexing whole articles (S1): article recall 0.40 → 0.50 with jua. It holds at
       every budget and with both embeddings. Weighted by tokens, the gain is real at the provision level (+0.06
-      token recall) but mostly fragments at the article level (+0.01).
-    evidence: [r-s1s2, r-granularity, r-token]
+      token recall) but mostly fragments at the article level (+0.01). In nugget content the gain is much smaller
+      (+0.015 at 4k) and gone at 8k ([r-nuggets](#/x/r-nuggets)).
+    evidence: [r-s1s2, r-granularity, r-token, r-nuggets]
   - id: c-s2-answers
     verdict: partly
     title: S2 also gives better answers, but by little, and not for every generator
@@ -213,8 +219,19 @@ conclusions:
     text: |
       At 4k, S3, S2c and S4 answers differ from S2 by at most 0.014 V_strict, none significant. S3 gives no
       document-level retrieval gain; its whole-article gain appears only at larger budgets (+0.06 at 16k), where
-      no answers were generated on the full set. Its context-precision lead was an artefact of the hit rule.
-    evidence: [r-s3, a-variants, r-token]
+      no answers were generated on the full set. Its context-precision lead was an artefact of the hit rule. In
+      nugget content, the caput sentence does put slightly more of the vital facts in the context (S2c − S2 +0.013,
+      S4 − S3 +0.016, significant), while S3 adds nothing (−0.001); the answers do not reflect it.
+    evidence: [r-s3, a-variants, r-token, r-nuggets]
+  - id: c-nuggets
+    verdict: supported
+    title: Judged by the gold nuggets, the token budget matters far more than the segmentation
+    text: |
+      The share of the vital facts the retrieved context itself states (judge on the context, no generator) rises
+      by +0.05–0.065 per budget doubling (2k → 4k → 8k), against +0.015 for S2 over S1 at 4k (gone at 8k) and +0.045
+      for the Gemini embedding. At each budget retrieval reaches the gold texts' own level, so the provision metrics
+      understate how much of the needed content retrieval brings.
+    evidence: [r-nuggets, a-ceiling]
   - id: c-embedding
     verdict: supported
     title: A better embedding ranks better and gives better answers, though 4k recall barely moves
@@ -229,8 +246,10 @@ conclusions:
     text: |
       Even the cited provisions (oracle 4k) fully support only ≈ 47% of the vital nuggets: about one vital fact in
       six is the Receita's own application, a program instruction or an administrative position, stated in no
-      legal text of the corpus. Generators then state only 48–65% of what their context supports.
-    evidence: [a-ceiling]
+      legal text of the corpus. Generators then state only 48–65% of what their context supports. Retrieval is not
+      the bottleneck for that content: at the same budget the retrieved contexts state about as many vital facts as
+      the gold texts (S4 4k 0.483 = oracle 4k; S1 8k 0.517 ≈ oracle 16k 0.518, on the 596 questions with a gold text).
+    evidence: [a-ceiling, r-nuggets]
   - id: c-generator
     verdict: supported
     title: The value of retrieval falls as the generator's own knowledge rises
@@ -266,8 +285,9 @@ open_items: |
     models).
   - A human calibration sample of the judge (the 72 Flash–Pro disagreements are the natural candidates), and a
     tax-law review of the 60 unsupported oracle nuggets (`review.csv`).
-  - Context support with the 16k oracle on all 596 questions; the other two nugget sets and the perturbation test
-    for the Gemini comparison.
+  - The other two nugget sets and the perturbation test for the Gemini comparison. (Context support on every context
+    set and the 16k oracle, all questions: done 2026-12-07, [r-nuggets](#/x/r-nuggets).)
+  - A cross-check of the two judge routes (OpenRouter flex vs Google direct Batch) on ≈ 50 questions (≈ $0.25).
 
 tracks:
   retrieval:
@@ -652,6 +672,67 @@ experiments:
       - 20260927_222210_retrieval_evaluation/20261122_130934_retrieval_scoring_granularity_and_answer_quality.md
       - 20261122_134404_methodology_additions_a1_a3/20261122_192653_a1_token_weighted_provision_metric_results.md
 
+  - id: r-nuggets
+    track: retrieval
+    kind: analysis
+    date: 2026-12-07
+    title: Retrieval judged by the gold nuggets
+    question: How much of the official answers' content does each retrieval context hold, by strategy and budget?
+    design: |
+      - The nugget judge (Gemini 3.8 Flash, prompt `assign_ctx_v1`) labels each gold nugget against the **context the
+        generator receives** (the ranking after dedup, cut at the token budget), with no generator involved. Score:
+        V_strict of the context, the share of the vital nuggets it fully states. Program instructions and other
+        periods' values count as not stated, so the ceiling is the oracle (the gold texts), not 1.
+      - Every context set on all 715 questions (oracle: 596): S1 / S2 at 2k, 4k, 8k; S2c, S3, S4 at 4k; both
+        embeddings at 4k; oracle 4k and 16k. The new sets were judged on 2026-12-07 through the Google direct Batch
+        API (4,250 calls, $21.29); 766 labels were copied from byte-identical contexts already judged.
+      - Per question in the [question view](#/q/503) (RETRIEVAL strip and Retrieval section); every metric and pair
+        in [Retrieval data](#/x/data/retrieval) with Gold = gold nuggets.
+    blocks:
+      - type: table
+        title: Context nugget support (jua; oracle on the 596 questions with a gold text)
+        source: nuggets/scoring/tables/gold-v0-auto/gemini-3.8-flash/all/ctxsupport_runs.csv
+        filter: {context_id: [S1_budget2000, S2_budget2000, S1_budget4000, S2_budget4000, S2c_budget4000, S3_budget4000,
+                              S4_budget4000, S1_budget8000, S2_budget8000, S1_budget4000@gemini-emb-2,
+                              S2_budget4000@gemini-emb-2, oracle_budget4000, oracle_budget16000]}
+        columns:
+          - [context_id, Context, ctx]
+          - [n, Questions, int]
+          - [V_strict, V_strict, "3"]
+          - [V, V, "3"]
+          - [A_strict, A_strict, "3"]
+          - [any_contradicts, Contradicts ≥ 1, "3"]
+      - type: nugget_pairs
+        title: Segmentation, paired by question (V_strict of the context, jua)
+        embedding: jua-4b-mixed
+        metric: V_strict
+        rows: [[S1, S2, 2000], [S1, S2, 4000], [S1, S2, 8000], [S2, S2c, 4000], [S3, S4, 4000], [S2, S3, 4000]]
+      - type: nugget_pairs
+        title: Budget, paired by question (jua)
+        embedding: jua-4b-mixed
+        metric: V_strict
+        rows: [["S1 2k", "S1 4k", 2000], ["S1 4k", "S1 8k", 4000], ["S2 2k", "S2 4k", 2000], ["S2 4k", "S2 8k", 4000]]
+      - type: nugget_pairs
+        title: Embedding, paired by question (4k)
+        embedding: cross
+        metric: V_strict
+        rows: [[S1, S1, 4000], [S2, S2, 4000]]
+    reading: |
+      - **The budget is the largest lever:** +0.063 / +0.064 from 2k to 4k and +0.065 / +0.049 from 4k to 8k (S1 / S2),
+        more than the embedding (+0.043 / +0.047) and four times S2 − S1.
+      - **S2 > S1 only at small budgets:** +0.014 at 2k (p 0.09), +0.015 at 4k (p 0.02), −0.001 at 8k. In the provision
+        test S2's article-recall gain grows with the budget: at 8k the extra provisions add no new facts.
+      - **The caput sentence adds facts, groupings do not:** S2c − S2 +0.013 (p 0.03), S4 − S3 +0.016 (p 0.003),
+        S3 − S2 −0.001. The caput costs provision recall (−0.02) but carries the rule a paragraph qualifies.
+      - **Retrieval reaches the gold texts' level** (596 questions with a gold text): S2c 0.478 and S4 0.483 at 4k
+        against the oracle 4k 0.483; S1 0.517 and S2 0.511 at 8k against the oracle 16k 0.518.
+    conclusion: |
+      By content, retrieval already brings about what the cited law can give at each budget; the budget, not the
+      segmentation, moves it. The answers' ceiling ([a-ceiling](#/x/a-ceiling)) is the corpus and the official
+      answers, not the retriever.
+    sources:
+      - 20261207_123916_changes_before_publication/20261207_145352_retrieval_evaluation_by_gold_nugget_support_plan.md
+
   # ------------------------------------------------------------------------------------------------------------
   # Answer quality
   # ------------------------------------------------------------------------------------------------------------
@@ -905,7 +986,7 @@ experiments:
       - type: table
         title: Context support (vital nuggets the context fully states)
         source: nuggets/scoring/tables/gold-v0-auto/gemini-3.8-flash/all/ctxsupport_runs.csv
-        filter: {n: [715, 596]}
+        filter: {context_id: [S1_budget4000, S2_budget4000, oracle_budget4000]}
         columns:
           - [context_id, Context, ctx]
           - [n, Questions, int]
@@ -967,7 +1048,7 @@ experiments:
       - type: table
         title: Context support, jua vs Gemini
         source: nuggets/scoring/tables/gold-v0-auto/gemini-3.8-flash/all/ctxsupport_runs.csv
-        filter: {n: [715]}
+        filter: {context_id: [S1_budget4000, S2_budget4000, S1_budget4000@gemini-emb-2, S2_budget4000@gemini-emb-2]}
         columns:
           - [context_id, Context, ctx]
           - [V_strict, V_strict, "3"]

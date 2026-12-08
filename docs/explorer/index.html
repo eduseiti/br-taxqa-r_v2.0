@@ -1483,8 +1483,20 @@ function examplesTables(llm, a, b, k = 8) {
     h("p", { class: "small", text: `${llmName(llm)}, V_strict per question, ${d.length} questions with both scores: ${up.length} better, ${down.length} worse, ${same} unchanged. Mean Δ ${fmtSigned(d.reduce((s, r) => s + r[4], 0) / (d.length || 1))}. A question link opens its full trace (nuggets, retrieval, both answers).` }),
     h("div", { class: "qex" }, tbl(up, `Largest gains with ${ctxLabel(b)}`), tbl(down, `Largest losses with ${ctxLabel(b)}`)));
 }
+/** Paired differences of context nugget support (XD.nugret.comps): rows [[a, b, budget]] of one embedding or "cross". */
+function blockNuggetPairs(b) {
+  const C = XD.nugret?.comps; if (!C) return h("p", { class: "warnbox", text: "No nugget data: rebuild experiments.js." });
+  const ci = Object.fromEntries(C.cols.map((c, i) => [c, i]));
+  const rows = b.rows.map(([a, bb, bud]) => {
+    const r = C.rows.find(x => x[ci.embedding] === b.embedding && x[ci.a] === a && x[ci.b] === bb && x[ci.budget] === String(bud) && x[ci.metric] === (b.metric || "V_strict"));
+    if (!r) return null;
+    return { label: [b.embedding === "cross" ? `${a}: jua → Gemini` : `${a} → ${bb}`, a.includes(" ") ? "budget step" : cutLabel(String(bud))],
+      n: r[ci.n], mean_a: r[ci.mean_a], mean_b: r[ci.mean_b], diff: r[ci.diff], lo: r[ci.lo], hi: r[ci.hi], p: r[ci.p] };
+  }).filter(Boolean);
+  return forestTable(rows, { labels: ["Comparison", "Budget"] });
+}
 function renderBlock(b) {
-  const body = { md: () => md(b.text), strategies: blockStrategies, nuggetset: blockNuggetset, retrieval_curve: () => blockRetrievalCurve(b), retrieval_pairs: () => blockRetrievalPairs(b),
+  const body = { md: () => md(b.text), strategies: blockStrategies, nuggetset: blockNuggetset, retrieval_curve: () => blockRetrievalCurve(b), retrieval_pairs: () => blockRetrievalPairs(b), nugget_pairs: () => blockNuggetPairs(b),
     answer_pairs: () => blockAnswerPairs(b), runs_grid: () => blockRunsGrid(b), table: () => blockTable(b), inline: () => blockInline(b), examples: () => examplesTables(b.llm, b.a, b.b),
     strategy_summary: () => blockStrategySummary(b), embedding_summary: blockEmbeddingSummary, stackbar: () => blockStackbar(b), dotplot_4k: () => blockDotplot(b), levels_table: () => blockLevelsTable(b) }[b.type];
   let el;
@@ -1501,6 +1513,8 @@ function blockStrategySummary(b) {
     ["Provision recall (full hit)", g("provision", "full_recall"), true, "share of the cited provisions held in full by a context chunk"],
     ["Provision token recall", g("provision", "token_recall"), true, "share of the cited provisions' tokens in the context"],
     ["Noise share", g("provision", "noise_share"), false, "share of the context tokens that are off-gold content (lower is better)"],
+    ["Context nugget support", s => { const r = XD.ctxsupport.rows.find(x => x[0] === `${s}_budget4000`); return r ? r[XD.ctxsupport.cols.indexOf("V_strict")] : null; }, true,
+      "share of the vital gold nuggets the 4k context itself fully states (judge on the context, no generator; 715 questions)"],
     ["Answer V_strict", s => { const v = b.llms.map(l => runRow(l, `${s}_budget4000`)?.V_strict).filter(x => x != null); return v.length === b.llms.length ? v.reduce((a, c) => a + c, 0) / v.length : null; }, true,
       "mean V_strict over " + b.llms.map(llmName).join(", ")],
   ];
