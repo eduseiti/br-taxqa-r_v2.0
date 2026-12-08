@@ -52,7 +52,7 @@ code { background: var(--code); padding: 1px 4px; border-radius: 4px; }
 header.top { position: sticky; top: 0; z-index: 20; background: var(--page); border-bottom: 1px solid var(--grid); }
 .top-inner { max-width: 1280px; margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
 .top-inner h1 { font-size: 16px; margin: 0; font-weight: 650; white-space: nowrap; }
-nav.main { display: flex; gap: 2px; }
+nav.main { display: flex; flex-wrap: wrap; gap: 2px; }
 nav.main a { text-decoration: none; color: var(--ink-2); padding: 4px 10px; border-radius: 6px; }
 nav.main a.on { background: var(--accent-wash); color: var(--ink); font-weight: 600; }
 .trail { flex: 1 1 300px; display: flex; gap: 4px; align-items: center; overflow-x: auto; font-size: 12px; color: var(--muted); white-space: nowrap; scrollbar-width: thin; }
@@ -212,7 +212,7 @@ details.sec.flash { animation: flash 1.4s ease; }
 .md p { margin: 6px 0; } .md ul { margin: 4px 0 6px; padding-left: 20px; } .md li { margin: 2px 0; max-width: 92ch; }
 .xq { font-size: 14.5px; border-left: 3px solid var(--ink); padding: 4px 12px; margin: 8px 0; max-width: 100ch; }
 .xconc { border-left: 3px solid var(--good); background: color-mix(in srgb, var(--good) 8%, transparent); padding: 6px 12px; border-radius: 0 8px 8px 0; margin: 10px 0; max-width: 110ch; }
-.xblock { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+.xblock { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 10px 14px; margin: 10px 0; overflow-x: auto; min-width: 0; }
 .xblock > h4 { margin: 0 0 6px; }
 .xblock .bnote { font-size: 12px; color: var(--muted); margin-top: 4px; }
 .panels { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -242,22 +242,74 @@ tr.sig td.dv { font-weight: 650; }
 .xnum { display: inline-flex; justify-content: center; align-items: center; min-width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; flex: none; }
 .xnav { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
 .xnav a { text-decoration: none; }
+/* explanations: glossary terms, hover popover, reading guides */
+.term { border-bottom: 1px dotted var(--ink-2); cursor: help; }
+.term:hover { color: var(--accent); border-bottom-color: var(--accent); }
+[data-g], [data-tip] { cursor: help; }
+th[data-g], th[data-tip], .ctl > .cl[data-g] { text-decoration: underline dotted var(--axis); text-underline-offset: 3px; }
+.info { display: inline-flex; justify-content: center; align-items: center; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--axis); color: var(--muted); font-size: 9.5px; font-weight: 700; font-style: normal; margin-left: 3px; vertical-align: 1px; cursor: help; }
+#pop { position: fixed; z-index: 60; max-width: min(400px, calc(100vw - 16px)); background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 8px; padding: 8px 11px; font-size: 12.5px; line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,.18); display: none; pointer-events: none; white-space: normal; }
+#pop .pt { font-weight: 650; margin-bottom: 3px; }
+#pop .pd { color: var(--ink-2); }
+#pop .pf { display: block; margin-top: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; background: var(--code); padding: 3px 6px; border-radius: 4px; }
+#pop .pb { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+.howto { border: 1px solid var(--ring); border-radius: 10px; background: var(--surface); margin: 8px 0 10px; }
+.howto > summary { cursor: pointer; padding: 7px 12px; font-weight: 650; font-size: 13.5px; list-style: none; }
+.howto > summary::-webkit-details-marker { display: none; }
+.howto > summary::before { content: "▸ "; color: var(--muted); }
+.howto[open] > summary::before { content: "▾ "; }
+.howto > div { padding: 0 16px 10px 28px; font-size: 13px; max-width: 110ch; }
+.howto ol, .howto ul { margin: 4px 0; padding-left: 20px; } .howto li { margin: 3px 0; }
+.lead { font-size: 14.5px; max-width: 100ch; color: var(--ink); margin: 4px 0 8px; }
+.ctlpanel { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
+.ctlpanel .controls { margin: 4px 0; }
+.ctlpanel .step { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 4px 0 0; }
+.defcard { border-left: 3px solid var(--ink-2); background: var(--surface-2); border-radius: 0 8px 8px 0; padding: 7px 12px; margin: 8px 0 2px; font-size: 12.5px; max-width: 120ch; }
+.defcard .dl2 { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; }
+.defcard .dl2 > b { color: var(--ink-2); font-weight: 600; }
+.defcard code { font-size: 11.5px; }
+.charthead { font-weight: 650; font-size: 13.5px; margin: 0 0 2px; }
+.chartsub { font-size: 12px; color: var(--ink-2); margin: 0 0 4px; max-width: 110ch; }
+.hint { font-size: 11.5px; color: var(--muted); margin: 2px 0; }
+.chip:disabled { opacity: .4; cursor: not-allowed; }
+/* pipeline diagram */
+.pipe { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin: 10px 0; }
+.pipe .st { flex: 1 1 120px; min-width: 110px; background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 7px 9px; font-size: 12px; color: var(--ink-2); position: relative; }
+.pipe .st b { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 2px; }
+.pipe .st.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-wash); }
+.pipe .ar { flex: none; align-self: center; color: var(--muted); padding: 0 4px; font-size: 15px; }
+.pipe .ev2 { display: block; margin-top: 4px; font-size: 11px; color: var(--good-ink); font-weight: 600; }
+.pipe.mini .st { padding: 4px 7px; font-size: 11px; min-width: 90px; }
+.pipe.mini .st b { font-size: 11.5px; margin: 0; }
+/* about and glossary pages */
+.aboutgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.aboutgrid .card h3 { font-size: 15px; margin: 2px 0 4px; }
+.aboutgrid .card a.go { font-weight: 600; text-decoration: none; }
+.gloss-group h3 { font-size: 15.5px; margin: 16px 0 4px; border-bottom: 1px solid var(--grid); padding-bottom: 3px; }
+.gloss-entry { padding: 6px 10px; border-radius: 8px; scroll-margin-top: 70px; max-width: 110ch; }
+.gloss-entry .gt { font-weight: 650; }
+.gloss-entry .gk { font-size: 11px; color: var(--muted); margin-left: 6px; }
+.gloss-entry .gd { font-size: 13px; color: var(--ink-2); margin-top: 1px; }
+.gloss-entry .gf { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: var(--code); padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 3px; }
+.gloss-entry.flash { animation: flash 1.6s ease; }
 @media (max-width: 640px) {
   details.sec > .sb { padding-left: 12px; padding-right: 8px; }
   details.sec.l2 > .sb, details.sec.l3 > .sb { padding-left: 8px; }
   .top-inner h1 { font-size: 14px; }
+  nav.main a { padding: 3px 7px; }
 }
 </style>
 </head>
 <body>
 <header class="top"><div class="top-inner">
   <h1>BR-TaxQA-R Explorer</h1>
-  <nav class="main"><a href="#/q" id="navQ">Questions</a><a href="#/d" id="navD">Corpus</a><a href="#/x" id="navX">Experiments</a></nav>
+  <nav class="main"><a href="#/about" id="navA" title="what this explorer shows and how to use it">About</a><a href="#/q" id="navQ" title="the 715 questions, each followed from its official answer to the generated answers">Questions</a><a href="#/d" id="navD" title="the legal documents cited by the answers, and how each strategy splits them into chunks">Corpus</a><a href="#/x" id="navX" title="the experiments, their results and conclusions">Experiments</a><a href="#/g" id="navG" title="definitions of every term, metric and setting used in the explorer">Glossary</a></nav>
   <button class="btn" id="backBtn" title="Back (browser history)">◀ Back</button>
   <div class="trail" id="trail"></div>
   <a class="small" href="../dashboard/index.html" title="the previous results dashboard (kept for reference)">results dashboard ↗</a>
 </div></header>
 <main id="main"></main>
+<div id="pop" role="tooltip"></div>
 
 <script src="../dashboard/data/trace/index.js" onerror="window.TRACE_MISSING=true"></script>
 <script src="data/index.js" onerror="window.EXP_MISSING=true"></script>
@@ -289,7 +341,8 @@ function chips(container, options, state, key, { onchange, colors } = {}) {
   container.innerHTML = "";
   for (const o of options) {
     const val = typeof o === "object" ? o.value : o, lab = typeof o === "object" ? o.label : o;
-    const b = h("button", { class: "chip", "aria-pressed": String(state[key] === val), type: "button" });
+    const b = h("button", { class: "chip", "aria-pressed": String(state[key] === val), type: "button",
+      "data-g": typeof o === "object" ? o.g : null, "data-tip": typeof o === "object" ? o.tip : null, disabled: typeof o === "object" && o.disabled ? "disabled" : null });
     if (colors && colors[val]) b.append(h("span", { class: "sw", style: `background:${colors[val]}` }));
     b.append(lab);
     b.onclick = () => { state[key] = val; chips(container, options, state, key, { onchange, colors }); onchange && onchange(); };
@@ -297,7 +350,9 @@ function chips(container, options, state, key, { onchange, colors } = {}) {
   }
   return container;
 }
-const ctl = (label, el) => h("div", { class: "ctl" }, label, el);
+/** A labelled control; g = glossary key (or {tip}) explaining the control, shown on hover of the label. */
+const ctl = (label, el, g = null) => h("div", { class: "ctl" },
+  g ? h("span", { class: "cl", "data-g": typeof g === "string" ? g : null, "data-tip": typeof g === "object" ? g.tip : null }, label, h("i", { class: "info", text: "?" })) : label, el);
 const SCOL = { S1: "--s1", S2: "--s2", S3: "--s3", S2c: "--s4", S4: "--s5" };
 const scol = s => css(SCOL[s] || "--muted");
 const EMBS = ["jua-4b-mixed", "gemini-emb-2"];
@@ -311,6 +366,17 @@ const ctxLabel = cid => {
   s = s.replace(/(\d+)000( |$)/, "$1k$2");
   return s + (emb ? " · Gemini" : (c.match(/^S\d|^S2c/) ? " · jua" : ""));
 };
+/** A context id in words. */
+const ctxTip = cid => {
+  if (!cid) return "";
+  const [c, emb] = cid.split("@");
+  if (c === "closed_book") return "closed book: no context, the generator sees only the question";
+  if (c.startsWith("oracle")) return `oracle: the cited gold texts themselves, cut at ${(+c.match(/\d+/)[0]).toLocaleString("en")} tokens (not a retrieval run; an upper bound)`;
+  if (c.startsWith("wrong")) return "wrong context (control): the S2 4k context of another question";
+  const m = c.match(/^(S2c|S\d)_budget(\d+)(_context_v1)?/);
+  if (m) return `retrieved context: strategy ${m[1]}, ${(+m[2]).toLocaleString("en")}-token budget, ${emb === "gemini-emb-2" ? "Gemini" : "jua"} embedding` + (m[3] ? ", with the earlier prompt template v1 (ablation)" : "");
+  return cid;
+};
 const IMP_HELP = "vital: a correct answer to this question must contain this fact (test C4: without it the answer would be wrong or misleading). " +
   "okay: useful but not essential. Assigned by the nugget creator (GPT-6.1 Sol, prompt create_v4); no person labelled them. " +
   "V and V_strict count vital nuggets only; W weights vital 1, okay 0.5.";
@@ -320,6 +386,182 @@ const impBadge = n => h("span", { class: "imp-badge " + n.imp, text: n.imp, titl
 let HEAT = null;
 const heatBg = (v, max = 1) => v == null ? "" : `background: rgba(${HEAT || (HEAT = css("--heat"))}, ${(0.08 + 0.55 * Math.max(0, Math.min(1, v / max))).toFixed(3)})`;
 const heatTd = (v, d = 2, title) => h("td", { class: "heat", style: heatBg(v), text: fmt(v, d), title });
+
+// =====================================================================================================
+// glossary: one definition per term, used by the hover popovers ([data-g]), the Glossary page (#/g) and the
+// chart captions. t: name, d: definition, f: formula (optional), b: "higher" / "lower" is better (optional).
+// =====================================================================================================
+const GLOSS_GROUPS = [
+  ["study", "The study and its data"],
+  ["seg", "Segmentation strategies (how the documents are cut into chunks)"],
+  ["ret", "Retrieval and the context"],
+  ["gold", "The retrieval test: gold references"],
+  ["rmet", "Retrieval metrics"],
+  ["slice", "Question subsets (slices)"],
+  ["nug", "Nuggets and answer scoring"],
+  ["ctxk", "Kinds of context given to the generator"],
+  ["models", "Models"],
+  ["stat", "Statistics"],
+];
+const GLOSS = {
+  // ---- study
+  dataset: { g: "study", t: "BR-TaxQA-R", d: "A question-answering dataset built from the Receita Federal's \"Perguntas e Respostas IRPF 2024\" (the official Q&A on Brazil's personal income tax). Version 2.0 adds the legal documents the answers cite, parsed to LexML XML, so that RAG systems can be tested on them." },
+  question: { g: "study", t: "Question", d: "One of the 715 prose questions of the Q&A document (Q001–Q715), with its official answer. Grouped in chapters of the Q&A document." },
+  answer: { g: "study", t: "Official answer", d: "The answer published by the Receita Federal. It is the gold standard: the gold nuggets are drawn from it and the gold references are the legal texts it cites." },
+  corpus: { g: "study", t: "Corpus", d: "The 453 legal documents cited by the official answers, fetched and parsed. Statutory documents (laws, decrees, normative instructions…) are split into articles, paragraphs and so on; non-statutory documents (opinions, rulings, court decisions…) into text blocks and tables. The revoked RIR/1999 is excluded from the main run." },
+  statutory: { g: "study", t: "Statutory / non-statutory", d: "Statutory documents are structured in articles (Lei, Decreto, Instrução Normativa…). Non-statutory ones have no articles (Parecer, Solução de Consulta, court decisions): they are cut into text blocks and tables." },
+  chunk: { g: "study", t: "Chunk", d: "A piece of a document that is indexed and retrieved as one unit, e.g. a whole article or one paragraph. Each strategy cuts the documents into its own set of chunks. Chunk types: ART article, CPT caput, PAR paragraph, INC inciso, ALI alínea, ITE item; CAP/SEC/SSC/TIT/LIV/PRT/SBT groupings (chapter, section, title…); TXT/TAB/DSP text blocks, tables and loose provisions." },
+  rag: { g: "study", t: "RAG", d: "Retrieval-augmented generation: a retriever picks passages from the corpus for the question, and a language model (the generator) writes the answer from those passages (the context)." },
+  // ---- strategies
+  strategy: { g: "seg", t: "Segmentation strategy", d: "How the documents are cut into chunks before indexing. The study compares five: S1 (whole articles), S2 (articles + their sub-units), S3 (S2 + chapters and sections), S2c and S4 (S2 / S3 with the article's opening sentence added to paragraph chunks). Same documents, same embedding, same budget: only the chunks differ." },
+  S1: { g: "seg", t: "S1 — articles", d: "One chunk per article, holding the article with all its paragraphs, incisos and alíneas (very long articles are split into parts). Non-statutory documents and annexes are cut into text blocks. The baseline." },
+  S2: { g: "seg", t: "S2 — articles + sub-units", d: "S1 plus one chunk per sub-unit of each article (caput, paragraph, inciso, alínea, item). Each sub-unit chunk starts with its ancestor path (e.g. \"Art. 8º, § 2º, III\") so it can be read alone. Paragraph chunks do not repeat the caput. The retriever can return a short inciso instead of a long article." },
+  S3: { g: "seg", t: "S3 — S2 + groupings", d: "S2 plus one chunk per grouping (chapter, section, subsection, title, book…) covering the articles inside it. A grouping chunk counts as a hit for everything it contains." },
+  S2c: { g: "seg", t: "S2c — S2 + caput sentence", d: "S2, but every paragraph-family chunk also carries the caput (opening sentence) of its article, so that the paragraph is read in context. Same number of chunks as S2, but longer." },
+  S4: { g: "seg", t: "S4 — S3 + caput sentence", d: "S3 with the caput sentence added to the paragraph-family chunks, as in S2c." },
+  caput: { g: "seg", t: "Caput", d: "The opening sentence of an article, before its paragraphs (\"Art. 8º A base de cálculo do imposto…\"). Paragraphs (§), incisos (I, II…), alíneas (a, b…) and items (1, 2…) are its sub-units." },
+  grouping: { g: "seg", t: "Grouping", d: "A structural heading that groups articles: book, title, chapter, section, subsection. S3 and S4 index one chunk per grouping." },
+  // ---- retrieval and context
+  embedding: { g: "ret", t: "Embedding model", d: "The model that turns the question and every chunk into vectors; the chunks are ranked by their similarity to the question. Two are compared: jua-4b-mixed (open model) and gemini-embedding-2 (Google, commercial). In the tables: \"jua\" and \"Gemini\"." },
+  "jua-4b-mixed": { g: "ret", t: "jua-4b-mixed (\"jua\")", d: "An open embedding model with 4 billion parameters (ufca-llms/jua-4B-mixed), served on a Hugging Face endpoint, queries prefixed with the instruction \"irpf\". The main embedding of the study: every strategy and every generator was run with it." },
+  "gemini-emb-2": { g: "ret", t: "gemini-embedding-2 (\"Gemini\")", d: "Google's commercial embedding model, called through OpenRouter. Run as a second embedding for S1 and S2 (contexts at 4k), with the generators Luna and Sabiá-4." },
+  ranking: { g: "ret", t: "Ranking", d: "The chunks of one strategy sorted by similarity to the question (best first). Chunks with identical text are merged into one ranked text. A retrieval run = one strategy × one embedding; its ranking is the input to the context." },
+  context: { g: "ret", t: "Context", d: "The passages the generator receives with the question. Built from the ranking: texts are taken in rank order, a text already contained in a selected one is dropped (containment de-duplication), and texts that no longer fit are skipped until the token budget is full." },
+  budget: { g: "ret", t: "Token budget", d: "The maximum size of the context, in tokens (Qwen3 tokenizer): 1k, 2k, 4k, 8k or 16k. 4k (about 3 pages) is the main setting of the answer experiments. Larger budgets hold more chunks." },
+  "view:budget": { g: "ret", t: "Budget view (context within a token budget)", d: "Retrieval scored on the context itself: the ranking cut where the texts fill the token budget, exactly what the generator would see. The x axis is the budget (1k–16k tokens). It rewards strategies whose relevant chunks are short, because more of them fit. The headline view." },
+  "view:unit": { g: "ret", t: "Unit view (top-k distinct documents or articles)", d: "Retrieval scored on the ranking, independent of chunk length: the ranking is projected onto distinct documents (or articles), each counted once at the position of its first chunk (a grouping chunk stands for every article inside it), and cut after the first k of them (k = 1, 3, 5, 10, 20, 50, 100). Only at the document and article levels. MRR and nDCG@10 are computed here." },
+  cutoff: { g: "ret", t: "Cutoff", d: "Where the ranking is cut: a token budget (budget view: 1k–16k) or a number k of distinct units (unit view: 1–100)." },
+  rank: { g: "ret", t: "Rank", d: "The position of a text in the ranking (1 = most similar to the question). \"First rank\" of a gold item: the rank of the first text that hits it." },
+  // ---- gold
+  gold: { g: "gold", t: "Gold references", d: "The legal texts the official answer cites: documents, articles and provisions. The retrieval test asks whether these reach the context. 596 questions cite at least one document of the corpus; the others cite nothing retrievable and are left out of the retrieval metrics." },
+  explicit: { g: "gold", t: "Explicit reference", d: "A citation in the legal-basis note at the end of the official answer (\"Normativo: Lei nº 9.250, de 1995, art. 8º\")." },
+  embedded: { g: "gold", t: "Embedded reference", d: "A citation written inside the text of the official answer (\"…conforme o art. 8º da Lei nº 9.250…\")." },
+  level: { g: "gold", t: "Gold level", d: "How precisely a retrieved chunk must match the citation to count. Document: any chunk of the cited document. Article: any chunk of the cited article. Provision: a chunk that holds the cited provision (e.g. art. 8º, § 2º, III) — strictest." },
+  "level:document": { g: "gold", t: "Document level", d: "A gold document is hit by any chunk of that document. Questions with a gold document: 596." },
+  "level:article": { g: "gold", t: "Article level", d: "A gold article is hit by any chunk of that article (whole article, caput, paragraph, inciso, part of a split article) or, in S3/S4, by a grouping that contains it. Questions citing at least one article: 553." },
+  "level:provision": { g: "gold", t: "Provision level", d: "The cited unit itself (an article, or a caput / § / inciso / alínea / item inside one). Full hit: a chunk that holds the whole provision (the unit, an ancestor such as its article, a grouping, or all parts of a split article). Partial hit: a chunk that holds only a sub-unit of it. Recall at this level counts full hits only. Questions: 558." },
+  "full hit": { g: "gold", t: "Full hit / partial hit", d: "Provision level only. Full: the chunk contains the whole cited provision. Partial: it contains only part of it (a sub-unit). For a whole-article citation, S2's paragraph chunks are partial hits; only the article chunk is a full hit." },
+  "gold item": { g: "gold", t: "Gold item", d: "One cited document, article or provision of a question (depending on the gold level). A question has one or more." },
+  excluded: { g: "gold", t: "Excluded document", d: "A revoked document (the RIR/1999) left out of the main run's indexes (scripts/rag/corpus_exclusions.yaml). Citations to it can never be hit." },
+  // ---- retrieval metrics (per question, then averaged over the questions with at least one gold item)
+  "m:recall": { g: "rmet", t: "Recall", d: "Per question: the share of its gold items that the context (or the top k) hits; then averaged over the questions. At the provision level only full hits count. The main retrieval metric.", f: "gold items hit ÷ gold items", b: "higher" },
+  "m:partial_recall": { g: "rmet", t: "Any-hit recall", d: "Provision level: like recall, but a partial hit (a chunk with only a sub-unit of the provision) also counts.", f: "provisions hit fully or partially ÷ gold provisions", b: "higher" },
+  "m:hit": { g: "rmet", t: "Hit (at least one)", d: "The share of questions for which at least one gold item is hit.", f: "1 if any gold item is hit, else 0", b: "higher" },
+  "m:full_recall": { g: "rmet", t: "All gold retrieved", d: "The share of questions for which every gold item is hit (at the provision level: every provision in full). Not to be confused with a \"full hit\" of one provision.", f: "1 if all gold items are hit, else 0", b: "higher" },
+  "m:token_recall": { g: "rmet", t: "Token recall", d: "The share of the gold items' own text (tokens) that appears in the context, with the items weighted by their length: retrieving half of a long article counts more than a whole short paragraph. Article and provision levels, budget view.", f: "gold tokens shown ÷ gold tokens", b: "higher" },
+  "m:item_coverage": { g: "rmet", t: "Item coverage", d: "Like token recall, but each gold item has the same weight: the share of each item's text in the context, averaged over the items.", f: "mean over items of (item tokens shown ÷ item tokens)", b: "higher" },
+  "m:context_precision": { g: "rmet", t: "Context precision", d: "The share of the context's tokens that belong to texts hitting a gold item. A whole article that holds a cited paragraph counts in full.", f: "tokens of texts that hit gold ÷ context tokens", b: "higher" },
+  "m:token_precision": { g: "rmet", t: "Token precision", d: "The share of the context's tokens that are gold text itself (each gold token counted once). Token precision + noise share + scaffold share = 1.", f: "distinct gold tokens ÷ context tokens", b: "higher" },
+  "m:noise_share": { g: "rmet", t: "Noise share", d: "The share of the context's tokens that are off-gold content: other provisions, other documents, non-statutory text.", f: "off-gold tokens ÷ context tokens", b: "lower" },
+  "m:scaffold_share": { g: "rmet", t: "Scaffold share", d: "The share of the context's tokens spent on structure: chunk prefixes, grouping names, ancestor-path text outside the gold, and text repeated across chunks.", f: "scaffold tokens ÷ context tokens", b: "lower" },
+  "m:context_tokens": { g: "rmet", t: "Context tokens", d: "The mean size of the context in tokens. Always at most the budget; below it when the next text does not fit." },
+  "m:context_texts": { g: "rmet", t: "Context texts", d: "The mean number of texts (chunks) in the context. Short chunks (S2) mean more texts in the same budget." },
+  "m:mrr": { g: "rmet", t: "MRR", d: "Mean reciprocal rank, on the unit view: 1 ÷ the position of the first gold document (or article) among the distinct units, 0 if none; averaged over the questions. 1 = a gold unit always comes first; 0.5 = typically second.", f: "mean of 1 ÷ rank of the first gold unit", b: "higher" },
+  "m:ndcg@10": { g: "rmet", t: "nDCG@10", d: "Normalised discounted cumulative gain over the first 10 distinct units: rewards gold units near the top, relative to the best possible order. Binary relevance.", f: "Σ 1/log₂(rank+1) over gold in top 10 ÷ ideal", b: "higher" },
+  "R@k": { g: "rmet", t: "R@k", d: "Recall in the first k distinct units of the ranking (unit view), e.g. R@10.", b: "higher" },
+  // ---- slices
+  "slice:all": { g: "slice", t: "All questions", d: "Every question with at least one gold item at the chosen level." },
+  "slice:explicit": { g: "slice", t: "Explicit references", d: "Only the gold items cited in the answer's legal-basis note. Slices filter gold items: a question counts if it has at least one item of the slice." },
+  "slice:embedded": { g: "slice", t: "Embedded references", d: "Only the gold items cited inside the answer text." },
+  "slice:statutory": { g: "slice", t: "Statutory", d: "Only the gold items in statutory documents (laws, decrees, normative instructions…)." },
+  "slice:non_statutory": { g: "slice", t: "Non-statutory", d: "Only the gold items in non-statutory documents (opinions, rulings, court decisions)." },
+  "slice:annex_A": { g: "slice", t: "Annexes", d: "Only the gold items found in an annex of a document (tables, forms, lists)." },
+  "slice:sub_article": { g: "slice", t: "Sub-article citations", d: "Provision level: only citations of a unit inside an article (a caput, §, inciso, alínea or item). Here S2's short chunks help most." },
+  "slice:whole_article": { g: "slice", t: "Whole-article citations", d: "Provision level: only citations of a whole article. A full hit then needs the whole article in one chunk (or all its parts), which favours S1." },
+  "slice:oracle": { g: "slice", t: "Questions with a gold text", d: "Only the questions with a gold text in the corpus (those that have an oracle context)." },
+  // ---- nuggets and scores
+  nugget: { g: "nug", t: "Gold nugget", d: "One atomic fact of the official answer (\"the deduction limit is R$ 2.275,08 per dependent\"). An LLM (GPT-6.1 Sol, prompt create_v4) split each official answer into nuggets and marked each one vital or okay; the frozen set is gold-v0-auto. Answers and contexts are scored by which nuggets they state." },
+  vital: { g: "nug", t: "vital / okay", d: IMP_HELP },
+  label: { g: "nug", t: "Nugget label", d: "The judge's verdict on one nugget against one text (an answer or a context). S support: the text states the fact in full. P partial support: in part. N not support: absent. C contradicts: the text states the opposite. Cell colours: green S, yellow P, grey N, red C." },
+  judge: { g: "nug", t: "Judge", d: "The LLM that labels each nugget against a text: Gemini 3.8 Flash, prompt assign_v2 for answers and assign_ctx_v1 for contexts. Cross-checked with a second judge on samples." },
+  V_strict: { g: "nug", t: "V_strict", d: "The share of the question's vital nuggets labelled support (in full). The main answer metric. Averaged over questions.", f: "vital nuggets supported ÷ vital nuggets", b: "higher" },
+  V: { g: "nug", t: "V", d: "Like V_strict, with partial credit: support = 1, partial support = ½, over the vital nuggets.", f: "Σ credit over vital nuggets ÷ vital nuggets", b: "higher" },
+  A_strict: { g: "nug", t: "A_strict", d: "The share of all nuggets (vital and okay) labelled support.", f: "nuggets supported ÷ nuggets", b: "higher" },
+  A: { g: "nug", t: "A", d: "All nuggets with partial credit (support 1, partial ½).", b: "higher" },
+  W: { g: "nug", t: "W", d: "All nuggets with partial credit (support 1, partial ½), weighted by importance: vital 1, okay ½.", f: "Σ weight·credit ÷ Σ weight", b: "higher" },
+  any_contradicts: { g: "nug", t: "Contradicts ≥ 1", d: "The share of answers (or contexts) in which the judge found at least one nugget contradicted.", b: "lower" },
+  abstained: { g: "nug", t: "Abstained", d: "The share of answers in which the generator declined to answer (e.g. \"the context does not say\"). Every nugget of an abstention counts as not supported." },
+  answer_chars: { g: "nug", t: "Answer length", d: "Mean answer length in characters. Longer answers tend to cover more nuggets; the rankings survive a length control." },
+  ctxsupport: { g: "nug", t: "Context support", d: "The nugget judge applied to the context itself, before any generator: which of the official answer's facts the retrieved passages state. Its V_strict is the ceiling of what a generator could take from that context. Filing-program (PGD) instructions and values of other tax years count as not supported, so even the gold texts rarely reach 1." },
+  "gen miss": { g: "nug", t: "Generation miss / retrieval miss", d: "A nugget supported by the context but not by the answer is a generation miss (the generator did not use it). A nugget not in the context is a retrieval miss." },
+  run: { g: "nug", t: "Answer run", d: "One generator answering the questions from one kind of context (a strategy × embedding × budget, the oracle, closed book…). Each run is scored with the gold nuggets." },
+  // ---- contexts
+  "ctx:retrieved": { g: "ctxk", t: "Retrieved context (e.g. \"S2 4k · jua\")", d: "The context built from a retrieval run: strategy, budget and embedding." },
+  oracle: { g: "ctxk", t: "Oracle context", d: "The gold texts themselves (the articles the official answer cites, from the corpus), cut at 4k or 16k tokens. Not a retrieval run: an upper bound for a perfect retriever. Exists for the 596 questions with gold in the corpus." },
+  closed_book: { g: "ctxk", t: "Closed book", d: "No context: the generator gets only the question and answers from what it knows. Checked to have no web search." },
+  wrong: { g: "ctxk", t: "Wrong context", d: "A control: the S2 4k context of a different question. Shows how much answers rely on the context." },
+  context_v1: { g: "ctxk", t: "Template v1", d: "S2 at 4k with an earlier prompt template: an ablation of the prompt wording." },
+  // ---- models
+  generator: { g: "models", t: "Generator", d: "The LLM that writes the answer from the question and the context. Five were run: GPT-6.2 Sol, GPT-5.6 Terra and GPT-5.6 Luna (through OpenRouter), Sabiá-4 and Sabiazinho-4 (Maritaca AI, Brazilian Portuguese models). Not every generator was run on every context." },
+  // ---- statistics
+  paired: { g: "stat", t: "Paired comparison (b − a)", d: "Two conditions a and b scored on the same questions: the per-question difference b − a is averaged. Pairing removes the variation between questions, so small differences can be detected. Positive: b is higher." },
+  ci: { g: "stat", t: "95% CI", d: "The 95% confidence interval of the mean difference, from a paired bootstrap (the questions are resampled with replacement 10,000 times). If it excludes 0, the difference is unlikely to be chance (drawn as a filled dot)." },
+  p: { g: "stat", t: "p (permutation test)", d: "Two-sided sign-flip permutation test of \"no difference\" (10,000 resamples). p < 0.05 is read as significant." },
+  cluster: { g: "stat", t: "Cluster CI", d: "A more conservative 95% CI that resamples whole chapters of the Q&A document instead of single questions, because questions of one chapter are related." },
+  n: { g: "stat", t: "n", d: "The number of questions behind a value or a comparison." },
+  pilot: { g: "stat", t: "Pilot sample", d: "stratified_30: 30 questions drawn across the chapters, used for the early answer runs and the more expensive answer conditions (S1 / S2 at 2k and 8k, the 16k oracle, the wrong context, template v1). Values on it are much noisier than on the full set and are shown apart." },
+  full: { g: "stat", t: "Full set", d: "All 715 questions (596 for the oracle, which needs a gold text in the corpus)." },
+};
+const METRIC_G = m => GLOSS["m:" + m] ? "m:" + m : GLOSS[m] ? m : null;
+/** The definition text of a glossary key, for captions. */
+const gdef = k => GLOSS[k]?.d || "";
+/** A term with its definition on hover; a click opens the Glossary at it. */
+function term(key, text) {
+  const g = GLOSS[key];
+  return h("span", { class: "term", "data-g": key, tabindex: "0", text: text ?? inlineName(key),
+    onclick: ev => { ev.stopPropagation(); ev.preventDefault(); go("#/g/" + encodeURIComponent(key)); } });
+}
+/** A term's name inside a sentence: strategies by their key, other names lower-cased ("Context" → "context"). */
+const inlineName = key => { const t = GLOSS[key]?.t || key; if (/ — /.test(t)) return key; return /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t; };
+/** Inline Markdown-ish text with {{key}} or {{key|shown text}} turned into glossary terms. */
+function rich(text, tag = "p", attrs = {}) {
+  const el = h(tag, attrs);
+  String(text).split(/(\{\{[^}]+\}\})/).forEach(part => {
+    const m = part.match(/^\{\{([^|}]+)(?:\|([^}]+))?\}\}$/);
+    if (m) el.append(term(m[1], m[2] ?? inlineName(m[1])));
+    else if (part) { const s = h("span", { html: part.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[\s(—])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "<code>$1</code>") }); el.append(...s.childNodes); }
+  });
+  return el;
+}
+const thg = (text, g, attrs = {}) => h("th", { ...attrs, "data-g": GLOSS[g] ? g : null, "data-tip": GLOSS[g] ? null : g }, text);
+
+// ---- the popover: [data-g] (glossary key) or [data-tip] (text); native title attributes are shown the same way
+const POP = () => document.getElementById("pop");
+let popEl = null;
+function popShow(el, x, y) {
+  const pop = POP(); if (!pop) return;
+  if (el.hasAttribute("title") && !el.dataset.tip && !el.dataset.g) { el.dataset.tip = el.getAttribute("title"); el.removeAttribute("title"); }
+  const g = el.dataset.g && GLOSS[el.dataset.g];
+  if (!g && !el.dataset.tip) return;
+  if (el === popEl && pop.style.display === "block") return popPlace(el, x, y);
+  pop.innerHTML = "";
+  if (g) {
+    pop.append(h("div", { class: "pt", text: g.t }), h("div", { class: "pd", text: g.d }));
+    if (g.f) pop.append(h("span", { class: "pf", text: g.f }));
+    if (g.b) pop.append(h("div", { class: "pb", text: g.b === "higher" ? "Higher is better." : "Lower is better." }));
+    if (el.dataset.tip) pop.append(h("div", { class: "pb", text: el.dataset.tip }));
+    if (el.classList.contains("term")) pop.append(h("div", { class: "pb", text: "Click for the glossary." }));
+  } else el.dataset.tip.split("\n").forEach((ln, i) => pop.append(h("div", { class: i ? "pd" : "", text: ln })));
+  pop.style.display = "block";
+  popEl = el;
+  popPlace(el, x, y);
+}
+function popPlace(el, x, y) {
+  const pop = POP();
+  const r = el.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  let left = x != null ? x + 12 : r.left, top = (y != null ? y : r.bottom) + 14;
+  if (left + pw > innerWidth - 8) left = Math.max(8, innerWidth - pw - 8);
+  if (top + ph > innerHeight - 8) top = Math.max(8, (y != null ? y : r.top) - ph - 10);
+  pop.style.left = left + "px"; pop.style.top = top + "px";
+}
+function popHide() { const pop = POP(); if (pop) pop.style.display = "none"; popEl = null; }
+const popTarget = t => t && t.closest ? t.closest("[data-g],[data-tip],[title]") : null;
+document.addEventListener("mouseover", ev => { const el = popTarget(ev.target); if (el) popShow(el, ev.clientX, ev.clientY); else if (popEl) popHide(); });
+document.addEventListener("mousemove", ev => { if (popEl && popEl.contains(ev.target)) popShow(popEl, ev.clientX, ev.clientY); });
+document.addEventListener("focusin", ev => { const el = popTarget(ev.target); if (el && (el.dataset.g || el.dataset.tip)) popShow(el); });
+document.addEventListener("focusout", popHide);
+addEventListener("scroll", popHide, { passive: true });
+let popTouchT; document.addEventListener("touchstart", () => { clearTimeout(popTouchT); popTouchT = setTimeout(popHide, 3000); }, { passive: true });
 
 // =====================================================================================================
 // data
@@ -398,6 +640,8 @@ function routeLabel(p) {
   if (p[0] === "q") return p[1] ? `Q${p[1]}` : "Questions";
   if (p[0] === "d") return p[1] ? short(p[1], 34) + (p[2] ? " · " + p[2].replace(/^c:.*#/, "chunk ") : "") : "Corpus";
   if (p[0] === "x") return xRouteLabel(p);
+  if (p[0] === "about") return "About";
+  if (p[0] === "g") return p[1] ? "Glossary: " + short(GLOSS[p[1]]?.t || p[1], 24) : "Glossary";
   return "?";
 }
 function renderTrail() {
@@ -410,12 +654,13 @@ function renderTrail() {
 function route() {
   HEAT = null;
   if (curRoute) SCROLL[curRoute] = scrollY;
-  let r = location.hash || "#/q";
-  if (!r.startsWith("#/")) r = "#/q";
+  let r = location.hash || "#/about";
+  if (!r.startsWith("#/")) r = "#/about";
   const p = r.slice(2).split("/").map(decodeURIComponent);
   curRoute = r;
   const i = TRAIL.indexOf(r); if (i >= 0) TRAIL.splice(i, 1); TRAIL.push(r); if (TRAIL.length > 30) TRAIL.shift();
-  $("#navQ").classList.toggle("on", p[0] === "q"); $("#navD").classList.toggle("on", p[0] === "d"); $("#navX").classList.toggle("on", p[0] === "x");
+  for (const [id, k] of [["#navA", "about"], ["#navQ", "q"], ["#navD", "d"], ["#navX", "x"], ["#navG", "g"]]) $(id).classList.toggle("on", p[0] === k);
+  popHide();
   renderTrail();
   const m = $("#main"); m.innerHTML = "";
   const restore = SCROLL[r];
@@ -425,6 +670,8 @@ function route() {
     else scrollTo(0, 0);
   };
   if (p[0] === "x") return done(pageX(m, p.slice(1)));   // the Experiments view needs only data/experiments.js
+  if (p[0] === "about") return done(pageAbout(m));
+  if (p[0] === "g") return done(pageGlossary(m, p[1] || null));
   if (!TI || window.TRACE_MISSING || !EI || window.EXP_MISSING) return missing(m);
   if (p[0] === "d" && p[1]) return pageDoc(m, p[1], p[2] || null).then(done);
   if (p[0] === "d") { pageDocs(m); return done(); }
@@ -478,6 +725,86 @@ function chunkList(box, doc, cids, opts = {}) {
 }
 
 // =====================================================================================================
+// ABOUT, GLOSSARY and the pipeline diagram
+// =====================================================================================================
+const PIPE_STAGES = [
+  ["question", "Question", "one of the 715 questions of the IRPF 2024 Q&A", null],
+  ["chunks", "Chunks", "the 453 cited documents cut by a segmentation strategy (S1–S4)", null],
+  ["ranking", "Ranking", "an embedding model ranks the chunks by similarity to the question", "judged by: the cited provisions (unit view)"],
+  ["context", "Context", "the ranking cut at a token budget (1k–16k)", "judged by: the cited provisions or the gold nuggets (budget view)"],
+  ["answer", "Answer", "a generator (LLM) answers from the question and the context", "judged by: the gold nuggets"],
+];
+/** The RAG pipeline as boxes; `on` = stages to highlight; mini = one line. */
+function pipeline(on = [], { mini = false } = {}) {
+  const el = h("div", { class: "pipe" + (mini ? " mini" : ""), role: "img", "aria-label": "pipeline: " + PIPE_STAGES.map(s => s[1]).join(" → ") });
+  PIPE_STAGES.forEach(([k, t, d, ev], i) => {
+    if (i) el.append(h("span", { class: "ar", text: "→" }));
+    el.append(h("div", { class: "st" + (on.includes(k) ? " on" : ""), "data-tip": mini ? `${t}: ${d}` + (ev ? `\n${ev}` : "") : null }, h("b", { text: t }), mini ? null : d, !mini && ev ? h("span", { class: "ev2", text: ev }) : null));
+  });
+  return el;
+}
+function pageAbout(m) {
+  const nQ = EI ? Object.keys(EI.questions).length : 715, nD = EI ? Object.keys(EI.documents).length : 453;
+  const nRuns = XD ? XD.answers.runs.rows.length : null;
+  m.append(h("h2", { text: "BR-TaxQA-R Explorer" }),
+    rich(`This explorer shows the data and the results of a study on {{rag|retrieval-augmented generation (RAG)}} for Brazilian tax law. The questions are the ${nQ} prose questions of the Receita Federal's "Perguntas e Respostas IRPF 2024", each with an {{answer|official answer}} that cites legal texts. The {{corpus}} holds the ${nD} documents those answers cite.`, "p", { class: "lead" }),
+    rich("**The research question:** does cutting the legislation along its own hierarchy (articles → paragraphs → incisos, chapters and sections) give a RAG system better passages, and better answers, than cutting it into whole articles? The five ways of cutting are the {{strategy|segmentation strategies}} {{S1}}, {{S2}}, {{S3}}, {{S2c}} and {{S4}}.", "p", { class: "lead" }));
+  m.append(h("h3", { style: "font-size:15.5px;margin:14px 0 2px", text: "How one question goes through the system, and where it is judged" }), pipeline([]),
+    rich("Two things are measured. **Retrieval** (no LLM involved): do the legal texts the official answer cites (the {{gold|gold references}}) reach the {{context}}? Or, judged by content: does the context state the facts of the official answer (the {{nugget|gold nuggets}})? **Answers:** an LLM {{judge}} checks which gold nuggets each generated answer states; the main score is {{V_strict}}, the share of the vital facts stated in full.", "p", { class: "small" }));
+  const cards = h("div", { class: "aboutgrid" });
+  const card = (title, href, link, ...body) => cards.append(h("div", { class: "card" }, h("h3", { text: title }), ...body, h("a", { class: "go", href, text: link + " ▸" })));
+  card("Experiments: the results", "#/x", "Main results",
+    h("p", { class: "small", text: "Start here for the findings. Summary: the five main results, one chart each. Conclusions & timelines: everything that was run, in order, with what each experiment asked and found. Retrieval data and Answer data: every number, with selectors." }));
+  card("Questions: one example end to end", "#/q", "Question list",
+    h("p", { class: "small", text: "Follow a single question through the pipeline: its official answer and gold nuggets, the documents it cites, how each strategy cuts them, what each retrieval run ranked and put in the context, and every generated answer with its nugget labels." }));
+  card("Corpus: the documents and their chunks", "#/d", "Document list",
+    h("p", { class: "small", text: "Every document of the corpus, the questions that cite it, and its articles side by side as each strategy cuts them into chunks." }));
+  card("Glossary", "#/g", "All definitions",
+    h("p", { class: "small", text: "Every term, metric and setting in one place. Throughout the explorer, dotted-underlined words, column headers and controls marked (?) show their definition on hover." }));
+  m.append(h("h3", { style: "font-size:15.5px;margin:16px 0 6px", text: "Where to go" }), cards);
+  const facts = h("ul", { class: "small" },
+    rich(`{{question|Questions}}: ${nQ}; 596 of them cite at least one document of the corpus (the others cannot be scored for retrieval).`, "li"),
+    rich(`{{corpus|Documents}}: ${nD}, statutory and non-statutory, parsed to LexML XML; the revoked RIR/1999 is {{excluded}}.`, "li"),
+    rich("{{strategy|Strategies}}: S1, S2, S3, S2c, S4 · {{embedding|Embeddings}}: {{jua-4b-mixed|jua}} (main) and {{gemini-emb-2|Gemini}} · {{budget|Context budgets}}: 1k–16k tokens, 4k the main one.", "li"),
+    rich(`{{generator|Generators}}: GPT-6.2 Sol, GPT-5.6 Terra, GPT-5.6 Luna, Sabiá-4, Sabiazinho-4${nRuns ? ` · ${nRuns} scored {{run|answer runs}}` : ""} · {{judge}}: Gemini 3.8 Flash.`, "li"),
+    rich("{{nugget|Gold nuggets}}: drawn from the official answers by an LLM, each marked {{vital|vital}} or okay; set gold-v0-auto.", "li"));
+  m.append(h("h3", { style: "font-size:15.5px;margin:16px 0 4px", text: "The setup in numbers" }), facts);
+  m.append(h("p", { class: "small muted", text: "The data and the corpus are on Hugging Face (eduseiti/BR-TaxQA-R and eduseiti/BR-TaxQA-R-RAG-eval). The explorer is static: everything shown is precomputed from the result tables." }));
+  return null;
+}
+function pageGlossary(m, focus) {
+  m.append(h("h2", { text: "Glossary" }),
+    h("p", { class: "lead", text: "Every term used in the explorer. Elsewhere, hover a dotted-underlined word, a column header or a control marked (?) to see its entry here." }));
+  const inp = h("input", { type: "search", placeholder: "filter, e.g. recall, budget, S2…", style: "width:280px" });
+  const box = h("div");
+  m.append(h("div", { class: "controls" }, ctl("Find a term", inp)), pipeline([], { mini: true }), box);
+  let focusEl = null;
+  const draw = () => {
+    box.innerHTML = ""; focusEl = null;
+    const f = inp.value.toLowerCase().trim();
+    for (const [gk, gt] of GLOSS_GROUPS) {
+      const ents = Object.entries(GLOSS).filter(([k, g]) => g.g === gk && (!f || (g.t + " " + g.d + " " + k).toLowerCase().includes(f)));
+      if (!ents.length) continue;
+      const grp = h("div", { class: "gloss-group" }, h("h3", { text: gt }));
+      for (const [k, g] of ents) {
+        const e = h("div", { class: "gloss-entry", id: "g-" + k.replace(/\W/g, "_") },
+          h("span", { class: "gt", text: g.t }), h("span", { class: "gk mono", text: k.replace(/^m:/, "") }),
+          h("div", { class: "gd", text: g.d }), g.f ? h("div", { class: "gf", text: g.f }) : null,
+          g.b ? h("div", { class: "hint", text: g.b === "higher" ? "Higher is better." : "Lower is better." }) : null);
+        if (k === focus) focusEl = e;
+        grp.append(e);
+      }
+      box.append(grp);
+    }
+    if (!box.childNodes.length) box.append(h("p", { class: "small", text: "No term matches." }));
+  };
+  inp.oninput = draw;
+  draw();
+  if (focusEl) { focusEl.classList.add("flash"); return focusEl; }
+  return null;
+}
+
+// =====================================================================================================
 // QUESTIONS LIST
 // =====================================================================================================
 const qlState = { f: "", chapter: "", sort: "n", dir: 1 };
@@ -485,12 +812,18 @@ function pageQs(m) {
   const qs = Object.keys(EI.questions).sort();
   const chaps = [...new Set(qs.map(q => EI.questions[q][1]).filter(Boolean))];
   m.append(h("h2", { text: `Questions (${qs.length})` }),
-    h("p", { class: "small", text: "Click a question to follow it: gold nuggets → referred documents → gold segments per strategy → retrieval → generated answers. Mean V_strict: share of vital nuggets supported, averaged over the scored generation runs of the question. Article recall: jua S2, 4k context." }));
+    rich("The questions of the IRPF 2024 Q&A document. **Click a row** to follow that question through the whole pipeline: its {{answer|official answer}} and {{nugget|gold nuggets}}, the documents it cites, how each {{strategy}} cuts them, what each retrieval run put in the {{context}}, and every generated answer with its scores.", "p", { class: "lead" }),
+    h("p", { class: "hint", text: "Hover a column header for its definition; click it to sort. The two right-hand columns are coloured from low (pale) to high (dark green)." }));
   const inp = h("input", { type: "search", placeholder: "number or words…", value: qlState.f, style: "width:260px" });
   const sel = h("select", {}, h("option", { value: "", text: "all chapters" }), ...chaps.map(c => h("option", { value: c, text: short(c, 60), selected: c === qlState.chapter ? "selected" : null })));
   const box = h("div", { class: "tablewrap", style: "max-height:calc(100vh - 220px)" });
   m.append(h("div", { class: "controls" }, ctl("Search", inp), ctl("Chapter", sel)), box);
   const cols = [["n", "#"], ["s", "summary"], ["t", "question"], ["c", "chapter"], ["ex", "explicit refs"], ["em", "embedded refs"], ["docs", "documents"], ["nug", "nuggets (vital)"], ["v", "mean V_strict"], ["r", "article recall"]];
+  const colTip = { n: "question number in the Q&A document", s: "a short summary of the question", t: "the question as published", c: "the chapter of the Q&A document",
+    ex: "number of explicit references: citations in the legal-basis note at the end of the official answer", em: "number of embedded references: citations written inside the answer text",
+    docs: "number of distinct cited documents", nug: "number of gold nuggets (facts) drawn from the official answer; in brackets, how many are vital",
+    v: "mean V_strict: the share of the vital nuggets each generated answer states in full, averaged over all the scored answer runs of this question (every generator and context). High = the question is usually answered well",
+    r: "article recall of the main retrieval setting (S2, jua embedding, 4k context): the share of the cited articles that reach the context. — = the question cites no article" };
   const val = (q, k) => { const e = EI.questions[q], t = TI.questions[q] || []; return { n: q, s: e[0], t: t[1] || "", c: e[1], ex: e[2], em: e[3], docs: e[4], nug: t[4] ?? 0, v: e[5] ?? -1, r: e[6] ?? -1 }[k]; };
   const draw = () => {
     const f = qlState.f.toLowerCase().trim();
@@ -498,7 +831,7 @@ function pageQs(m) {
       (!f || q.includes(f.padStart(f.match(/^\d+$/) ? 3 : 0, "0")) || (EI.questions[q][0] + " " + (TI.questions[q]?.[1] || "")).toLowerCase().includes(f)));
     rows.sort((a, b) => { const x = val(a, qlState.sort), y = val(b, qlState.sort); return (x < y ? -1 : x > y ? 1 : 0) * qlState.dir; });
     const t = h("table", { class: "t" });
-    t.append(h("tr", {}, ...cols.map(([k, l]) => h("th", { class: "sort" + (["ex", "em", "docs", "nug", "v", "r"].includes(k) ? " n" : ""), text: l + (qlState.sort === k ? (qlState.dir > 0 ? " ▲" : " ▼") : ""),
+    t.append(h("tr", {}, ...cols.map(([k, l]) => h("th", { class: "sort" + (["ex", "em", "docs", "nug", "v", "r"].includes(k) ? " n" : ""), "data-tip": colTip[k], text: l + (qlState.sort === k ? (qlState.dir > 0 ? " ▲" : " ▼") : ""),
       onclick: () => { qlState.dir = qlState.sort === k ? -qlState.dir : (["v", "r", "nug", "ex", "em", "docs"].includes(k) ? -1 : 1); qlState.sort = k; draw(); } }))));
     for (const q of rows) {
       const e = EI.questions[q], tq = TI.questions[q] || [];
@@ -533,9 +866,18 @@ function pageQ(m, q, anchor) {
     m.append(h("p", { class: "small", text: d.q.chapter }), h("p", { style: "font-size:15px", text: d.q.text }));
     const nv = d.nuggets.filter(n => n.imp === "vital").length;
     m.append(h("div", { class: "stats" },
-      h("span", { class: "stat" }, h("b", { text: e[2] }), " explicit references"), h("span", { class: "stat" }, h("b", { text: e[3] }), " embedded references"),
-      h("span", { class: "stat" }, h("b", { text: e[4] }), " documents"), h("span", { class: "stat" }, h("b", { text: d.nuggets.length }), ` gold nuggets (${nv} vital)`),
-      h("span", { class: "stat" }, "mean V_strict ", h("b", { text: fmt(e[5], 2) })), h("span", { class: "stat" }, "article recall jua S2 4k ", h("b", { text: fmt(e[6], 2) }))));
+      h("span", { class: "stat", "data-g": "explicit" }, h("b", { text: e[2] }), " explicit references"), h("span", { class: "stat", "data-g": "embedded" }, h("b", { text: e[3] }), " embedded references"),
+      h("span", { class: "stat", "data-tip": "distinct cited documents" }, h("b", { text: e[4] }), " documents"), h("span", { class: "stat", "data-g": "nugget" }, h("b", { text: d.nuggets.length }), ` gold nuggets (${nv} vital)`),
+      h("span", { class: "stat", "data-tip": "the share of the vital nuggets each generated answer states in full, averaged over every scored answer run of this question" }, "mean V_strict ", h("b", { text: fmt(e[5], 2) })),
+      h("span", { class: "stat", "data-tip": "the share of the cited articles in the context of the main retrieval setting: S2 chunks, jua embedding, 4k-token budget" }, "article recall jua S2 4k ", h("b", { text: fmt(e[6], 2) }))));
+    m.append(h("details", { class: "howto" }, h("summary", { text: "How to read this page" }), h("div", {},
+      rich("The sections follow the question through the pipeline, top to bottom. Open them one at a time; each starts with a blue box saying what it shows."),
+      pipeline(["question", "chunks", "ranking", "context", "answer"], { mini: true }),
+      h("ul", {},
+        rich("**Official answer** and **Gold nuggets**: the gold standard. The {{nugget|nuggets}} are the facts the answer contains; their two strips of coloured cells show, for every answer run, whether the answer (top) and its context (bottom) state the fact ({{label|labels}}: green yes, yellow partly, grey no, red contradicted).", "li"),
+        rich("**Referred documents** and **Gold segments by strategy**: the legal texts the answer cites ({{gold|gold references}}), and which {{chunk|chunks}} of each {{strategy}} hold them.", "li"),
+        rich("**Retrieval**: for each retrieval run (strategy × {{embedding}}), whether the cited texts and the nuggets reached the {{context}}, and the {{ranking}} itself.", "li"),
+        rich("**Answer generation**: every generated answer, its scores ({{V_strict}} and others), the exact prompt and context it was given, and the judge's label for each nugget.", "li")))));
     const secs = {
       answer: sec("q:answer", "Official answer", b => qAnswer(b, d), { open: true, id: "q-answer" }),
       nuggets: sec("q:nuggets", `Gold nuggets`, b => qNuggets(b, d), { open: true, id: "q-nuggets", sub: `${d.nuggets.length} nuggets, ${nv} vital` }),
@@ -578,7 +920,8 @@ function qAnswer(b, d) {
     pos = e;
   }
   ans.append(d.q.answer.slice(pos));
-  b.append(ans, h("p", { class: "small", text: "Highlighted: the source span of each gold nugget (number = nugget). Click one to open the nugget." }));
+  b.prepend(rich("The answer published by the Receita Federal, the gold standard of this question. The {{nugget|gold nuggets}} were drawn from it: each highlighted passage is the source of one nugget (the small number is the nugget's number). Click a highlight to open that nugget below.", "div", { class: "what" }));
+  b.append(ans);
 }
 
 // ---------------------------------------------------------------- nuggets
@@ -613,10 +956,12 @@ function runsOf(d) {
 }
 function qNuggets(b, d) {
   if (!d.nuggets.length) { b.append(h("p", { class: "small", text: "No nuggets." })); return; }
-  b.append(h("div", { class: "what", html: "One gold nugget per row; open one for its details. After each nugget, two strips of labels (green support, yellow partial support, grey not support, red contradicts; hover a cell for the run): " +
-    "<b>ANSWERS</b>, the nugget judged in every scored final answer, in the order of the Answer generation section; " +
-    "<b>RETRIEVAL</b>, the nugget judged in the context those answers were generated from (the ranking cut at the token budget): each cell sits under, and spans, the answers of its context (same embedding, strategy and budget; one answer per generator), so the two strips line up. Gaps separate the contexts; closed book has no context (blank); the oracle (gold texts) and the wrong-context control have a dashed outline; a grey cell is a context not judged for this question; a trailing +N counts judged contexts with no answer run here (the 2k / 8k pilot contexts: see the Retrieval section). " +
-    "Supported in the context but not in the answer: a generation miss; missing from the context: a retrieval miss. Not every context was judged on every question (the 2k / 8k budgets, S2c, S3 and S4 only on the pilot sample of 30)." }));
+  b.append(h("div", { class: "what" },
+    rich("One {{nugget|gold nugget}} (a fact of the official answer) per row, marked {{vital|vital or okay}}; open a row for its details. The two strips after each nugget show where the fact was found, one small cell per scored text ({{label|labels}}: green support, yellow partial, grey not supported, red contradicted; hover a cell for its run):", "span"),
+    h("ul", { style: "margin:4px 0 0" },
+      rich("**ANSWERS**: the nugget judged in every generated answer of this question, in the order of the Answer generation section.", "li"),
+      rich("**RETRIEVAL**: the nugget judged in the context those answers were generated from ({{ctxsupport|context support}}). Each cell spans the answers that share its context (one per generator), so the two strips line up. Gaps separate the contexts; closed book has no context (blank); the {{oracle}} and the {{wrong|wrong context}} have a dashed outline; a grey cell was not judged; a trailing +N counts judged contexts with no answer run on this question (the 2k / 8k contexts, answered only on the pilot sample: see the Retrieval section).", "li"),
+      rich("Reading them together: supported in the context but not in the answer is a {{gen miss|generation miss}}; missing from the context is a retrieval miss.", "li"))));
   const or4 = d.ctxsup["oracle_budget4000"], or16 = d.ctxsup["oracle_budget16000"];
   const runs = runsOf(d), rctx = retCtxOf(d), groups = ctxGroups(runs);
   const firstOfGroup = new Set(); { let j = 0; for (const g of groups) { if (j) firstOfGroup.add(j); j += g.n; } }
@@ -639,7 +984,7 @@ function qNuggets(b, d) {
             : miniCell("-", `${what}: not judged for this question`, { span: g.n, first });
         })),
         extraCtx.length ? h("span", { class: "small muted", style: "font-size:10px;cursor:help", text: `+${extraCtx.length}`,
-          title: `${extraCtx.length} more judged contexts without answer runs in the explorer (pilot-only runs are not loaded): ` +
+          title: `${extraCtx.length} more judged contexts without an answer run for this question in the explorer (their answers exist only for the pilot sample): ` +
             extraCtx.map(k => `${ctxLabel(k)} ${LAB_NAME[(d.ctxsup[k][i] || ["-"])[0]]}`).join("; ") + ". See Retrieval → Gold nuggets in the retrieved context (budget selector)." }) : null));
     b.append(sec(null, h("span", {}, `${i + 1}. `, impBadge(n), " ", h("span", { class: "plain", text: n.text })), body => {
       body.append(h("p", { class: "small mono", text: `${n.id} · ${n.cat}${n.values.length ? " · values " + n.values.join(", ") : ""}${n.stab != null ? ` · found by ${n.stab}/3 model families` : ""}` }));
@@ -749,19 +1094,20 @@ function ctxMark(r, bi) {
 const runName = k => { const [e, s] = k.split("|"); return `${s} · ${EMB_SHORT[e]}`; };
 function qRet(b, d, x) {
   const lvBox = h("div", { class: "opts" }), bBox = h("div", { class: "opts" }), body = h("div");
-  b.append(h("div", { class: "controls" }, ctl("Gold level", lvBox), ctl("Context budget (marks in the rankings)", bBox)), body);
+  b.append(h("div", { class: "what" }, rich("What retrieval gave this question, before any generator. One row per retrieval run: a {{strategy}} (S1–S4) with an {{embedding}} (jua or Gemini). **Gold level** sets what counts as retrieving a cited text (the cited document, article or exact {{level:provision|provision}}); **context budget** sets the size of the {{context}} the ranking is cut to. The table gives this question's numbers (hover a column header for its definition; 1 = everything retrieved). Below: which nuggets each context states, the first rank at which each cited text appears, and each run's full ranking.", "span")),
+    h("div", { class: "controls" }, ctl("Gold level", lvBox, "level"), ctl("Context budget (also marks the rankings)", bBox, "budget")), body);
   const keys = TI.retrieval_runs.filter(k => d.ret[k]);
   const draw = () => {
     body.innerHTML = "";
     const lv = qState.retLevel, bi = BUDGETS.indexOf(qState.budget);
     // metrics table
     const t = h("table", { class: "t" });
-    t.append(h("tr", {}, h("th", { text: "run" }), ...BUDGETS.map(bb => h("th", { class: "n", text: `recall ${bb / 1000}k`, title: "share of gold items hit by the context of this budget" })),
-      ...(lv === "provision" ? [h("th", { class: "n", text: `full ${qState.budget / 1000}k`, title: "share hit in full (not only a sub-unit)" })] : []),
-      ...EI.unit_k.filter(k => [1, 5, 10, 100].includes(k)).map(k => h("th", { class: "n", text: `R@${k}`, title: `recall in the first ${k} distinct units` })),
-      h("th", { class: "n", text: "MRR" }), h("th", { class: "n", text: "nDCG@10" }), h("th", { class: "n", text: `ctx prec. ${qState.budget / 1000}k`, title: "share of the context's tokens in texts that hit a gold item" }),
-      h("th", { class: "n nugh", text: `nuggets V_strict ${qState.budget / 1000}k`, title: "gold nuggets in the context: share of the vital nuggets the judge finds fully supported by the context of this budget (nuggets.py ctxsupport). n.j.: this context was not judged for this question" }),
-      h("th", { class: "n nugh", text: `nuggets A_strict ${qState.budget / 1000}k`, title: "the same over all nuggets (vital and okay)" })));
+    t.append(h("tr", {}, h("th", { text: "run", "data-tip": "retrieval run: strategy · embedding" }), ...BUDGETS.map(bb => h("th", { class: "n", text: `recall ${bb / 1000}k`, "data-tip": `recall in the ${bb / 1000}k-token context: the share of this question's gold ${lv === "document" ? "documents" : lv + "s"} hit${lv === "provision" ? " in full" : ""} by the context of this budget` })),
+      ...(lv === "provision" ? [h("th", { class: "n", text: `all ${qState.budget / 1000}k`, "data-tip": `all gold retrieved at ${qState.budget / 1000}k: 1 if every gold provision of this question is hit in full by the context of this budget, else 0` })] : []),
+      ...EI.unit_k.filter(k => [1, 5, 10, 100].includes(k)).map(k => h("th", { class: "n", text: `R@${k}`, "data-tip": `recall in the first ${k} distinct ${lv === "provision" ? "units" : lv + "s"} of the ranking (unit view, independent of chunk length)` })),
+      thg("MRR", "m:mrr", { class: "n" }), thg("nDCG@10", "m:ndcg@10", { class: "n" }), h("th", { class: "n", text: `ctx prec. ${qState.budget / 1000}k`, "data-tip": `context precision at ${qState.budget / 1000}k: the share of the context's tokens in texts that hit a gold item` }),
+      h("th", { class: "n nugh", text: `nuggets V_strict ${qState.budget / 1000}k`, "data-tip": "context support: the share of the vital nuggets the judge finds fully stated by the context of this budget (no generator involved). n.j. = this context was not judged for this question (no retrieval context at 1k or 16k was judged)" }),
+      h("th", { class: "n nugh", text: `nuggets A_strict ${qState.budget / 1000}k`, "data-tip": "the same over all nuggets (vital and okay)" })));
     let anyRow = false;
     for (const k of keys) {
       const mm = x.ret[k]?.[lv];
@@ -866,7 +1212,10 @@ function qGen(b, d, x) {
   if (!runs.length) { b.append(h("p", { class: "small", text: "No scored answer." })); return; }
   b.append(h("div", { class: "what", text: "Each generator answered from one context (retrieved with a strategy and budget, the oracle gold articles, a wrong context, or none). The judge (Gemini 3.8 Flash, prompt assign_v2) labelled every gold nugget against the answer. V_strict: share of vital nuggets supported; V: with partial credit; W: all nuggets, vital weight 1, okay 0.5. Open a run for its context, prompt, answer and labels." }));
   const t = h("table", { class: "t" });
-  t.append(h("tr", {}, ...["generator", "context", "", "V_strict", "V", "W", "A_strict", "S", "P", "N", "C"].map((c, i) => h("th", { class: i > 2 ? "n" : "", text: c }))));
+  const gtips = { generator: "generator", context: "{the context given: a retrieved context (strategy, budget, embedding), the oracle, closed book or a wrong context", V_strict: "V_strict", V: "V", W: "W", A_strict: "A_strict",
+    S: "{number of nuggets labelled support", P: "{number of nuggets labelled partial support", N: "{number of nuggets labelled not support", C: "{number of nuggets labelled contradicts" };
+  t.append(h("tr", {}, ...["generator", "context", "", "V_strict", "V", "W", "A_strict", "S", "P", "N", "C"].map((c, i) => {
+    const g = gtips[c]; return h("th", { class: i > 2 ? "n" : "", text: c, "data-g": g && !g.startsWith("{") ? g : null, "data-tip": g && g.startsWith("{") ? g.slice(1) : null }); })));
   for (const k of runs) {
     const r = TI.runs.find(y => y.key === k), g = x.gen[k];
     t.append(h("tr", { class: "clk", onclick: () => reveal($("#gen-" + k.replace(/\W/g, "_"))) },
@@ -978,7 +1327,8 @@ function pageDocs(m) {
   const docs = Object.keys(EI.documents);
   const nq = d => new Set(EI.documents[d].refs.map(r => r[0])).size;
   m.append(h("h2", { text: `Corpus (${docs.length} documents)` }),
-    h("p", { class: "small", text: "Click a document for its segmentation by strategy and the questions that cite it. Chunk counts per strategy; questions: distinct questions citing the document, then references by origin." }));
+    rich("The legal documents cited by the official answers: the {{corpus}} the retriever searches. **Click a row** to see the questions that cite the document and, article by article, how each {{strategy}} cuts it into {{chunk|chunks}}.", "p", { class: "lead" }),
+    h("p", { class: "hint", text: "Hover a column header for its definition; click it to sort. The S1–S4 columns count the chunks each strategy makes of the document." }));
   const inp = h("input", { type: "search", placeholder: "id or title…", value: dlState.f, style: "width:260px" });
   const kBox = h("div", { class: "opts" }), cBox = h("div", { class: "opts" });
   const box = h("div", { class: "tablewrap", style: "max-height:calc(100vh - 230px)" });
@@ -994,7 +1344,10 @@ function pageDocs(m) {
         (dlState.cited === "all" || (dlState.cited === "cited") === (e.refs.length > 0)); });
     rows.sort((a, b) => { const x = val(a, dlState.sort), y = val(b, dlState.sort); return (x < y ? -1 : x > y ? 1 : 0) * dlState.dir || (a < b ? -1 : 1); });
     const t = h("table", { class: "t" });
-    t.append(h("tr", {}, ...cols.map(([k, l]) => h("th", { class: "sort" + (num.includes(k) ? " n" : ""), style: STRATS.includes(k) ? `color:${scol(k)}` : "", text: l + (dlState.sort === k ? (dlState.dir > 0 ? " ▲" : " ▼") : ""),
+    const colTip = { id: "the document's title and its file stem", date: "date of the document", kind: "statutory (structured in articles) or non-statutory", files: "number of files: the main text plus one per annex",
+      arts: "number of articles", q: "number of distinct questions that cite the document", ex: "references from the legal-basis notes of the answers (explicit)", em: "references inside the answer texts (embedded)" };
+    t.append(h("tr", {}, ...cols.map(([k, l]) => h("th", { class: "sort" + (num.includes(k) ? " n" : ""), style: STRATS.includes(k) ? `color:${scol(k)}` : "",
+      "data-g": STRATS.includes(k) ? k : null, "data-tip": STRATS.includes(k) ? `number of ${k} chunks of this document` : colTip[k], text: l + (dlState.sort === k ? (dlState.dir > 0 ? " ▲" : " ▼") : ""),
       onclick: () => { dlState.dir = dlState.sort === k ? -dlState.dir : (num.includes(k) ? -1 : 1); dlState.sort = k; draw(); } }))));
     for (const d of rows) {
       const e = EI.documents[d];
@@ -1007,7 +1360,7 @@ function pageDocs(m) {
     box.innerHTML = ""; box.append(t);
   };
   inp.oninput = () => { dlState.f = inp.value; draw(); };
-  chips(kBox, ["all", "statutory", "non-statutory"], dlState, "kind", { onchange: draw });
+  chips(kBox, ["all", "statutory", "non-statutory"].map(v => ({ value: v, label: v, g: v === "all" ? null : "statutory" })), dlState, "kind", { onchange: draw });
   chips(cBox, [{ value: "all", label: "all" }, { value: "cited", label: "cited by a question" }, { value: "uncited", label: "not cited" }], dlState, "cited", { onchange: draw });
   draw();
 }
@@ -1036,6 +1389,12 @@ function pageDoc(m, doc, focus) {
     let focusArt = null, focusChunk = null;
     if (focus?.startsWith("c:")) { focusChunk = focus.slice(2); const c = DOCIDX[doc].get(focusChunk); focusArt = c ? (c[4] ? c[1] + "|" + c[4] : null) : null; }
     else if (focus) focusArt = model.units.find(u => u.art === focus)?.key || null;
+    m.append(h("details", { class: "howto" }, h("summary", { text: "How to read this page" }), h("div", {},
+      h("ul", {},
+        rich("**Questions that cite this document**: every {{explicit|explicit}} or {{embedded|embedded}} reference to it in the official answers; a row opens the question.", "li"),
+        rich("**Segmentation overview**: how many {{chunk|chunks}} each {{strategy}} makes of the document, and of which types.", "li"),
+        rich("**Structure**: one row per article, with the chunk count of each strategy (S1 one chunk per article; S2 adds one per caput, paragraph, inciso…). Open an article to read its chunks side by side.", "li"),
+        rich("**Chunks of one strategy**: the document exactly as that strategy's index holds it.", "li")))));
     const qsec = sec("d:questions", "Questions that cite this document", b => docQuestions(b, e), { open: true, sub: `${nq} questions, ${e.refs.length} references` });
     const ssec = sec("d:seg", "Segmentation overview", b => docOverview(b, D, model), { open: true, sub: "chunks per strategy and type" });
     const usec = sec("d:units", model.units.length ? "Structure: articles compared across strategies" : "Structure", b => docUnits(b, D, model, focusArt, focusChunk), { open: true, id: "d-units",
@@ -1204,7 +1563,7 @@ const KIND_LABEL = { experiment: "experiment", analysis: "analysis", method: "me
 const VERDICT = { supported: ["✓", "supported"], partly: ["◐", "partly supported"], not_supported: ["✗", "not supported"], method: ["⚙", "method check"] };
 const LEVEL_LABEL = { document: "document", article: "article", provision: "provision" };
 const METRIC_LABEL = {
-  recall: "recall", full_recall: "full-hit recall", partial_recall: "any-hit recall", hit: "hit (≥ 1 gold)", token_recall: "token recall",
+  recall: "recall", full_recall: "all gold retrieved", partial_recall: "any-hit recall", hit: "hit (≥ 1 gold)", token_recall: "token recall",
   item_coverage: "item coverage", context_precision: "context precision", token_precision: "token precision", noise_share: "noise share",
   scaffold_share: "scaffold share", context_tokens: "context tokens", context_texts: "context texts", mrr: "MRR", "ndcg@10": "nDCG@10",
   V_strict: "V_strict", V: "V", A_strict: "A_strict", W: "W", any_contradicts: "answers contradicting ≥ 1 fact", abstained: "abstained", answer_chars: "answer length (chars)",
@@ -1212,6 +1571,31 @@ const METRIC_LABEL = {
 const SLICE_LABEL = { all: "all questions", explicit: "explicit references", embedded: "embedded references", statutory: "statutory", non_statutory: "non-statutory",
   annex_A: "annexes", sub_article: "sub-article citations", whole_article: "whole-article citations" };
 const SVAR = { S1: "--s1", S2: "--s2", S3: "--s3", S2c: "--s4", S4: "--s5" };
+/** Metric name for a level: at the provision level, recall counts full hits only. */
+const mLabel = (m, level) => m === "recall" && level === "provision" ? "recall (full hit)" : (METRIC_LABEL[m] || m);
+const LEVEL_NOUN = { document: "cited documents", article: "cited articles", provision: "cited provisions" };
+/** One sentence on what a retrieval metric measures, for a level and view. */
+function mSentence(m, level, view) {
+  const items = LEVEL_NOUN[level] || "gold items";
+  const where = view === "unit" ? `the first k distinct ${level === "document" ? "documents" : "articles"} of the ranking` : "the context (the ranking cut at the token budget)";
+  return {
+    recall: `the share of each question's ${items} found in ${where}${level === "provision" ? ", whole (full hit)" : ""}, averaged over the questions`,
+    partial_recall: `the share of each question's ${items} found in ${where}, whole or in part, averaged over the questions`,
+    hit: `the share of questions with at least one of their ${items} in ${where}`,
+    full_recall: `the share of questions with all of their ${items} in ${where}${level === "provision" ? ", each in full" : ""}`,
+    token_recall: `the share of the ${items}' text (tokens) that appears in the context, long items weighing more`,
+    item_coverage: `the share of each of the ${items}' text that appears in the context, averaged with equal weight per item`,
+    context_precision: `the share of the context's tokens in texts that hit one of the ${items}`,
+    token_precision: `the share of the context's tokens that are text of the ${items} itself`,
+    noise_share: `the share of the context's tokens that are other content (lower is better)`,
+    scaffold_share: `the share of the context's tokens spent on prefixes, headings and repeated text (lower is better)`,
+    context_tokens: "the mean context size in tokens", context_texts: "the mean number of texts (chunks) in the context",
+    mrr: `1 ÷ the position of the first of the ${items} among the distinct ${level === "document" ? "documents" : "articles"} of the ranking, averaged over the questions`,
+    "ndcg@10": `how high the ${items} sit among the first 10 distinct ${level === "document" ? "documents" : "articles"}, relative to the best order`,
+  }[m] || gdef(METRIC_G(m));
+}
+const xAxisTitle = view => view === "unit" ? "k = number of distinct units kept from the top of the ranking" : "context size (token budget)";
+const yIsShare = m => !["context_tokens", "context_texts"].includes(m);
 const llmName = l => LLM_SHORT[l] || l;
 const cutLabel = c => c === "-" ? "" : (+c >= 1000 ? `${+c / 1000}k` : c);
 const xRouteLabel = p => !p[1] ? "Results summary" : p[1] === "data" ? `Data: ${p[2] || ""}` : p[1] === "all" || p[1].startsWith("c:") ? "Conclusions" : short(XE[p[1]]?.title || p[1], 30);
@@ -1275,8 +1659,8 @@ const sv = (tag, attrs = {}, ...kids) => { const e = document.createElementNS(SV
 function niceStep(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p; return 10 * p; }
 
 /** Line chart, categorical x. series: [{name, cssVar, values: [y|null per x]}]. */
-function lineChart(xLabels, series, { yMax = null, yFmt = v => v.toFixed(2), height = 220, xTitle = "" } = {}) {
-  const W = 520, H = height, L = 40, R = 52, T = 10, B = xTitle ? 34 : 22;
+function lineChart(xLabels, series, { yMax = null, yFmt = v => v.toFixed(2), height = 220, xTitle = "", yTitle = "", tipHead = null } = {}) {
+  const W = 520, H = height, L = yTitle ? 54 : 40, R = 52, T = 10, B = xTitle ? 34 : 22;
   const all = series.flatMap(s => s.values).filter(v => v != null);
   const top = Math.max(...all, 0) * 1.04 || 1, step = niceStep(top / 4), nT = Math.ceil(top / step);
   const ymax = yMax ?? step * nT;
@@ -1290,6 +1674,7 @@ function lineChart(xLabels, series, { yMax = null, yFmt = v => v.toFixed(2), hei
   }
   xLabels.forEach((l, i) => svg.append(sv("text", { x: x(i), y: H - B + 15, "text-anchor": "middle" }, l)));
   if (xTitle) svg.append(sv("text", { x: (L + W - R) / 2, y: H - 3, "text-anchor": "middle" }, xTitle));
+  if (yTitle) svg.append(sv("text", { x: 0, y: 0, "text-anchor": "middle", transform: `translate(11,${(T + H - B) / 2}) rotate(-90)` }, yTitle));
   const ends = [];
   for (const s of series) {
     const pts = s.values.map((v, i) => v == null ? null : [x(i), y(v)]);
@@ -1314,7 +1699,7 @@ function lineChart(xLabels, series, { yMax = null, yFmt = v => v.toFixed(2), hei
     let i = 0, best = 1e9; xLabels.forEach((_, j) => { const dd = Math.abs(x(j) - sx); if (dd < best) { best = dd; i = j; } });
     cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.style.display = "";
     const rows = series.map(s => [s, s.values[i]]).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
-    tip.innerHTML = ""; tip.append(h("div", { class: "small", text: xLabels[i] + (xTitle ? " " + xTitle : "") }),
+    tip.innerHTML = ""; tip.append(h("div", { class: "small", text: tipHead ? tipHead(i) : xLabels[i] + (xTitle ? " · " + xTitle : "") }),
       ...rows.map(([s, v]) => h("div", { class: "tr" }, h("span", { class: "sw", style: `background:var(${s.cssVar})` }), h("span", { text: s.name }), h("b", { style: "margin-left:auto", text: yFmt(v) }))));
     tip.style.display = "block";
     const px = x(i) * r.width / W;
@@ -1331,22 +1716,25 @@ function forestTable(rows, { labels = ["Comparison"], aLabel = "a", bLabel = "b"
   const ext = Math.max(0.01, ...rows.flatMap(r => [Math.abs(r.lo ?? r.diff ?? 0), Math.abs(r.hi ?? r.diff ?? 0)])) * 1.1;
   const sx = v => 6 + (v + ext) / (2 * ext) * 228;
   const t = h("table", { class: "t" });
-  t.append(h("tr", {}, ...labels.map(l => h("th", { text: l })), h("th", { class: "n", text: "n" }), h("th", { class: "n", text: aLabel }), h("th", { class: "n", text: bLabel }),
-    h("th", { class: "n", text: "b − a" }), h("th", { class: "n", text: "95% CI" }), h("th", { class: "n", text: "p" }), cluster ? h("th", { class: "n", text: "cluster CI", title: "chapter-cluster bootstrap" }) : null,
-    h("th", { class: "c", html: `<span title="0 at the centre line; the scale is shared by the rows">−${ext.toFixed(2)} · 0 · +${ext.toFixed(2)}</span>` })));
+  t.append(h("tr", {}, ...labels.map(l => h("th", { text: l, "data-tip": l === "Comparison" ? "a → b: the two conditions compared on the same questions; the difference is b − a" : null })), thg("n", "n", { class: "n" }),
+    h("th", { class: "n", text: aLabel === "a" ? "mean a" : aLabel, "data-tip": "mean of condition a over these questions" }), h("th", { class: "n", text: bLabel === "b" ? "mean b" : bLabel, "data-tip": "mean of condition b over the same questions" }),
+    thg("b − a", "paired", { class: "n" }), thg("95% CI", "ci", { class: "n" }), thg("p", "p", { class: "n" }), cluster ? thg("cluster CI", "cluster", { class: "n" }) : null,
+    h("th", { class: "c", "data-tip": "the difference b − a (dot) and its 95% CI (bar). Centre line: no difference; right of it, b is higher. Filled dot: the CI excludes 0. The scale is shared by the rows.", html: `−${ext.toFixed(2)} · 0 · +${ext.toFixed(2)}` })));
   for (const r of rows) {
     const sig = r.lo != null && r.hi != null && (r.lo > 0 || r.hi < 0);
     const svg = sv("svg", { viewBox: "0 0 240 18", preserveAspectRatio: "none" },
       sv("line", { x1: sx(0), x2: sx(0), y1: 0, y2: 18, style: "stroke:var(--axis);stroke-width:1" }));
     if (r.lo != null && r.hi != null) svg.append(sv("line", { x1: sx(r.lo), x2: sx(r.hi), y1: 9, y2: 9, style: "stroke:var(--ink-2);stroke-width:2;stroke-linecap:round" }));
     if (r.diff != null) svg.append(sv("circle", { cx: sx(r.diff), cy: 9, r: 4.5, style: sig ? "fill:var(--accent);stroke:var(--surface);stroke-width:1.5" : "fill:var(--surface);stroke:var(--accent);stroke-width:2" }));
-    t.append(h("tr", { class: sig ? "sig" : "", title: sig ? "the 95% CI excludes 0" : "the 95% CI includes 0" },
+    const verdict = r.diff == null ? "" : sig ? (r.diff > 0 ? "b is higher; the 95% CI excludes 0, so the difference is unlikely to be chance" : "b is lower; the 95% CI excludes 0, so the difference is unlikely to be chance") : "the 95% CI includes 0: no clear difference";
+    t.append(h("tr", { class: sig ? "sig" : "", "data-tip": `${r.label.filter(Boolean).join(" · ")}\nb − a = ${fmtSigned(r.diff, digits)} (95% CI ${r.lo == null ? "—" : fmtSigned(r.lo, digits) + " … " + fmtSigned(r.hi, digits)}, p ${fmtP(r.p)}, n = ${r.n ?? "—"}): ${verdict}.` },
       ...r.label.map(c => h("td", {}, c)), h("td", { class: "n", text: r.n ?? "—" }), h("td", { class: "n", text: fmt(r.mean_a, digits) }), h("td", { class: "n", text: fmt(r.mean_b, digits) }),
       h("td", { class: "n dv", text: fmtSigned(r.diff, digits) }), h("td", { class: "n small", text: r.lo == null ? "—" : `${fmtSigned(r.lo, digits)} … ${fmtSigned(r.hi, digits)}` }),
       h("td", { class: "n", text: fmtP(r.p) }), cluster ? h("td", { class: "n small", text: r.clo == null ? "—" : `${fmtSigned(r.clo, digits)} … ${fmtSigned(r.chi, digits)}` }) : null,
       h("td", { class: "forest" }, svg)));
   }
-  return h("div", { class: "tablewrap free" }, t);
+  return h("div", {}, h("div", { class: "tablewrap free" }, t),
+    h("div", { class: "hint", html: "Each row: condition <b>b</b> minus condition <b>a</b>, averaged over the same questions. ● filled dot and <b>bold</b> difference: the 95% CI excludes 0 (a real difference); ○ hollow: it includes 0 (no clear difference). Hover a row for a sentence." }));
 }
 
 // ---- data access
@@ -1392,28 +1780,45 @@ function blockNuggetset() {
     h("span", { class: "stat" }, "per question: median ", h("b", { text: n.per_q_median }), `, ${n.per_q_min}–${n.per_q_max}`)),
     h("p", { class: "small", text: "Categories: " + cats }));
 }
+/** Caption of a retrieval chart or table: what is on each axis, for which questions. */
+function retCaption(embs, level, view, slice, metric, n) {
+  embs = [].concat(embs);
+  return h("div", { class: "chartsub" },
+    h("b", { text: mLabel(metric, level) + ": " }), mSentence(metric, level, view) + ". ",
+    term(view === "unit" ? "view:unit" : "view:budget", view === "unit" ? "Unit view" : "Budget view"), view === "unit" ? " (the ranking cut after the first k distinct units)" : " (the context the generator receives)", " · ",
+    term("level:" + level, LEVEL_LABEL[level] + " level"), " · ", term(embs.length === 1 ? embs[0] : "embedding", embs.map(e => EMB_SHORT[e] || e).join(" and ") + " embedding"), " · ",
+    term("slice:" + (slice || "all"), SLICE_LABEL[slice || "all"] || slice), n ? ` · ${n} questions` : "", ". One line per ", term("strategy", "strategy"), ".");
+}
+const retN = (emb, level, view, slice, metric) => XD.retrieval_n?.[emb]?.[level]?.[view]?.[slice || "all"]?.[metric] ?? null;
+function retChart(emb, level, view, slice, metric, strategies, { title = null } = {}) {
+  const { cuts, series } = retSeries(emb, level, view, slice || "all", metric, strategies);
+  const pct = yIsShare(metric);
+  return lineChart(cuts.map(cutLabel), series, { yFmt: v => pct ? v.toFixed(2) : v.toFixed(0), xTitle: xAxisTitle(view), yTitle: title || mLabel(metric, level),
+    tipHead: i => `${mLabel(metric, level)} at ${view === "unit" ? "k = " + cuts[i] : cutLabel(cuts[i]) + " tokens"} (${EMB_SHORT[emb] || emb})` });
+}
 function blockRetrievalCurve(b) {
   const panels = h("div", { class: "panels" });
   let leg = null;
   for (const emb of b.embeddings) {
-    const { cuts, series } = retSeries(emb, b.level, b.view, b.slice || "all", b.metric, b.strategies);
+    const { series } = retSeries(emb, b.level, b.view, b.slice || "all", b.metric, b.strategies);
     leg = leg || series;
-    const pct = !["context_tokens", "context_texts"].includes(b.metric);
     panels.append(h("div", { class: "panel" },
-      b.embeddings.length > 1 ? h("div", { class: "pt", text: EMB_SHORT[emb] || emb }) : null,
-      lineChart(cuts.map(cutLabel), series, { yFmt: v => pct ? v.toFixed(2) : v.toFixed(0), xTitle: b.view === "budget" ? "token budget" : "k" })));
+      b.embeddings.length > 1 ? h("div", { class: "pt", text: (EMB_SHORT[emb] || emb) + " embedding" }) : null,
+      retChart(emb, b.level, b.view, b.slice, b.metric, b.strategies)));
   }
-  const vt = sec(null, "values", bb => {
+  const vt = sec(null, "values (table)", bb => {
     const t = h("table", { class: "t" });
     const rows = b.embeddings.flatMap(emb => { const r = retSeries(emb, b.level, b.view, b.slice || "all", b.metric, b.strategies); return r.series.map(s => [emb, s, r.cuts]); });
     const cuts = rows[0]?.[2] || [];
-    t.append(h("tr", {}, h("th", { text: "Embedding" }), h("th", { text: "Strategy" }), ...cuts.map(c => h("th", { class: "n", text: cutLabel(c) }))));
-    for (const [emb, s] of rows) t.append(h("tr", {}, h("td", { text: EMB_SHORT[emb] }), h("td", { text: s.name }), ...s.values.map(v => h("td", { class: "n", text: fmt(v, 3) }))));
+    t.append(h("tr", {}, thg("Embedding", "embedding"), thg("Strategy", "strategy"), ...cuts.map(c => h("th", { class: "n", text: cutLabel(c), "data-tip": b.view === "unit" ? `first ${c} distinct units` : `context of ${(+c).toLocaleString("en")} tokens` }))));
+    for (const [emb, s] of rows) t.append(h("tr", {}, h("td", { text: EMB_SHORT[emb] }), h("td", { "data-g": s.name, text: s.name }), ...s.values.map(v => h("td", { class: "n", text: fmt(v, 3) }))));
     bb.append(h("div", { class: "tablewrap free" }, t));
   }, { level: 3 });
-  return h("div", {}, h("div", { class: "small muted", text: `${METRIC_LABEL[b.metric] || b.metric} · ${LEVEL_LABEL[b.level]} level · ${b.view} view · ${SLICE_LABEL[b.slice || "all"] || b.slice}` }),
-    legend(leg || []), panels, vt);
+  return h("div", {}, retCaption(b.embeddings, b.level, b.view, b.slice, b.metric, retN(b.embeddings[0], b.level, b.view, b.slice, b.metric)),
+    strategyLegend(leg || []), panels, h("div", { class: "hint", text: "Hover the chart for the exact values; the table below holds the same numbers." }), vt);
 }
+/** Legend with each strategy's definition on hover. */
+const strategyLegend = series => h("div", { class: "lg" }, ...series.map(s => h("span", { "data-g": GLOSS[s.name] ? s.name : null }, h("span", { class: "sw", style: `background:var(${s.cssVar})` }), s.name)));
 function blockRetrievalPairs(b) {
   const rows = [];
   for (const emb of b.embeddings) for (const [a, bb] of b.pairs) for (const c of b.cutoffs) {
@@ -1423,14 +1828,16 @@ function blockRetrievalPairs(b) {
     rows.push({ label: [lab, c === "-" ? "" : cutLabel(c)], ...r });
   }
   if (!rows.length) return h("p", { class: "warnbox", text: "No comparison rows match." });
-  return h("div", {}, h("div", { class: "small muted", text: `${METRIC_LABEL[b.metric] || b.metric} · ${LEVEL_LABEL[b.level]} level · ${b.view} view · ${b.embeddings.map(embOf).join(", ")} · paired bootstrap CI, permutation p` }),
+  return h("div", {}, h("div", { class: "chartsub" }, h("b", { text: `Paired difference in ${mLabel(b.metric, b.level)}` }), ` (${mSentence(b.metric, b.level, b.view)}), b − a on the same questions; `,
+      term("level:" + b.level, LEVEL_LABEL[b.level] + " level"), " · ", term(b.view === "unit" ? "view:unit" : "view:budget", b.view + " view"), " · ", b.embeddings.map(embOf).join(", "), ". ", term("ci", "95% CI"), " from a paired bootstrap, ", term("p", "p"), " from a permutation test."),
     forestTable(rows, { labels: ["Comparison", b.view === "budget" ? "Budget" : ""] }));
 }
 function blockAnswerPairs(b) {
   const rows = b.data.map(r => ({ ...r, label: [llmName(r.llm), `${ctxLabel(r.a)} → ${ctxLabel(r.b)}`, r.tag || ""] }));
   const tagged = rows.some(r => r.tag);
   rows.forEach(r => { if (!tagged) r.label.pop(); });
-  return h("div", {}, h("div", { class: "small muted", text: `${METRIC_LABEL[b.metric] || b.metric}, paired by question · ${{ primary: "primary nugget set", slices: "nugget subsets", crossset: "other nugget sets", judge: "second judge" }[b.source || "primary"]}` }),
+  return h("div", {}, h("div", { class: "chartsub" }, h("b", { text: `Paired difference in ${METRIC_LABEL[b.metric] || b.metric}` }), ` (${gdef(b.metric).replace(/\.$/, "")}): the same generator answered the same questions from context a and from context b; b − a averaged over the questions. `,
+      `Scored with ${{ primary: "the primary nugget set (gold-v0-auto, judge Gemini 3.8 Flash)", slices: "subsets of the nuggets", crossset: "other nugget sets", judge: "a second judge" }[b.source || "primary"]}. `, term("ci", "95% CI"), ", ", term("p", "p"), " and ", term("cluster", "cluster CI"), " as in the glossary."),
     forestTable(rows, { labels: ["Generator", "Comparison", tagged ? (b.source === "slices" ? "Subset" : "Nugget set") : null].filter(Boolean), cluster: true }));
 }
 function blockRunsGrid(b) {
@@ -1439,7 +1846,7 @@ function blockRunsGrid(b) {
   for (const metric of b.metrics) {
     const ctxs = b.contexts.filter(c => b.llms.some(l => { const r = runRow(l, c); return r && (!want || want.includes(r.n)); }));
     const t = h("table", { class: "t" });
-    t.append(h("tr", {}, h("th", { text: "Generator" }), ...ctxs.map(c => h("th", { class: "n", text: ctxLabel(c) }))));
+    t.append(h("tr", {}, thg("Generator", "generator"), ...ctxs.map(c => h("th", { class: "n", text: ctxLabel(c), "data-tip": ctxTip(c) }))));
     for (const l of b.llms) {
       const cells = ctxs.map(c => { const r = runRow(l, c); return r && (!want || want.includes(r.n)) ? r : null; });
       if (!cells.some(Boolean)) continue;
@@ -1447,13 +1854,19 @@ function blockRunsGrid(b) {
         metric === "V_strict" || metric === "V" || metric === "W" || metric === "A_strict" ? heatTd(r[metric], 3, `${r.n} questions`) :
           h("td", { class: "n", text: metric === "answer_chars" ? fmt(r[metric], 0) : fmtPct(r[metric]), title: `${r.n} questions` }))));
     }
-    box.append(h("div", { class: "small muted", style: "margin-top:4px", text: METRIC_LABEL[metric] || metric }), h("div", { class: "tablewrap free" }, t));
+    box.append(h("div", { class: "chartsub", style: "margin-top:4px" }, h("b", { text: (METRIC_LABEL[metric] || metric) + ": " }), gdef(metric) + " One row per generator, one column per context; each cell is the mean over the questions of that run (hover for n). Darker green = higher."), h("div", { class: "tablewrap free" }, t));
   }
   return box;
 }
+/** A glossary key for a free-form column label of a catalog table (first keyword that matches). */
+const LABEL_G = [[/^n$/i, "n"], [/^p( |$)/i, "p"], [/cluster/i, "cluster"], [/\bCI\b/, "ci"], [/V_strict/, "V_strict"], [/A_strict/, "A_strict"], [/^W$/, "W"], [/^V$/, "V"],
+  [/full hit|\bfull\b/i, "full hit"], [/coverage/i, "m:item_coverage"], [/token recall/i, "m:token_recall"], [/token precision/i, "m:token_precision"], [/noise/i, "m:noise_share"],
+  [/context precision/i, "m:context_precision"], [/any.hit/i, "m:partial_recall"], [/recall/i, "m:recall"], [/MRR/, "m:mrr"], [/nDCG/i, "m:ndcg@10"], [/generator/i, "generator"],
+  [/embedding/i, "embedding"], [/strategy/i, "strategy"], [/contradict/i, "any_contradicts"], [/support/i, "ctxsupport"], [/oracle/i, "oracle"], [/closed/i, "closed_book"]];
+const labelG = l => (LABEL_G.find(([re]) => re.test(l)) || [])[1] || null;
 function blockTable(b) {
   const d = b.data, t = h("table", { class: "t" });
-  t.append(h("tr", {}, ...d.labels.map((l, i) => h("th", { class: isNum(d.formats[i]) ? "n" : "", text: l }))));
+  t.append(h("tr", {}, ...d.labels.map((l, i) => h("th", { class: isNum(d.formats[i]) ? "n" : "", text: l, "data-g": labelG(l) }))));
   for (const r of d.rows) t.append(h("tr", {}, ...r.map((v, i) => h("td", { class: isNum(d.formats[i]) ? "n" : "", text: fmtCell(v, d.formats[i]) }))));
   return h("div", { class: "tablewrap free" }, t);
 }
@@ -1510,7 +1923,7 @@ function blockStrategySummary(b) {
   const R = RET()["jua-4b-mixed"], g = (lv, m) => s => R?.[lv]?.budget?.all?.[m]?.[s]?.["4000"] ?? null;
   const cols = [
     ["Article recall", g("article", "recall"), true, "share of the cited articles in the context (any chunk of the article counts)"],
-    ["Provision recall (full hit)", g("provision", "full_recall"), true, "share of the cited provisions held in full by a context chunk"],
+    ["Provision recall (full hit)", g("provision", "recall"), true, "share of the cited provisions held in full by a context chunk"],
     ["Provision token recall", g("provision", "token_recall"), true, "share of the cited provisions' tokens in the context"],
     ["Noise share", g("provision", "noise_share"), false, "share of the context tokens that are off-gold content (lower is better)"],
     ["Context nugget support", s => { const r = XD.ctxsupport.rows.find(x => x[0] === `${s}_budget4000`); return r ? r[XD.ctxsupport.cols.indexOf("V_strict")] : null; }, true,
@@ -1678,12 +2091,15 @@ function blockLevelsTable(b) {
 
 // ---- summary page and tabs
 function xTabs(cur) {
-  return h("nav", { class: "xtabs" }, ...[["#/x", "Summary"], ["#/x/all", "Conclusions & timelines"], ["#/x/data/retrieval", "Retrieval data"], ["#/x/data/answers", "Answer data"]]
-    .map(([r, l]) => h("a", { href: r, class: r === cur ? "on" : "", text: l })));
+  return h("nav", { class: "xtabs" }, ...[["#/x", "Summary", "the five main results, one chart or table each"], ["#/x/all", "Conclusions & timelines", "what was concluded, and every experiment in the order it was run"],
+    ["#/x/data/retrieval", "Retrieval data", "every retrieval number (no LLM): did the cited texts or the answer's facts reach the context?"], ["#/x/data/answers", "Answer data", "every scored answer run, and paired comparisons between two runs"]]
+    .map(([r, l, t]) => h("a", { href: r, class: r === cur ? "on" : "", text: l, "data-tip": t })));
 }
 function pageXSummary(m) {
   const S = XD.catalog.summary;
-  m.append(xTabs("#/x"), h("h2", { text: "Experiments: the main results" }), md(S.intro));
+  m.append(xTabs("#/x"), h("h2", { text: "Experiments: the main results" }), md(S.intro),
+    rich("New to the study? The <a href='#/about'>About</a> page explains the setup in two minutes (link in the header), and every dotted-underlined word, column header and (?) has its definition on hover. Main terms: {{strategy|segmentation strategy}} (S1–S4), {{embedding}}, {{context}} and {{budget|token budget}}, {{gold|gold references}}, {{nugget|gold nuggets}}, {{V_strict}}, {{paired|paired comparison}}.", "p", { class: "hint" }),
+    pipeline(["ranking", "context", "answer"], { mini: true }));
   const toc = h("ol", { class: "xtoc" });
   m.append(toc);
   S.headlines.forEach((hl, i) => {
@@ -1699,8 +2115,10 @@ function pageXSummary(m) {
 }
 
 // ---- pages
-const kindPill = k => h("span", { class: "kind", text: KIND_LABEL[k] || k });
-const verdictPill = v => h("span", { class: "verdict " + v, title: VERDICT[v][1] }, VERDICT[v][0], " ", VERDICT[v][1]);
+const KIND_TIP = { experiment: "a new run that tests a hypothesis", analysis: "a new look at results that already existed (no new runs)", "method change": "a change of method or of the data (a fix), with its effect", method: "a change of method or of the data (a fix), with its effect", control: "a control condition, to check the setup" };
+const kindPill = k => h("span", { class: "kind", text: KIND_LABEL[k] || k, "data-tip": KIND_TIP[k] || KIND_TIP[KIND_LABEL[k]] || null });
+const VERDICT_TIP = { supported: "the evidence supports this conclusion", partly: "partly supported, or true for some generators only", not_supported: "a hypothesis the evidence did not support", method: "a check of the method rather than a result" };
+const verdictPill = v => h("span", { class: "verdict " + v, "data-tip": VERDICT_TIP[v] }, VERDICT[v][0], " ", VERDICT[v][1]);
 const evLink = id => { const e = XE[id]; return h("a", { href: "#/x/" + id, title: e.title }, h("span", { class: "trk", text: TRACK_SHORT[e.track] }), short(e.title, 46)); };
 const noteLink = n => location.protocol === "file:" ? h("a", { href: "../" + n, class: "mono small", target: "_blank", text: "docs/" + n }) : h("code", { text: "docs/" + n });
 function pageX(m, p) {
@@ -1765,6 +2183,7 @@ function pageXE(m, id) {
     h("span", { class: "small", text: `${i + 1} / ${list.length}` }),
     h("button", { class: "btn", text: "next ▶", disabled: i < list.length - 1 ? null : "disabled", title: list[i + 1]?.title, onclick: () => go("#/x/" + list[i + 1].id) })));
   m.append(h("h2", { text: e.title }), h("div", { class: "opts small" }, h("span", { class: "tld", text: e.date }), kindPill(e.kind), h("span", { class: "muted", text: XD.catalog.tracks[e.track].title })));
+  m.append(h("p", { class: "hint", text: "Each experiment page reads top to bottom: the question it asked, its setup, the results (charts and tables built from the result files; hover headers and charts for definitions and values), how to read them, and the conclusion." }));
   m.append(h("div", { class: "xq" }, h("b", { text: "Question. " }), plain(e.question)));
   if (e.design) m.append(h("h4", { text: "Setup" }), md(e.design));
   for (const b of e.blocks || []) m.append(renderBlock(b));
@@ -1774,7 +2193,7 @@ function pageXE(m, id) {
   const prev = XD.catalog.experiments.filter(x => (x.next || []).includes(id));
   if (prev.length) m.append(h("div", { class: "ev" }, "Follows from:", ...prev.map(x => evLink(x.id))));
   if (e.next?.length) m.append(h("div", { class: "ev" }, "Led to:", ...e.next.map(evLink)));
-  if (e.sources?.length) m.append(h("h4", { text: "Sources" }), h("ul", { class: "small" }, ...e.sources.map(s => h("li", {}, noteLink(s)))));
+  if (e.sources?.length) m.append(h("h4", { text: "Sources" }), h("ul", { class: "small", style: "overflow-wrap:anywhere" }, ...e.sources.map(s => h("li", {}, noteLink(s)))));
   return null;
 }
 
@@ -1783,19 +2202,127 @@ const xrState = { gold: "provisions", emb: "jua-4b-mixed", level: "article", vie
 const xnState = { emb: "jua-4b-mixed", slice: "all", metric: "V_strict", budget: "4000" };
 const NUG_METRIC_LABEL = { V_strict: "V_strict (vital nuggets fully supported)", V: "V (vital, partial = ½)", A_strict: "A_strict (all nuggets fully supported)", A: "A (all, partial = ½)", W: "W (weighted: vital 1, okay ½)", any_contradicts: "contexts contradicting ≥ 1 nugget" };
 const NUG_FULL = 500;   // contexts judged on fewer questions are the pilot sample (30)
+const RMET_GROUPS = [
+  ["Did the cited texts reach the context?", ["recall", "partial_recall", "hit", "full_recall", "token_recall", "item_coverage"]],
+  ["How much of the context is relevant?", ["context_precision", "token_precision", "noise_share", "scaffold_share"]],
+  ["How big is the context?", ["context_tokens", "context_texts"]],
+  ["How high are the cited texts ranked?", ["mrr", "ndcg@10"]],
+];
+/** A <select> with option groups. groups: [[label, [{value, label}]]] */
+function groupSelect(state, key, groups, onchange) {
+  const opt = o => h("option", { value: o.value, text: o.label, selected: state[key] === o.value ? "selected" : null });
+  const s = h("select", {}, ...groups.filter(([, os]) => os.length).flatMap(([gl, os]) => gl ? [h("optgroup", { label: gl }, ...os.map(opt))] : os.map(opt)));
+  s.onchange = () => { state[key] = s.value; onchange(); };
+  return s;
+}
+const plainSelect = (state, key, opts, onchange) => groupSelect(state, key, [["", opts]], onchange);
+/** The definition box under the controls: one line per choice. */
+function defCard(rows) {
+  const g = h("div", { class: "dl2" });
+  for (const [k, v] of rows) if (v) g.append(h("b", { text: k }), typeof v === "string" ? h("span", { text: v }) : v);
+  return h("div", { class: "defcard" }, g);
+}
+function howto(key, title, ...body) {
+  const d = h("details", { class: "howto" }, h("summary", { text: title }), h("div", {}, ...body));
+  d.open = key in OPEN ? OPEN[key] : true;
+  d.addEventListener("toggle", () => { OPEN[key] = d.open; saveOpen(); });
+  return d;
+}
+function pageXRetrieval(m) {
+  m.append(xTabs("#/x/data/retrieval"), h("h2", { text: "Retrieval data" }),
+    rich("How well does each {{strategy|segmentation strategy}} bring the right legal texts into the generator's {{context}}? This page holds every number of the retrieval test, for both {{embedding|embedding models}} and all five strategies. **No generator (LLM) is involved here**: these are the passages a generator would receive, before it writes anything.", "p", { class: "lead" }),
+    pipeline(["ranking", "context"], { mini: true }),
+    howto("x:ret:howto", "How to read this page",
+      h("ol", {},
+        rich("**Judge retrieval by** — *legal provisions*: did the texts the official answer cites (the {{gold|gold references}}) reach the context? Or *gold nuggets*: does the context state the facts of the official answer ({{ctxsupport|context support}})? The first needs no LLM at all; the second uses the nugget {{judge}} on the context.", "li"),
+        rich("**Ranking cut** — the {{view:budget|budget view}} scores the context as the generator receives it: the ranking filled up to a {{budget|token budget}} of 1k–16k tokens (x axis). The {{view:unit|unit view}} scores the top of the ranking counted in distinct documents or articles (x axis: k = 1…100), so chunk length plays no part.", "li"),
+        rich("**Gold level** — how exactly a retrieved chunk must match a citation: any chunk of the cited {{level:document|document}}, any chunk of the cited {{level:article|article}}, or a chunk holding the exact cited {{level:provision|provision}}.", "li"),
+        rich("**Questions** and **Metric** — a subset of the questions ({{slice:all|slice}}) and what is measured. The grey box under the controls defines the current choice; every word with a dotted underline has a definition on hover.", "li"),
+        rich("Then read the **chart** (one line per strategy; hover for values), the **table** (the same numbers) and the **paired comparisons** (is the difference between two strategies larger than chance?).", "li")),
+      rich("*Example*: gold level article, budget view, metric recall. The S2 value at 4k is the share of each question's cited articles that are in S2's 4k-token context, averaged over the 553 questions that cite an article. 0.50 means that, on average, half of the cited articles reach the context.", "p", { class: "small" })));
+  const ctr = h("div", { class: "ctlpanel" }), out = h("div");
+  m.append(ctr, out);
+  const S = xrState;
+  const draw = () => {
+    ctr.innerHTML = ""; out.innerHTML = "";
+    ctr.append(h("div", { class: "step", text: "1 · What counts as good retrieval" }),
+      h("div", { class: "controls" }, ctl("Judge retrieval by", chips(h("div", { class: "opts" }), [
+        { value: "provisions", label: "legal provisions (cited texts reached the context)", g: "gold" },
+        { value: "nuggets", label: "gold nuggets (the context states the answer's facts)", g: "ctxsupport" }], S, "gold", { onchange: draw }), { tip: "Two ways of judging the same retrieval runs: by the legal texts the official answer cites, or by the facts of the official answer the context states." })),
+      h("div", { class: "step", text: "2 · Which numbers" }));
+    if (S.gold === "nuggets") return drawXNuggets(ctr, out, draw);
+    drawXProvisions(ctr, out, draw);
+  };
+  draw();
+  return null;
+}
+function drawXProvisions(ctr, out, redraw) {
+  const S = xrState;
+  if (S.level === "provision" && S.view === "unit") S.view = "budget";
+  const node = RET()[S.emb]?.[S.level]?.[S.view] || {};
+  if (!node[S.slice]) S.slice = "all";
+  const metrics = Object.keys(node[S.slice] || {});
+  if (!metrics.includes(S.metric)) S.metric = metrics.includes("recall") ? "recall" : metrics[0];
+  const mk = (label, key, opts, g) => ctl(label, chips(h("div", { class: "opts" }), opts, S, key, { onchange: redraw }), g);
+  ctr.append(h("div", { class: "controls" },
+    mk("Embedding", "emb", EMBS.map(e => ({ value: e, label: EMB_SHORT[e], g: e })), "embedding"),
+    mk("Ranking cut", "view", [{ value: "budget", label: "context within a token budget (budget view)", g: "view:budget" },
+      { value: "unit", label: "top-k distinct units (unit view)", g: "view:unit", disabled: S.level === "provision" }], { tip: "Where the ranking is cut before scoring: at a token budget (what the generator receives), or after the first k distinct documents / articles. The unit view exists at the document and article levels only." }),
+    mk("Gold level", "level", LEVELS.map(l => ({ value: l, label: l, g: "level:" + l })), "level")),
+    h("div", { class: "controls" },
+      ctl("Questions", plainSelect(S, "slice", Object.keys(node).map(x => ({ value: x, label: SLICE_LABEL[x] || x })), redraw), { tip: "A subset of the gold items (and so of the questions). A question counts if it has at least one gold item in the subset." }),
+      ctl("Metric", groupSelect(S, "metric", RMET_GROUPS.map(([gl, ms]) => [gl, ms.filter(x => metrics.includes(x)).map(x => ({ value: x, label: mLabel(x, S.level) }))]).concat([["other", metrics.filter(x => !RMET_GROUPS.some(([, ms]) => ms.includes(x))).map(x => ({ value: x, label: x }))]]), redraw), { tip: "What is measured. The list depends on the ranking cut: token metrics and context size exist only for the budget view, MRR and nDCG only for the unit view." })));
+  const n = retN(S.emb, S.level, S.view, S.slice, S.metric);
+  const g = GLOSS[METRIC_G(S.metric)];
+  ctr.append(defCard([
+    ["Metric", h("span", {}, h("b", { text: mLabel(S.metric, S.level) }), ` — ${mSentence(S.metric, S.level, S.view)}.`, g?.f ? h("span", {}, " Formula per question: ", h("code", { text: g.f }), ".") : null, g?.b ? ` ${g.b === "higher" ? "Higher" : "Lower"} is better.` : "")],
+    ["Ranking cut", S.view === "unit" ? "unit view: the ranking projected onto distinct " + (S.level === "document" ? "documents" : "articles") + ", cut after the first k (x axis); chunk length plays no part." : "budget view: the context the generator receives — texts taken in rank order until the token budget (x axis) is full."],
+    ["Gold level", gdef("level:" + S.level)],
+    ["Questions", `${gdef("slice:" + S.slice)}${n ? ` ${n} questions.` : ""}`],
+    ["Embedding", gdef(S.emb)],
+  ]));
+  const { cuts, series } = retSeries(S.emb, S.level, S.view, S.slice, S.metric, STRATS);
+  const xname = S.view === "budget" ? "token budget" : "k";
+  if (cuts.length > 1) out.append(h("div", { class: "xblock" },
+    h("div", { class: "charthead", text: `${mLabel(S.metric, S.level)} by ${xname}, one line per strategy` }),
+    retCaption(S.emb, S.level, S.view, S.slice, S.metric, n), strategyLegend(series), retChart(S.emb, S.level, S.view, S.slice, S.metric, STRATS),
+    h("div", { class: "hint", text: "Hover the chart for the exact values. Hover a strategy name in the legend for its definition." })));
+  const t = h("table", { class: "t" }), allc = cuts.length ? cuts : ["-"];
+  t.append(h("tr", {}, thg("Strategy", "strategy"), ...allc.map(c => h("th", { class: "n", text: cutLabel(c) || "value",
+    "data-tip": c === "-" ? "one value per strategy (no cutoff)" : S.view === "unit" ? `the first ${c} distinct units of the ranking` : `a context of ${(+c).toLocaleString("en")} tokens` }))));
+  const byS = RET()[S.emb][S.level][S.view][S.slice][S.metric];
+  for (const s of STRATS) if (byS[s]) t.append(h("tr", {}, h("td", { "data-g": s, text: s }), ...allc.map(c => {
+    const td = heatTd(byS[s][c], 3); td.dataset.tip = `${s}, ${c === "-" ? "" : (S.view === "unit" ? "k = " + c : cutLabel(c) + " tokens") + ", "}${mLabel(S.metric, S.level)} = ${fmt(byS[s][c], 3)}${n ? ` (mean over ${n} questions)` : ""}`; return td; })));
+  out.append(h("div", { class: "xblock" }, h("div", { class: "charthead", text: `The values: ${mLabel(S.metric, S.level)} · ${EMB_SHORT[S.emb]} · ${S.level} level · ${S.view} view · ${SLICE_LABEL[S.slice] || S.slice}` }),
+    h("div", { class: "chartsub", text: cuts.length > 1 ? `Rows: strategies. Columns: the ${S.view === "unit" ? "number k of distinct units kept" : "token budget of the context"}. Darker green = higher value${g?.b === "lower" ? " (here lower is better)" : ""}.` : "One value per strategy: this metric has no cutoff." }),
+    h("div", { class: "tablewrap free" }, t)));
+  if (S.slice === "all") {
+    const cs = allc.includes(S.cutoff) ? S.cutoff : allc[Math.floor(allc.length / 2)];
+    S.cutoff = cs;
+    const pairRows = [];
+    for (const [a, b] of [["S1", "S2"], ["S2", "S3"], ["S2", "S2c"], ["S3", "S4"], ["S1", "S2c"]]) { const r = rcomp(S.emb, a, b, S.level, S.view, cs, S.metric); if (r) pairRows.push({ label: [`${a} → ${b}`], ...r }); }
+    for (const s of STRATS) { const r = rcomp("cross", s, s, S.level, S.view, cs, S.metric); if (r) pairRows.push({ label: [`${s}: jua → Gemini`], ...r }); }
+    const cutSel = allc.length > 1 ? ctl(S.view === "unit" ? "At k =" : "At budget", chips(h("div", { class: "opts" }), allc.map(c => ({ value: c, label: cutLabel(c) })), S, "cutoff", { onchange: redraw })) : null;
+    out.append(h("div", { class: "xblock" }, h("div", { class: "charthead", text: "Is the difference real? Paired comparisons" }),
+      rich(`Each row compares two conditions **a → b** on the same questions: the mean of the per-question difference b − a in ${mLabel(S.metric, S.level)}, with its {{ci|95% confidence interval}} and {{p|p-value}}. Strategy rows (e.g. S1 → S2) use the ${EMB_SHORT[S.emb]} embedding; the "jua → Gemini" rows compare the two {{embedding|embeddings}} for one strategy. A positive difference means b is higher.`, "div", { class: "chartsub" }),
+      cutSel, pairRows.length ? forestTable(pairRows, { labels: ["Comparison"] }) : h("p", { class: "small muted", text: "No paired comparison stored for this metric and view." })));
+  } else out.append(h("p", { class: "small muted", text: "Paired comparisons are stored for all questions only: choose \"all questions\" to see them." }));
+}
 /** Retrieval data, gold = nuggets: context support per strategy × budget (XD.nugret, build_experiments_data.py). */
-function drawXNuggets(ctr, out) {
+function drawXNuggets(ctr, out, redraw) {
   const NR = XD.nugret, S = xnState;
   if (!NR) { out.append(h("p", { class: "warnbox", text: "No nugget data in data/experiments.js: rebuild it with scripts/report/build_experiments_data.py." })); return; }
-  const redraw = () => { ctr.innerHTML = ""; out.innerHTML = ""; drawXRetrievalControls(ctr); drawXNuggets(ctr, out); };
-  const sel = (label, key, opts) => { const x = h("select", {}, ...opts.map(o => h("option", { value: o.value, text: o.label, selected: S[key] === o.value ? "selected" : null }))); x.onchange = () => { S[key] = x.value; redraw(); }; return ctl(label, x); };
-  ctr.append(ctl("Embedding", chips(h("div", { class: "opts" }), EMBS.filter(e => NR.values[e]).map(e => ({ value: e, label: EMB_SHORT[e] })), S, "emb", { onchange: redraw })),
-    sel("Questions", "slice", [{ value: "all", label: "all questions judged" }, { value: "oracle", label: `with a gold text in the corpus (${NR.n_oracle_questions})` }]),
-    sel("Metric", "metric", Object.keys(NUG_METRIC_LABEL).map(m => ({ value: m, label: NUG_METRIC_LABEL[m] }))));
-  out.append(h("div", { class: "what", html: "The retrieval stage judged by the <b>gold nuggets</b> instead of the legal provisions: the share of each question's gold nuggets that the retrieved context states, " +
-    "as labelled by the nugget judge on the context the generator receives (the ranking after dedup, cut at the token budget; <code>nuggets.py ctxsupport</code>, prompt <code>assign_ctx_v1</code>, Gemini 3.8 Flash), averaged over the questions. " +
-    "No generator is involved. Program (PGD) instructions and other periods' values count as not supported, so the ceiling is the oracle (the gold texts themselves), not 1. " +
-    "<b>Only S1 and S2 at 4k (both embeddings) and the oracle at 4k were judged on every question</b>; the other contexts only on the pilot sample of 30 questions (shown in grey italics, left out of the chart; their comparisons use those 30 questions)." }));
+  ctr.append(h("div", { class: "controls" },
+    ctl("Embedding", chips(h("div", { class: "opts" }), EMBS.filter(e => NR.values[e]).map(e => ({ value: e, label: EMB_SHORT[e], g: e })), S, "emb", { onchange: redraw }), "embedding"),
+    ctl("Questions", plainSelect(S, "slice", [{ value: "all", label: "all questions judged" }, { value: "oracle", label: `with a gold text in the corpus (${NR.n_oracle_questions})` }], redraw), { tip: "All questions judged, or only those with a gold text in the corpus (the questions that also have an oracle context, so the strategies and the oracle are compared on the same questions)." }),
+    ctl("Metric", plainSelect(S, "metric", Object.keys(NUG_METRIC_LABEL).map(x => ({ value: x, label: NUG_METRIC_LABEL[x] })), redraw), { tip: "The nugget score computed on the context, as for an answer." })));
+  const g = GLOSS[S.metric];
+  ctr.append(defCard([
+    ["Measures", h("span", {}, "the gold ", term("nugget", "nuggets"), " (facts of the official answer) that the context itself states, as labelled by the ", term("judge"), " on the context the generator receives — before any generator writes anything.")],
+    ["Metric", h("span", {}, h("b", { text: S.metric }), ` — ${(g?.d || "").replace("Averaged over questions.", "").trim()} Here computed on the context, not on an answer; averaged over the questions.`, g?.b ? ` ${g.b === "higher" ? "Higher" : "Lower"} is better.` : "")],
+    ["Ceiling", h("span", {}, "the ", term("oracle", "oracle"), " row: the cited gold texts themselves. Filing-program (PGD) instructions and other years' values count as not supported, so even the oracle stays far below 1.")],
+    ["Coverage", "every context shown was judged on all 715 questions (the oracle on the 596 with a gold text). Only these budgets were judged: S1 and S2 at 2k, 4k and 8k, S3 / S2c / S4 at 4k, Gemini at 4k, the oracle at 4k and 16k. A value judged on fewer than 500 questions would be shown in grey italics and left out of the chart."],
+  ]));
   const vals = NR.values[S.emb]?.[S.slice]?.[S.metric] || {}, ns = NR.n[S.emb] || {};
   const cuts = [...new Set(Object.values(vals).flatMap(o => Object.keys(o)))].sort((a, b) => +a - +b);
   const strats = [...STRATS.filter(s => vals[s]), ...(vals.oracle ? ["oracle"] : [])];
@@ -1803,76 +2330,30 @@ function drawXNuggets(ctr, out) {
   const fullCuts = cuts.filter(c => strats.some(st => st !== "oracle" && full(st, c)));
   if (fullCuts.length > 1) {
     const series = strats.map(st => ({ name: st === "oracle" ? "oracle" : st, cssVar: SVAR[st] || "--muted", values: fullCuts.map(c => full(st, c) ? vals[st][c] ?? null : null) }));
-    out.append(h("div", { class: "xblock" }, legend(series), lineChart(fullCuts.map(cutLabel), series, { xTitle: "token budget" })));
+    out.append(h("div", { class: "xblock" }, h("div", { class: "charthead", text: `Context support (${S.metric}) by token budget` }), strategyLegend(series),
+      lineChart(fullCuts.map(cutLabel), series, { xTitle: "context size (token budget)", yTitle: S.metric + " of the context", tipHead: i => `${S.metric} of the ${cutLabel(fullCuts[i])} context (${EMB_SHORT[S.emb]})` })));
   }
   const t = h("table", { class: "t" });
-  t.append(h("tr", {}, h("th", { text: "Context" }), ...cuts.map(c => h("th", { class: "n", text: cutLabel(c) }))));
-  for (const st of strats) t.append(h("tr", st === "oracle" ? { style: "border-top: 2px solid var(--axis)" } : {}, h("td", { text: st === "oracle" ? "oracle (gold texts)" : st }), ...cuts.map(c => {
+  t.append(h("tr", {}, h("th", { text: "Context", "data-tip": "the retrieval strategy whose context is judged, or the oracle (the cited gold texts)" }), ...cuts.map(c => h("th", { class: "n", text: cutLabel(c), "data-tip": `a context of ${(+c).toLocaleString("en")} tokens` }))));
+  for (const st of strats) t.append(h("tr", st === "oracle" ? { style: "border-top: 2px solid var(--axis)" } : {}, h("td", { "data-g": st === "oracle" ? "oracle" : st, text: st === "oracle" ? "oracle (gold texts)" : st }), ...cuts.map(c => {
     const v = vals[st]?.[c], n = ns[st]?.[c];
-    if (v == null) return h("td", { class: "n muted", text: "—" });
-    return full(st, c) ? heatTd(v, 3, `${n} questions`) : h("td", { class: "n muted", style: "font-style:italic", text: fmt(v, 3), title: `pilot sample only: ${n} questions; not comparable with the full columns` });
+    if (v == null) return h("td", { class: "n muted", text: "—", "data-tip": "not judged" });
+    return full(st, c) ? heatTd(v, 3, `${st === "oracle" ? "oracle" : st} at ${cutLabel(c)}: ${S.metric} = ${fmt(v, 3)}, mean over ${n} questions`)
+      : h("td", { class: "n muted", style: "font-style:italic", text: fmt(v, 3), "data-tip": `pilot sample only: ${n} questions; not comparable with the full-set values` });
   })));
-  out.append(h("div", { class: "xblock" }, h("h4", { text: `${NUG_METRIC_LABEL[S.metric]} · ${EMB_SHORT[S.emb]} · ${S.slice === "all" ? "all questions judged" : "questions with a gold text"}` }), h("div", { class: "tablewrap free" }, t),
-    h("p", { class: "small muted", text: "Hover a cell for the number of questions. Grey italics: judged on part of the questions only (the pilot sample of 30; 57 for the oracle at 16k)." })));
-  // paired comparisons (all questions judged by both contexts)
+  out.append(h("div", { class: "xblock" }, h("div", { class: "charthead", text: `The values: ${NUG_METRIC_LABEL[S.metric]} · ${EMB_SHORT[S.emb]} · ${S.slice === "all" ? "all questions judged" : "questions with a gold text"}` }),
+    h("div", { class: "chartsub", text: "Rows: the strategy whose context is judged (and the oracle). Columns: the token budget. Darker green = higher. — = not judged at that budget. Hover a cell for its number of questions." }),
+    h("div", { class: "tablewrap free" }, t)));
   const C = NR.comps, ci = Object.fromEntries(C.cols.map((c, i) => [c, i]));
   const rows = C.rows.filter(r => r[ci.metric] === S.metric && (r[ci.embedding] === S.emb || r[ci.embedding] === "cross"));
   const mk = r => ({ label: [r[ci.embedding] === "cross" ? `${r[ci.a]}: jua → Gemini` : `${r[ci.a]} → ${r[ci.b]}`, r[ci.a].includes(" ") ? "budget step" : cutLabel(r[ci.budget]), r[ci.n] < NUG_FULL ? "pilot (30)" : "full"],
     n: r[ci.n], mean_a: r[ci.mean_a], mean_b: r[ci.mean_b], diff: r[ci.diff], lo: r[ci.lo], hi: r[ci.hi], p: r[ci.p] });
   const fullRows = rows.filter(r => r[ci.n] >= NUG_FULL).map(mk), pilotRows = rows.filter(r => r[ci.n] < NUG_FULL).map(mk);
-  out.append(h("div", { class: "xblock" }, h("h4", { text: "Paired comparisons (b − a, same questions)" }),
+  out.append(h("div", { class: "xblock" }, h("div", { class: "charthead", text: "Is the difference real? Paired comparisons" }),
+    rich(`Each row compares two contexts **a → b** judged on the same questions: the mean per-question difference b − a in ${S.metric}, with its {{ci|95% confidence interval}} and {{p|p-value}}. Budget-step rows (e.g. "S2 4k → S2 8k") compare one strategy at two budgets; "jua → Gemini" rows compare the two embeddings.`, "div", { class: "chartsub" }),
     fullRows.length ? forestTable(fullRows, { labels: ["Comparison", "Budget", "Sample"] }) : h("p", { class: "small muted", text: "No comparison on the full question set for this embedding." }),
     pilotRows.length ? sec("x:nug:pilot", `Pilot-sample comparisons (${pilotRows.length}; 30 questions, low power)`, b => b.append(forestTable(pilotRows, { labels: ["Comparison", "Budget", "Sample"] })), { level: 2 }) : null,
-    h("p", { class: "small muted", text: "95% CI: paired bootstrap over questions; p: paired permutation test (scoring.compare, 10,000 resamples). Gemini has contexts only for S1 and S2 at 4k." })));
-}
-function drawXRetrievalControls(ctr) {
-  ctr.append(ctl("Gold", chips(h("div", { class: "opts" }), [{ value: "provisions", label: "legal provisions" }, { value: "nuggets", label: "gold nuggets" }], xrState, "gold", { onchange: () => XR_REDRAW && XR_REDRAW() })));
-}
-let XR_REDRAW = null;
-function pageXRetrieval(m) {
-  m.append(xTabs("#/x/data/retrieval"),
-    h("h2", { text: "Retrieval data" }),
-    h("p", { class: "small", text: `Every metric of the legal-provision test (evaluation ${XD.eval_id}, gold = all resolved references), for both embeddings, all strategies and the question slices. Budget view: what fits in the token budget; unit view: the first k distinct units. Switch Gold to "gold nuggets" for the same contexts judged by the share of the gold nuggets they state.` }));
-  const ctr = h("div", { class: "controls" }), out = h("div");
-  m.append(ctr, out);
-  const S = xrState;
-  const draw = () => {
-    ctr.innerHTML = ""; out.innerHTML = "";
-    drawXRetrievalControls(ctr);
-    if (S.gold === "nuggets") { drawXNuggets(ctr, out); return; }
-    const node = RET()[S.emb]?.[S.level]?.[S.view] || {};
-    if (!node[S.slice]) S.slice = "all";
-    const metrics = Object.keys(node[S.slice] || {});
-    if (!metrics.includes(S.metric)) S.metric = metrics.includes("recall") ? "recall" : metrics[0];
-    const mk = (label, key, opts) => ctl(label, chips(h("div", { class: "opts" }), opts, S, key, { onchange: draw }));
-    const sel = (label, key, opts) => { const s = h("select", {}, ...opts.map(o => h("option", { value: o.value, text: o.label, selected: S[key] === o.value ? "selected" : null }))); s.onchange = () => { S[key] = s.value; draw(); }; return ctl(label, s); };
-    ctr.append(mk("Embedding", "emb", EMBS.map(e => ({ value: e, label: EMB_SHORT[e] }))), mk("Gold level", "level", LEVELS), mk("View", "view", ["budget", "unit"]),
-      sel("Questions", "slice", Object.keys(node).map(s => ({ value: s, label: SLICE_LABEL[s] || s }))),
-      sel("Metric", "metric", metrics.map(x => ({ value: x, label: METRIC_LABEL[x] || x }))));
-    const { cuts, series } = retSeries(S.emb, S.level, S.view, S.slice, S.metric, STRATS);
-    if (cuts.length > 1) {
-      const pct = !["context_tokens", "context_texts"].includes(S.metric);
-      out.append(h("div", { class: "xblock" }, legend(series), lineChart(cuts.map(cutLabel), series, { yFmt: v => pct ? v.toFixed(2) : v.toFixed(0), xTitle: S.view === "budget" ? "token budget" : "k" })));
-    }
-    const t = h("table", { class: "t" }), allc = cuts.length ? cuts : ["-"];
-    t.append(h("tr", {}, h("th", { text: "Strategy" }), ...allc.map(c => h("th", { class: "n", text: cutLabel(c) || "value" }))));
-    const byS = RET()[S.emb][S.level][S.view][S.slice][S.metric];
-    for (const s of STRATS) if (byS[s]) t.append(h("tr", {}, h("td", { text: s }), ...allc.map(c => heatTd(byS[s][c], 3))));
-    out.append(h("div", { class: "xblock" }, h("h4", { text: `${METRIC_LABEL[S.metric] || S.metric} · ${S.level} · ${S.view} · ${SLICE_LABEL[S.slice] || S.slice}` }), h("div", { class: "tablewrap free" }, t)));
-    if (S.slice === "all") {
-      const cs = allc.includes(S.cutoff) ? S.cutoff : allc[Math.floor(allc.length / 2)];
-      S.cutoff = cs;
-      const pairRows = [];
-      for (const [a, b] of [["S1", "S2"], ["S2", "S3"], ["S2", "S2c"], ["S3", "S4"], ["S1", "S2c"]]) { const r = rcomp(S.emb, a, b, S.level, S.view, cs, S.metric); if (r) pairRows.push({ label: [`${a} → ${b}`], ...r }); }
-      for (const s of STRATS) { const r = rcomp("cross", s, s, S.level, S.view, cs, S.metric); if (r) pairRows.push({ label: [`${s}: jua → Gemini`], ...r }); }
-      const cutSel = allc.length > 1 ? ctl("Cutoff", chips(h("div", { class: "opts" }), allc.map(c => ({ value: c, label: cutLabel(c) })), S, "cutoff", { onchange: draw })) : null;
-      out.append(h("div", { class: "xblock" }, h("h4", { text: "Paired comparisons" }), cutSel,
-        pairRows.length ? forestTable(pairRows, { labels: ["Comparison"] }) : h("p", { class: "small muted", text: "No paired comparison stored for this metric and view." })));
-    } else out.append(h("p", { class: "small muted", text: "Paired comparisons are stored for all questions only." }));
-  };
-  XR_REDRAW = draw;
-  draw();
-  return null;
+    h("p", { class: "hint", text: "95% CI: paired bootstrap over questions; p: paired permutation test (10,000 resamples). Gemini has contexts only for S1 and S2 at 4k." })));
 }
 const CTX_ORDER = ["closed_book", "S1_budget2000", "S2_budget2000", "S1_budget4000", "S2_budget4000", "S3_budget4000", "S2c_budget4000", "S4_budget4000",
   "S1_budget4000@gemini-emb-2", "S2_budget4000@gemini-emb-2", "S1_budget8000", "S2_budget8000", "S2_budget4000_context_v1", "oracle_budget4000", "oracle_budget16000", "wrong-S2_budget4000"];
@@ -1880,9 +2361,17 @@ const xaState = { metric: "V_strict", sample: "full", llm: "gpt-5.6-luna", a: "S
 function pageXAnswers(m) {
   m.append(xTabs("#/x/data/answers"),
     h("h2", { text: "Answer data" }),
-    h("p", { class: "small", text: "Every scored answer run (primary nugget set gold-v0-auto, judge Gemini 3.8 Flash), and any paired comparison between two runs of a generator. Full set: 715 questions (oracle: 596 with gold in the corpus). Pilot: the stratified_30 sample (oracle 25)." }));
-  const S = xaState, ctr = h("div", { class: "controls" }), grid = h("div"), cmp = h("div");
-  m.append(ctr, grid, h("h4", { text: "Compare two runs of one generator" }), cmp);
+    rich("How good are the generated answers? Each {{run|answer run}} is one {{generator}} answering the questions from one kind of {{context}}. The {{judge}} checked every {{nugget|gold nugget}} of the official answer against each generated answer; the scores below summarise those labels.", "p", { class: "lead" }),
+    pipeline(["answer"], { mini: true }),
+    howto("x:ans:howto", "How to read this page",
+      h("ul", {},
+        rich("**The grid**: one row per generator, one column per context. A cell is the mean of the chosen metric over the questions of that run (hover a cell for the number of questions, a column header for what the context is). The main metric is {{V_strict}}: the share of the answer's vital facts stated in full.", "li"),
+        rich("**Contexts**: retrieved contexts are named strategy + budget + embedding (\"S2 4k · jua\"); {{closed_book|closed book}} has none; the {{oracle}} gives the cited texts themselves (an upper bound); {{wrong|wrong ctx}} is a control with another question's context.", "li"),
+        rich("**Questions**: the {{full|full set}} (715 questions) or the {{pilot|pilot sample}} (30), on which the early and more expensive conditions were run. Values of the two samples are not comparable.", "li"),
+        rich("**Compare two runs**: pick a generator and two contexts a and b; the {{paired|paired comparison}} gives b − a on the same questions, and the per-question table lists where b gained or lost most (each question opens its full trace).", "li"))));
+  const S = xaState, ctr = h("div", { class: "ctlpanel" }), grid = h("div"), cmp = h("div");
+  m.append(ctr, grid, h("h3", { style: "font-size:15.5px;margin:16px 0 4px", text: "Compare two runs of one generator" }),
+    rich("Choose a generator and two of its contexts (a and b). The table gives the mean difference b − a for each metric over the questions both runs answered; below, the questions where b gained or lost most.", "p", { class: "small" }), cmp);
   const runs = XD.answers.runs.rows;
   const llms = LLMS.filter(l => runs.some(r => r[0] === l));
   const drawGrid = () => {
@@ -1890,22 +2379,26 @@ function pageXAnswers(m) {
     const inS = r => S.sample === "full" ? r[2] >= 596 : r[2] < 596;
     const ctxs = CTX_ORDER.filter(c => runs.some(r => r[1] === c && inS(r))).concat([...new Set(runs.filter(inS).map(r => r[1]))].filter(c => !CTX_ORDER.includes(c)));
     const t = h("table", { class: "t" });
-    t.append(h("tr", {}, h("th", { text: "Generator" }), ...ctxs.map(c => h("th", { class: "n", text: ctxLabel(c) }))));
+    t.append(h("tr", {}, thg("Generator", "generator"), ...ctxs.map(c => h("th", { class: "n", text: ctxLabel(c), "data-tip": ctxTip(c) }))));
     const share = !["V_strict", "V", "W", "A_strict", "answer_chars"].includes(S.metric);
     for (const l of llms) {
       t.append(h("tr", {}, h("td", { text: llmName(l) }), ...ctxs.map(c => {
         const r = runRow(l, c);
         if (!r || !inS([l, c, r.n])) return h("td", { class: "n muted", text: "—" });
         const v = r[S.metric];
-        return share ? h("td", { class: "n", text: fmtPct(v), title: `${r.n} questions` }) : S.metric === "answer_chars" ? h("td", { class: "n", text: fmt(v, 0) }) : heatTd(v, 3, `${r.n} questions`);
+        const tip = `${llmName(l)} · ${ctxLabel(c)}: ${METRIC_LABEL[S.metric] || S.metric} = ${share ? fmtPct(v) : fmt(v, S.metric === "answer_chars" ? 0 : 3)}, over ${r.n} questions`;
+        return share ? h("td", { class: "n", text: fmtPct(v), "data-tip": tip }) : S.metric === "answer_chars" ? h("td", { class: "n", text: fmt(v, 0), "data-tip": tip }) : heatTd(v, 3, tip);
       })));
     }
-    grid.append(h("div", { class: "tablewrap free" }, t));
+    const g = GLOSS[S.metric];
+    grid.append(h("div", { class: "xblock" }, h("div", { class: "charthead", text: `${METRIC_LABEL[S.metric] || S.metric} of every answer run · ${S.sample === "full" ? "full set" : "pilot sample (30 questions)"}` }),
+      h("div", { class: "chartsub", text: `${g ? g.d : ""}${g?.b ? (g.b === "higher" ? " Higher is better." : " Lower is better.") : ""} Rows: generators; columns: the context they answered from (— = not run). ${share || S.metric === "answer_chars" ? "" : "Darker green = higher."}` }),
+      h("div", { class: "tablewrap free" }, t)));
   };
   const drawCtr = () => {
     ctr.innerHTML = "";
-    ctr.append(ctl("Metric", chips(h("div", { class: "opts" }), ["V_strict", "V", "W", "A_strict", "any_contradicts", "abstained", "answer_chars"].map(x => ({ value: x, label: x === "any_contradicts" ? "contradicts ≥ 1" : x === "answer_chars" ? "length" : x })), S, "metric", { onchange: drawGrid })),
-      ctl("Questions", chips(h("div", { class: "opts" }), [{ value: "full", label: "full set" }, { value: "pilot", label: "pilot (30)" }], S, "sample", { onchange: drawGrid })));
+    ctr.append(h("div", { class: "controls" }, ctl("Metric", chips(h("div", { class: "opts" }), ["V_strict", "V", "W", "A_strict", "any_contradicts", "abstained", "answer_chars"].map(x => ({ value: x, label: x === "any_contradicts" ? "contradicts ≥ 1" : x === "answer_chars" ? "length" : x, g: x })), S, "metric", { onchange: drawGrid }), { tip: "the answer score shown in the grid; hover a chip for its definition" }),
+      ctl("Questions", chips(h("div", { class: "opts" }), [{ value: "full", label: "full set", g: "full" }, { value: "pilot", label: "pilot (30)", g: "pilot" }], S, "sample", { onchange: drawGrid }), { tip: "the question sample the runs were scored on" })));
   };
   const drawCmp = () => {
     cmp.innerHTML = "";
@@ -1913,7 +2406,7 @@ function pageXAnswers(m) {
     if (!ctxs.includes(S.a)) S.a = ctxs.includes("closed_book") ? "closed_book" : ctxs[0];
     if (!ctxs.includes(S.b)) S.b = ctxs.find(c => c !== S.a);
     const sel = (key, opts, lab) => { const s = h("select", {}, ...opts.map(o => h("option", { value: o, text: lab(o), selected: S[key] === o ? "selected" : null }))); s.onchange = () => { S[key] = s.value; drawCmp(); }; return s; };
-    cmp.append(h("div", { class: "controls" }, ctl("Generator", sel("llm", llms, llmName)), ctl("a", sel("a", ctxs, ctxLabel)), ctl("b", sel("b", ctxs, ctxLabel))));
+    cmp.append(h("div", { class: "controls" }, ctl("Generator", sel("llm", llms, llmName), "generator"), ctl("Context a (baseline)", sel("a", ctxs, ctxLabel), { tip: ctxTip(S.a) }), ctl("Context b (compared)", sel("b", ctxs, ctxLabel), { tip: ctxTip(S.b) })));
     const rows = [];
     for (const metric of ["V_strict", "V", "W", "A_strict", "any_contradicts"]) {
       const c = acomp(S.llm, S.a, S.b, metric), r = c || ((x) => x && { ...x, diff: -x.diff, mean_a: x.mean_b, mean_b: x.mean_a, ci_lo: -x.ci_hi, ci_hi: -x.ci_lo, cluster_ci_lo: x.cluster_ci_hi == null ? null : -x.cluster_ci_hi, cluster_ci_hi: x.cluster_ci_lo == null ? null : -x.cluster_ci_lo })(acomp(S.llm, S.b, S.a, metric));

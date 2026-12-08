@@ -46,7 +46,9 @@ than expected.
   `max_tokens` 4000, hit once; length is associated with coverage, but the rankings and S2 > S1 survive a length
   control; `scripts/report/answer_length_analysis.py`), and the retrieval judged by the gold nuggets (context support of
   every context on all questions, Google direct Batch, $21.29; `nuggets.py ctxsupport --reuse`, `--batch-max-tokens`;
-  explorer: RETRIEVAL strip, Retrieval data Gold switch, experiment `r-nuggets`; HF repo B `aa1ef42`, Space `0573839`). Check here first when the user refers to a previous analysis
+  explorer: RETRIEVAL strip, Retrieval data Gold switch, experiment `r-nuggets`; HF repo B `aa1ef42`, Space `0573839`), and
+  the explorer clarity rework (About and Glossary pages, hover definitions, chart captions; `full_recall` labels fixed;
+  `20261208_112413_explorer_clarity_rework.md`, not yet pushed to the Space). Check here first when the user refers to a previous analysis
   or decision. `dashboard/`, `explorer/`, `figures/` and `slides/` hold the pages and assets.
 - **`original/`** — the fetched source documents as `.docx`:
   - `articulados/` — statutory documents (laws, decrees, INs, ADEs…), named

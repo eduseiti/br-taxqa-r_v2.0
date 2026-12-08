@@ -421,7 +421,7 @@ experiments:
         embeddings: [jua-4b-mixed]
         level: provision
         view: budget
-        metric: full_recall
+        metric: recall
         slice: all
         strategies: [S1, S2, S3]
     reading: |
@@ -523,7 +523,7 @@ experiments:
         embeddings: [jua-4b-mixed]
         level: provision
         view: budget
-        metric: full_recall
+        metric: recall
         slice: sub_article
         strategies: [S1, S2, S3]
       - type: retrieval_curve
@@ -531,7 +531,7 @@ experiments:
         embeddings: [jua-4b-mixed]
         level: provision
         view: budget
-        metric: full_recall
+        metric: recall
         slice: whole_article
         strategies: [S1, S2, S3]
       - type: table
@@ -644,13 +644,13 @@ experiments:
       S2 at each budget, by level, and with the token metrics.
     blocks:
       - type: retrieval_pairs
-        title: S3 − S2, provision full recall by budget (jua)
+        title: S3 − S2, provision recall (full hit) by budget (jua)
         embeddings: [jua-4b-mixed]
         pairs: [[S2, S3]]
         level: provision
         view: budget
         cutoffs: ["1000", "2000", "4000", "8000", "16000"]
-        metric: full_recall
+        metric: recall
       - type: retrieval_pairs
         title: S3 − S2, document recall by budget (jua)
         embeddings: [jua-4b-mixed]

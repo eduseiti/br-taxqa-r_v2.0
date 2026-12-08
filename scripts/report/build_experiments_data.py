@@ -78,8 +78,12 @@ def matches(series: pd.Series, want) -> pd.Series:
 # global data sets
 # ------------------------------------------------------------------------------------------------------------
 
+RET_N: dict = {}   # n_questions[emb][level][view][slice][metric]: the same for every strategy and cutoff
+
+
 def retrieval_data() -> tuple[dict, list]:
-    """values[emb][level][view][slice][metric][strategy] = {cutoff: value} (gold = all) and all comparisons."""
+    """values[emb][level][view][slice][metric][strategy] = {cutoff: value} (gold = all) and all comparisons.
+    Also fills RET_N with the number of questions behind each value."""
     vals: dict = {}
     comps = []
     for emb in BD.EMBS:
@@ -89,6 +93,8 @@ def retrieval_data() -> tuple[dict, list]:
         for r in m.itertuples(index=False):
             (vals.setdefault(emb, {}).setdefault(r.level, {}).setdefault(r.view, {}).setdefault(r.slice, {})
              .setdefault(r.metric, {}).setdefault(r.strategy, {}))[r.cutoff] = clean(r.value)
+            (RET_N.setdefault(emb, {}).setdefault(r.level, {}).setdefault(r.view, {}).setdefault(r.slice, {}))[r.metric] = \
+                int(r.n_questions)
         c = pd.read_csv(d / "comparisons.csv", dtype={"cutoff": str})
         c = c[c.view.isin(["budget", "unit"])]
         for r in c.itertuples(index=False):
@@ -372,6 +378,7 @@ def main() -> None:
         "eval_id": EVAL,
         "catalog": resolve(cat, ret, ans),
         "retrieval": ret,
+        "retrieval_n": RET_N,
         "rcomps": {"cols": ["embedding", "a", "b", "level", "view", "cutoff", "metric", "mean_a", "mean_b", "diff",
                             "lo", "hi", "p", "n"], "rows": rcomps},
         "answers": ans,
